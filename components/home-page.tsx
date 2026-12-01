@@ -1,20 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Activity,
+  ArrowDown,
   ArrowRight,
-  ExternalLink,
-  Flag,
-  Footprints,
-  Gavel,
   HandHeart,
   Lock,
-  MapPinned,
   Megaphone,
   MessageCircle,
   Plane,
-  QrCode,
-  ShieldCheck,
   UserCheck,
   Users,
 } from "lucide-react";
@@ -28,8 +21,14 @@ import {
 import { participation } from "@/data/participation";
 import { CopyButton } from "@/components/copy-button";
 import { PledgeForm } from "@/components/pledge-form";
-import { SectionViewTracker, TrackedLink } from "@/components/analytics-events";
+import { TrackedLink } from "@/components/analytics-events";
 import { MovedSectionRedirect } from "@/components/moved-section-redirect";
+import { mapSnapshot } from "@/lib/map-content";
+import { ExplainerSection, GallerySection, ProjectsSection } from "@/components/explainer-section";
+import { DemandsSection } from "@/components/protests-sections";
+import { chromeContent, siteLinks } from "@/lib/chrome-content";
+import { explainerContent } from "@/lib/explainer-content";
+import { SectionHeading, StatTiles } from "@/components/page-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -75,65 +74,12 @@ export function HomePage({ locale }: { locale: Locale }) {
   const heroDateLabel = heroScheduleLabel
     ? `${t.hero.dateLabel}: ${t.hero.dateText}; ${heroScheduleLabel}`
     : `${t.hero.dateLabel}: ${t.hero.dateText}`;
-  // one card per page of the site, Pulsi and the map included, even though both also have a band above
-  const overviewCards = [
-    {
-      href: t.trackerTeaser.href,
-      title: t.nav.tracker,
-      body: t.overview.tracker,
-      Icon: Activity,
-      eventName: "Tracker Page Opened",
-    },
-    {
-      href: t.mapTeaser.href,
-      title: t.nav.map,
-      body: t.overview.map,
-      Icon: MapPinned,
-      eventName: "Map Page Opened",
-    },
-    {
-      href: t.marchPage.href,
-      title: t.nav.march,
-      body: t.marchPage.body,
-      Icon: Footprints,
-      eventName: "March Page Opened",
-    },
-    {
-      href: t.scandalsTeaser.href,
-      title: t.nav.scandals,
-      body: t.overview.scandals,
-      Icon: Gavel,
-      eventName: "Scandals Page Opened",
-    },
-    {
-      href: locale === "sq" ? "/siguria" : "/en/siguria",
-      title: t.nav.safety,
-      body: t.overview.safety,
-      Icon: ShieldCheck,
-      eventName: "Safety Guide Clicked",
-    },
-  ];
+  const links = siteLinks(locale);
+  const c = chromeContent[locale];
   const turnstileSiteKey =
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
     process.env.TURNSTILE_SITE_KEY ||
     "";
-
-  const sparkWidth = 260;
-  const sparkHeight = 96;
-  // Days with no livestream analysis carry no value, so the teaser line bridges them
-  // rather than dipping to a zero nobody measured. x stays keyed to the day number so
-  // the skipped day still occupies its slot along the axis.
-  const sparkSpan = participation.length - 1;
-  const sparkPoints = participation
-    .map((entry, index) => ({ entry, index }))
-    .filter(({ entry }) => entry.peak != null)
-    .map(({ entry, index }) => {
-      const x = (index / sparkSpan) * sparkWidth;
-      const y = sparkHeight - 4 - ((entry.peak as number) / 100) * (sparkHeight - 12);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-  const sparkArea = `0,${sparkHeight} ${sparkPoints} ${sparkWidth},${sparkHeight}`;
 
   return (
     <div className="site-shell">
@@ -143,41 +89,59 @@ export function HomePage({ locale }: { locale: Locale }) {
         placement="home_header"
         current="home"
       />
-      <MovedSectionRedirect marchHref={t.marchPage.href} />
+      <MovedSectionRedirect
+        moved={{
+          history: `${t.marchPage.href}#history`,
+          marshimi: `${t.marchPage.href}#marshimi`,
+          mission: links.about,
+        }}
+      />
 
-      <section className="hero">
-        <Image
-          src="/diaspora-march-hero.jpeg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="hero-image"
-        />
-        <div className="hero-tint" />
-        <div className="hero-content">
-          <div className="hero-chips">
-            <Link className="hero-pulse-chip" href={t.trackerTeaser.href}>
-              <span className="tracker-live-dot" aria-hidden="true" />
-              {t.trackerTeaser.heroChip}
-              <ArrowRight aria-hidden="true" size={16} />
-            </Link>
-          </div>
-          {/* the site's name is the page's main heading, so search engines read
-              "Flamingo Revolution Diaspora" as what this page is */}
+      <main className="alternating" id="main" tabIndex={-1}>
+      <section className="home-hero">
+        <div className="home-hero-content">
+          {/* what the site is, in one sentence; the logo above carries the name */}
           <h1
-            className="hero-campaign-title"
-            aria-label={`${t.hero.campaignTitle.lead} ${t.hero.campaignTitle.accent}`}
+            className="home-hero-title"
+            aria-label={`${t.hero.campaignTitle.lead} ${t.hero.campaignTitle.accent} ${t.hero.campaignTitle.tail}`}
           >
-            <span>{t.hero.campaignTitle.lead}</span>
-            <strong>{t.hero.campaignTitle.accent}</strong>
+            <span className="block-title">{t.hero.campaignTitle.lead}</span>
+            <span className="block-title block-title--accent">{t.hero.campaignTitle.accent}</span>
+            <span className="block-title">{t.hero.campaignTitle.tail}</span>
           </h1>
-          <p className="eyebrow">
-            <Flag aria-hidden="true" size={18} />
-            {t.hero.eyebrow}
+          <p className="lead">
+            {explainerContent[locale].heroLead} {t.hero.subtitleEmphasis}
           </p>
+          <div className="page-hero-actions">
+            <a className="button button-primary" href="#pledge">
+              <ArrowRight aria-hidden="true" size={20} />
+              {t.hero.primaryCta}
+            </a>
+            <a className="button button-secondary" href="#explainer">
+              <ArrowDown aria-hidden="true" size={20} />
+              {explainerContent[locale].heroCta}
+            </a>
+            {SHOW_NEXT_MARCH ? (
+              <Link className="button button-secondary" href={`${t.marchPage.href}#marshimi`}>
+                <ArrowRight aria-hidden="true" size={20} />
+                {t.hero.secondaryCta}
+              </Link>
+            ) : null}
+          </div>
+        </div>
+        <div className="home-hero-photo">
+          <Image
+            src="/diaspora-march-hero.jpeg"
+            alt=""
+            width={1280}
+            height={853}
+            priority
+            sizes="(max-width: 900px) 100vw, 75vw"
+          />
+        </div>
           {call ? (
             <div className="hero-call">
+              <div className="ticket-main">
               <p className="hero-call-label">{call.label}</p>
               <p className="hero-call-title">{call.title}</p>
               <p className="hero-call-subtitle">{call.subtitle}</p>
@@ -193,6 +157,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </span>
                 </p>
               ) : null}
+              </div>
+              <div className="ticket-stub">
               <ol className="hero-call-steps">
                 {call.steps.map((step, index) => {
                   const StepIcon = callStepIcons[index];
@@ -206,6 +172,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   );
                 })}
               </ol>
+              </div>
             </div>
           ) : (
             <div className="hero-date" aria-label={heroDateLabel}>
@@ -245,232 +212,33 @@ export function HomePage({ locale }: { locale: Locale }) {
               </span>
             </div>
           )}
-          <h1 className="hero-title">{t.hero.title}</h1>
-          <p className="hero-copy">
-            {t.hero.subtitle}{" "}
-            <strong>{t.hero.subtitleEmphasis}</strong>
-          </p>
-          <div className="hero-badges" aria-label={t.hero.subtitle}>
-            {t.hero.badges.map((badge) => (
-              <span key={badge}>{badge}</span>
-            ))}
-          </div>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#pledge">
-              <ArrowRight aria-hidden="true" size={20} />
-              {t.hero.primaryCta}
-            </a>
-            {SHOW_NEXT_MARCH ? (
-              <Link className="button button-secondary" href={`${t.marchPage.href}#marshimi`}>
-                <ArrowRight aria-hidden="true" size={20} />
-                {t.hero.secondaryCta}
-              </Link>
-            ) : null}
-          </div>
-        </div>
       </section>
-
-      <main>
-        <section className="section mission-band" id="mission" aria-labelledby="mission-title">
-          <div className="section-inner mission-grid">
-            <div className="mission-copy">
-              <p className="kicker">{t.mission.kicker}</p>
-              <h2 id="mission-title">{t.mission.title}</h2>
-              {t.mission.paragraphs.map((paragraph) => (
-                <p key={paragraph}>
-                  {/* "[text](https://…)" in the copy becomes a link; split gives text, label, href, text… */}
-                  {paragraph
-                    .split(/\[([^\]]+)\]\((https:[^)\s]+)\)/)
-                    .map((part, index, parts) =>
-                      index % 3 === 1 ? (
-                        <a key={index} href={parts[index + 1]} target="_blank" rel="noreferrer">
-                          {part}
-                        </a>
-                      ) : index % 3 === 2 ? null : (
-                        part
-                      ),
-                    )}
-                </p>
-              ))}
-              <ul className="mission-links">
-                <li>
-                  <Link href={t.trackerTeaser.href}>
-                    {t.mission.links.tracker}
-                    <ArrowRight aria-hidden="true" size={17} />
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`${t.marchPage.href}#context`}>
-                    {t.mission.links.demands}
-                    <ArrowRight aria-hidden="true" size={17} />
-                  </Link>
-                </li>
-                <li>
-                  <Link href={t.marchPage.href}>
-                    {t.mission.links.history}
-                    <ArrowRight aria-hidden="true" size={17} />
-                  </Link>
-                </li>
-                <li>
-                  <Link href={t.mapTeaser.href}>
-                    {t.mission.links.map}
-                    <ArrowRight aria-hidden="true" size={17} />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <figure className="principle-card" aria-labelledby="principle-title">
-              <p className="kicker" id="principle-title">
-                {t.mission.principle.kicker}
-              </p>
-              <blockquote cite={t.mission.principle.href}>
-                {t.mission.principle.quote.map((paragraph) => (
-                  <p key={paragraph}>
-                    {paragraph.split(/\*\*(.+?)\*\*/).map((part, index) =>
-                      index % 2 === 1 ? <strong key={index}>{part}</strong> : part,
-                    )}
-                  </p>
-                ))}
-              </blockquote>
-              <figcaption>
-                <strong>{t.mission.principle.author}</strong>,{" "}
-                <a href={t.mission.principle.href} target="_blank" rel="noreferrer">
-                  <cite>{t.mission.principle.work}</cite>
-                </a>
-              </figcaption>
-              <p className="principle-gloss">
-                {t.mission.principle.gloss.split(/\*\*(.+?)\*\*/).map((part, index) =>
-                  index % 2 === 1 ? (
-                    <strong key={index} className="principle-punch">
-                      {part}
-                    </strong>
-                  ) : (
-                    part
-                  ),
-                )}
-              </p>
-            </figure>
-          </div>
-        </section>
-
-        <section className="section pulse-feature-band" id="pulse">
-          <SectionViewTracker
-            targetId="pulse"
-            eventName="Pulse Section Viewed"
-            eventProperties={{ locale }}
+        <section className="section home-section" id="numbers" aria-labelledby="numbers-title">
+          <SectionHeading kicker={c.numbers} title={c.boardLabel} titleId="numbers-title" />
+          <StatTiles
+            stats={[
+              { value: participation.length, label: c.days },
+              { value: mapSnapshot.protestsAbroad, label: c.protestsAbroad },
+              { value: mapSnapshot.citiesAbroad, label: c.cities },
+              { value: mapSnapshot.countriesAbroad, label: c.countries },
+            ]}
           />
-          <div className="section-inner pulse-feature">
-            <div className="pulse-feature-copy">
-              <p className="kicker">{t.trackerTeaser.kicker}</p>
-              <h2>{t.trackerTeaser.title}</h2>
-              <p>{t.trackerTeaser.body}</p>
-              <ul className="pulse-stats">
-                {t.trackerTeaser.stats.map((stat) => (
-                  <li key={stat.label}>
-                    <span className="pulse-stat-value">{stat.value}</span>
-                    <span className="pulse-stat-label">{stat.label}</span>
-                  </li>
-                ))}
-              </ul>
-              <TrackedLink
-                className="button button-primary"
-                href={t.trackerTeaser.href}
-                eventName="Tracker Page Opened"
-                eventProperties={{ locale, placement: "home_feature" }}
-              >
-                <Activity aria-hidden="true" size={20} />
-                {t.trackerTeaser.cta}
-              </TrackedLink>
-            </div>
-            <figure className="pulse-feature-preview" aria-hidden="true">
-              <svg
-                viewBox={`0 0 ${sparkWidth} ${sparkHeight}`}
-                preserveAspectRatio="none"
-                role="img"
-              >
-                <defs>
-                  <linearGradient id="pulse-spark" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="rgba(185,28,28,0.34)" />
-                    <stop offset="100%" stopColor="rgba(185,28,28,0)" />
-                  </linearGradient>
-                </defs>
-                <polygon points={sparkArea} fill="url(#pulse-spark)" />
-                <polyline
-                  points={sparkPoints}
-                  fill="none"
-                  stroke="#ef4444"
-                  strokeWidth="2.4"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </figure>
-            <div className="pulse-community">
-              <div className="pulse-community-copy">
-                <h3>{t.trackerTeaser.community.title}</h3>
-                <p>{t.trackerTeaser.community.body}</p>
-              </div>
-              <div className="pulse-community-actions">
-                <TrackedLink
-                  className="pulse-community-link"
-                  href={t.trackerTeaser.community.sisterHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  eventName="Sister Site Opened"
-                  eventProperties={{ locale, placement: "pulse_community" }}
-                >
-                  <ExternalLink aria-hidden="true" size={18} />
-                  {t.trackerTeaser.community.sisterLabel}
-                </TrackedLink>
-              </div>
-            </div>
-          </div>
+          <p className="photo-credit">{t.mapTeaser.source}</p>
         </section>
 
-        <section className="section map-teaser-band" id="map" aria-labelledby="map-teaser-title">
-          <div className="section-inner map-teaser">
-            <div className="map-teaser-copy">
-              <p className="kicker">{t.mapTeaser.kicker}</p>
-              <h2 id="map-teaser-title">{t.mapTeaser.title}</h2>
-              <p>{t.mapTeaser.body}</p>
-              <p className="map-teaser-source">{t.mapTeaser.source}</p>
-              <TrackedLink
-                className="button button-primary"
-                href={t.mapTeaser.href}
-                eventName="Map Page Opened"
-                eventProperties={{ locale, placement: "home_map" }}
-              >
-                <MapPinned aria-hidden="true" size={20} />
-                {t.mapTeaser.cta}
-              </TrackedLink>
-            </div>
-            {/* the same link again for the picture; the button above is the one in the tab order */}
-            <Link
-              className="map-teaser-preview"
-              href={t.mapTeaser.href}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <Image
-                src="/map/flamingo-map-preview.jpg"
-                alt=""
-                width={1280}
-                height={550}
-                sizes="(max-width: 900px) calc(100vw - 36px), 620px"
-              />
-            </Link>
-          </div>
-        </section>
+        <ExplainerSection locale={locale} />
 
-        <section className="section pledge-band" id="pledge">
+        <DemandsSection locale={locale} />
+
+        <GallerySection locale={locale} />
+
+        <ProjectsSection locale={locale} />
+
+        <section className="section home-section pledge-band" id="pledge">
           <div className="section-inner pledge-grid">
             <div className="section-copy">
-              <h2>{t.pledgeIntro.title}</h2>
-              <p>
-                <span className="pledge-body-wide">{t.pledgeIntro.body}</span>
-                <span className="pledge-body-phone">{t.pledgeIntro.bodyPhone}</span>
-              </p>
+              <p className="kicker">{c.join}</p>
+              <h2 id="pledge-title">{t.pledgeIntro.title}</h2>
               <div className="assurance-list">
                 {t.pledgeIntro.assurances.map((assurance, index) => {
                   const AssuranceIcon = assuranceIcons[index];
@@ -493,34 +261,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-
-        <section className="section overview-band" aria-labelledby="overview-title">
-          <div className="section-inner">
-            <h2 className="overview-cards-title" id="overview-title">
-              {t.overview.title}
-            </h2>
-            <div className="link-card-grid link-card-grid-five">
-              {overviewCards.map((card) => (
-                <TrackedLink
-                  className="link-card"
-                  href={card.href}
-                  key={card.href}
-                  eventName={card.eventName}
-                  eventProperties={{ locale, placement: "home_overview" }}
-                >
-                  <span className="link-card-icon" aria-hidden="true">
-                    <card.Icon size={22} />
-                  </span>
-                  <span className="link-card-text">
-                    <strong>{card.title}</strong>
-                    <small>{card.body}</small>
-                  </span>
-                  <ArrowRight className="link-card-arrow" aria-hidden="true" size={18} />
-                </TrackedLink>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
 
       <SiteFooter locale={locale} />
@@ -536,17 +276,7 @@ function WhatsAppIntakePanel({
   locale: Locale;
 }) {
   return (
-    <aside className="whatsapp-panel" aria-labelledby="whatsapp-title">
-      <div className="whatsapp-panel-heading">
-        <span className="qr-icon">
-          <QrCode aria-hidden="true" size={22} />
-        </span>
-        <div>
-          <h2 id="whatsapp-title">{content.title}</h2>
-          <p>{content.body}</p>
-        </div>
-      </div>
-
+    <aside className="whatsapp-panel" aria-labelledby="pledge-title">
       <div className="qr-card">
         <img src="/whatsapp-intake-qr.svg" alt={content.qrAlt} />
         <TrackedLink
@@ -562,16 +292,15 @@ function WhatsAppIntakePanel({
         </TrackedLink>
       </div>
 
-      <div className="template-panel">
-        <h3>{content.templateTitle}</h3>
-        <p>{content.templateIntro}</p>
+      <details className="template-panel">
+        <summary>{content.templateTitle}</summary>
+        <pre>{content.template}</pre>
         <CopyButton
           text={content.template}
           label={content.copyLabel}
           doneLabel={content.copiedLabel}
         />
-        <pre>{content.template}</pre>
-      </div>
+      </details>
     </aside>
   );
 }

@@ -1,37 +1,35 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   Activity,
-  ArrowRight,
+  ArrowDown,
   Backpack,
   CheckCircle2,
   Droplets,
-  Flag,
   Footprints,
-  GraduationCap,
-  HandHeart,
-  Landmark,
-  Mail,
   MapPinned,
-  Newspaper,
-  PlaneLanding,
-  Scale,
-  Shirt,
   Timer,
   Utensils,
 } from "lucide-react";
 import { content, SHOW_NEXT_MARCH, type Locale } from "@/lib/content";
-import { HistoryCarousel } from "@/components/history-carousel";
+import {
+  AccountabilityChapter,
+  DiasporaChapter,
+  SparkChapter,
+  TodayChapter,
+  ViolenceChapter,
+  WaveChapter,
+} from "@/components/protests-sections";
+import { MovedSectionRedirect } from "@/components/moved-section-redirect";
+import { chapterIds, protestsContent } from "@/lib/protests-content";
+import { chromeContent, siteLinks } from "@/lib/chrome-content";
 import { SectionViewTracker, TrackedLink } from "@/components/analytics-events";
 import { SiteFooter } from "@/components/site-footer";
+import { PageHero, PageHeroPanel, SectionHeading } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header";
 import routeMapImage from "@/docs/marshimi_i_diaspores_bulevard_sheshi.png";
 
 const googleMapsRouteUrl =
   "https://www.google.com/maps/dir/?api=1&origin=Sheshi+N%C3%ABn%C3%AB+Tereza%2C+Tiran%C3%AB&destination=Sheshi+Sk%C3%ABnderbej%2C+Tiran%C3%AB&travelmode=walking";
-
-// one per item of "beyond the square", in order: funds and supplies, media, academics, politicians, human rights, the open letters
-const beyondIcons = [HandHeart, Newspaper, GraduationCap, Landmark, Scale, Mail];
 
 const practicalAdviceIcons = [
   Droplets,
@@ -43,15 +41,13 @@ const practicalAdviceIcons = [
 ];
 
 /**
- * /marshimi: the diaspora's history in the Flamingo Revolution. It began as the
- * march page, so the URL stays and the march sections keep the ids they had on
- * the homepage (#context, #history, #marshimi): old /#history style links still
- * have somewhere to land.
+ * /marshimi, "Protestat": one story in six chapters (chapterIds), with the violence as its
+ * turning point. It began as the march page, so the URL stays and the parts keep the ids they
+ * had (#history, #abroad, #beyond, #marshimi). The demands are on the homepage.
  */
 export function MarchPage({ locale }: { locale: Locale }) {
   const t = content[locale];
-  const h = t.history;
-  const homeHref = locale === "sq" ? "/" : "/en";
+  const p = protestsContent[locale];
   const routeLayoutClassName = t.itinerary.showMap
     ? "route-layout"
     : "route-layout route-layout-single";
@@ -65,69 +61,42 @@ export function MarchPage({ locale }: { locale: Locale }) {
         current="march"
       />
 
-      <main>
-        <section className="march-hero">
-          <div className="section-inner march-hero-copy">
-            <p className="eyebrow">
-              <Flag aria-hidden="true" size={18} />
-              {t.marchPage.kicker}
-            </p>
-            <h1>{t.marchPage.title}</h1>
-            <p>{t.marchPage.body}</p>
-            <Link className="button button-primary" href={`${homeHref}#pledge`}>
-              <ArrowRight aria-hidden="true" size={20} />
-              {t.hero.primaryCta}
-            </Link>
-          </div>
-        </section>
+      <MovedSectionRedirect moved={{ context: siteLinks(locale).demands }} />
 
-        <section className="section origin-band" id="origin" aria-labelledby="origin-title">
-          <div className="section-inner origin">
-            <span className="origin-icon" aria-hidden="true">
-              <PlaneLanding size={26} />
-            </span>
-            <div className="section-heading">
-              <p className="kicker">{h.origin.kicker}</p>
-              <h2 id="origin-title">{h.origin.title}</h2>
-              <p>{h.origin.body}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section abroad-band" id="abroad" aria-labelledby="abroad-title">
-          <div className="section-inner">
-            <div className="section-heading">
-              <p className="kicker">{h.abroad.kicker}</p>
-              <h2 id="abroad-title">{h.abroad.title}</h2>
-              <p>{h.abroad.body}</p>
-              <TrackedLink
-                className="button button-secondary abroad-map-link"
-                href={t.mapTeaser.href}
-                eventName="Map Page Opened"
-                eventProperties={{ locale, placement: "history_abroad" }}
-              >
-                <MapPinned aria-hidden="true" size={20} />
-                {h.abroad.mapCta}
-              </TrackedLink>
-            </div>
-            <h3 className="carousel-heading">{h.abroad.highlightsTitle}</h3>
-            <HistoryCarousel items={h.abroad.moments} carousel={h.abroad.carousel} />
-          </div>
-        </section>
-
-        <section className="section history-band" id="history">
-          <div className="section-inner">
-            <div className="section-heading">
-              <p className="kicker">{t.pastMarches.kicker}</p>
-              <h2>{t.pastMarches.title}</h2>
-              <p>{t.pastMarches.body}</p>
-            </div>
-            <HistoryCarousel
-              items={t.pastMarches.items}
-              carousel={t.pastMarches.carousel}
+      <main className="alternating" id="main" tabIndex={-1}>
+        <PageHero
+          eyebrow={chromeContent[locale].protests}
+          title={p.hero.title}
+          lead={p.hero.lead}
+          aside={
+            <PageHeroPanel
+              title={chromeContent[locale].onThisPage}
+              links={[
+                ...chapterIds.map((id, index) => ({ href: `#${id}`, label: `${index + 1}. ${p.story[id].name}` })),
+                ...(SHOW_NEXT_MARCH ? [{ href: "#marshimi", label: t.march.kicker }] : []),
+              ]}
             />
+          }
+        >
+          <div className="page-hero-actions">
+            <a className="button button-primary" href="#violence">
+              <ArrowDown aria-hidden="true" size={20} />
+              {p.hero.cta}
+            </a>
           </div>
-        </section>
+        </PageHero>
+
+        <SparkChapter locale={locale} />
+
+        <WaveChapter locale={locale} />
+
+        <ViolenceChapter locale={locale} />
+
+        <AccountabilityChapter locale={locale} />
+
+        <DiasporaChapter locale={locale} />
+
+        <TodayChapter locale={locale} />
 
         {SHOW_NEXT_MARCH ? (
           <section className="section marshimi-band" id="marshimi">
@@ -137,11 +106,9 @@ export function MarchPage({ locale }: { locale: Locale }) {
               eventProperties={{ locale }}
             />
             <div className="section-inner">
-              <div className="section-heading marshimi-heading">
-                <p className="kicker">{t.march.kicker}</p>
-                <h2>{t.march.title}</h2>
+              <SectionHeading kicker={t.march.kicker} title={t.march.title}>
                 <p>{t.march.body}</p>
-              </div>
+              </SectionHeading>
 
               <div className="marshimi-part">
                 <div className="marshimi-part-head">
@@ -245,120 +212,6 @@ export function MarchPage({ locale }: { locale: Locale }) {
         </section>
         ) : null}
 
-        <section className="section beyond-band" id="beyond" aria-labelledby="beyond-title">
-          <div className="section-inner">
-            <div className="section-heading">
-              <p className="kicker">{h.beyond.kicker}</p>
-              <h2 id="beyond-title">{h.beyond.title}</h2>
-              <p>{h.beyond.body}</p>
-            </div>
-            {h.beyond.highlight ? (
-              <article className="history-item beyond-highlight">
-                <span className="history-date">
-                  <Flag aria-hidden="true" size={18} />
-                  {h.beyond.highlight.dateLabel}
-                </span>
-                <h3>{h.beyond.highlight.title}</h3>
-                <p className="history-route">
-                  <MapPinned aria-hidden="true" size={16} />
-                  {h.beyond.highlight.route}
-                </p>
-                <p>{h.beyond.highlight.summary}</p>
-              </article>
-            ) : null}
-            <div className="beyond-grid">
-              {h.beyond.items.map((item, index) => {
-                const ItemIcon = beyondIcons[index] ?? CheckCircle2;
-                return (
-                  <article className="beyond-item" key={item.title}>
-                    <span className="link-card-icon" aria-hidden="true">
-                      <ItemIcon size={22} />
-                    </span>
-                    <h3>{item.title}</h3>
-                    <p>{item.body}</p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="section context-band" id="context" aria-labelledby="context-title">
-          <div className="section-inner">
-            <div className="section-heading">
-              <p className="kicker">{t.context.kicker}</p>
-              <h2 id="context-title">{t.context.title}</h2>
-              <p>
-                {t.context.body.before}
-                <a
-                  className="context-link"
-                  href={t.context.body.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t.context.body.link}
-                </a>
-                {t.context.body.after}
-              </p>
-            </div>
-            {/* two cards per row: the two short demands, then the two lists, then the last one full width */}
-            <ol className="demand-grid">
-              {t.context.demands.map((demand, index) => (
-                <li className="demand-card" key={demand.text}>
-                  <span className="demand-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="demand-content">
-                    <p className="demand-text">{demand.text}</p>
-                    {demand.items ? (
-                      <ul className="demand-subgroup">
-                        {demand.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="context-closing">{t.context.closing}</p>
-          </div>
-        </section>
-
-        <section className="section shirts-teaser-band">
-          <div className="section-inner shirts-teaser">
-            <div className="section-copy">
-              <p className="kicker">{t.shirtsTeaser.kicker}</p>
-              <h2>{t.shirtsTeaser.title}</h2>
-              <p>{t.shirtsTeaser.body}</p>
-              <TrackedLink
-                className="button button-secondary"
-                href={t.shirtsTeaser.href}
-                eventName="Shirts Page Opened"
-                eventProperties={{ locale, placement: "march_teaser" }}
-              >
-                <Shirt aria-hidden="true" size={20} />
-                {t.shirtsTeaser.cta}
-              </TrackedLink>
-            </div>
-            <figure className="shirts-teaser-preview">
-              <div>
-                <Image
-                  src="/shirts/black-germany.jpg"
-                  alt={t.shirtsTeaser.previewAlt}
-                  width={256}
-                  height={448}
-                />
-                <Image
-                  src="/shirts/white-germany.jpg"
-                  alt=""
-                  width={256}
-                  height={488}
-                />
-              </div>
-            </figure>
-          </div>
-        </section>
       </main>
 
       <SiteFooter locale={locale} />

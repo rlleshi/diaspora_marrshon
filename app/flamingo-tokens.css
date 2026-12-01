@@ -1,0 +1,77 @@
+/*
+  Design tokens. Flamingo's pink, the flag's red and two typefaces on a neutral
+  charcoal-and-white ground. Charcoal bands (--night) are the same in both themes.
+*/
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --paper: #ffffff;
+  --paper-warm: #dcb78d;
+  --paper-cool: #f5f4f3;
+  --band: #eae8e5; /* every other section, on the pages that alternate */
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --text: #17181d;
+  --muted: #5d5e64;
+  --line: #dcdbd9;
+  --ink: #17181d;
+  --ink-reverse: #ffffff;
+  --accent: #ff69b8;
+  --accent-strong: #ef537d;
+  --accent-blue: #71b7da;
+  --accent-soft: #fbeef4;
+  --shadow: 0 18px 50px rgba(23, 24, 29, 0.08);
+  --font-body: var(--font-space-grotesk), "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --gutter: max(clamp(1.1rem, 3.5vw, 3.5rem), calc((100vw - 1600px) / 2));
+
+  /* accent-strong is too light for small text, so links and labels use --red */
+  --night: #1a1b20;
+  --night-soft: #222329;
+  --flag: #c8102e;
+  --red: #b3235a;
+  --red-dark: #85153f;
+  --green: #0f6b63;
+  --gold: #8a5a10;
+  /* pink, light to dark: the calendar's quiet nights to its biggest */
+  --ramp-1: #e58fae;
+  --ramp-2: #d96a93;
+  --ramp-3: #c64579;
+  --ramp-4: #a6275f;
+  --ramp-5: #7c1545;
+  --ramp-6: #520a2c;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121317;
+  --paper: #121317;
+  --paper-warm: #2a3944;
+  --paper-cool: #191a20;
+  --band: #24252d;
+  --surface: #1d1e25;
+  --surface-strong: #18232c;
+  --text: #f1efed;
+  --muted: #b3b1b5;
+  --line: #34353d;
+  --ink: #f1efed;
+  --ink-reverse: #121317;
+  --accent: #ff72bd;
+  --accent-strong: #ff8aa0;
+  --accent-blue: #78c6e8;
+  --accent-soft: #33202b;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+
+  --flag: #c8102e;
+  --red: #ff8aa0;
+  --red-dark: #ffb3c4;
+  --green: #5cc8b8;
+  --gold: #e3b257;
+  /* reversed on dark paper: the biggest night is the brightest */
+  --ramp-1: #7c3558;
+  --ramp-2: #9c426e;
+  --ramp-3: #bd5285;
+  --ramp-4: #dd6b9d;
+  --ramp-5: #f894b9;
+  --ramp-6: #ffc9da;
+}

@@ -41,8 +41,8 @@ export type SiteContent = {
     campaignTitle: {
       lead: string;
       accent: string;
+      tail: string;
     };
-    eyebrow: string;
     dateLabel: string;
     dateDay: string;
     dateMonth: string;
@@ -67,7 +67,6 @@ export type SiteContent = {
       };
       steps: [string, string, string];
     };
-    title: string;
     subtitle: string;
     subtitleEmphasis: string;
     badges: string[];
@@ -110,7 +109,7 @@ export type SiteContent = {
     href: string;
   };
   /**
-   * The homepage's opening statement, right under the hero: what the Flamingo
+   * The about page (/rreth-nesh): what the Flamingo
    * Revolution is, who we are and what we want, then the principle we stand on.
    * Written for a visitor who knows nothing about Albania.
    */
@@ -216,17 +215,10 @@ export type SiteContent = {
   context: {
     kicker: string;
     title: string;
-    body: {
-      before: string;
-      link: string;
-      href: string;
-      after: string;
-    };
     demands: Array<{
       text: string;
       items?: string[];
     }>;
-    closing: string;
   };
   /** the history page's own sections, around the marches carousel */
   history: {
@@ -239,7 +231,7 @@ export type SiteContent = {
       kicker: string;
       title: string;
       body: string;
-      /** heading above the carousel, so the five moments read as a selection, not the whole record */
+      /** heading above the carousel, so the moments read as a selection, not the whole record */
       highlightsTitle: string;
       /** shown in the same carousel as pastMarches, newest first */
       carousel: {
@@ -253,6 +245,7 @@ export type SiteContent = {
         title: string;
         route: string;
         summary: string;
+        source?: { name: string; href: string };
       }>;
       mapCta: string;
     };
@@ -288,6 +281,8 @@ export type SiteContent = {
       title: string;
       route: string;
       summary: string;
+      /** press coverage of the day, where there is some */
+      source?: { name: string; href: string };
     }>;
   };
   form: {
@@ -361,10 +356,10 @@ export const content: Record<Locale, SiteContent> = {
     },
     hero: {
       campaignTitle: {
-        lead: "Flamingo Revolution",
-        accent: "Diaspora",
+        lead: "Diaspora mbështet",
+        accent: "Revolucionin Flamingo",
+        tail: "në Shqipëri",
       },
-      eyebrow: "Me sheshin në Tiranë",
       dateLabel: "Data e marshimit",
       dateDay: "Do",
       dateMonth: "NJOFTOHET",
@@ -378,20 +373,12 @@ export const content: Record<Locale, SiteContent> = {
         label: "Thirrje për çdo shqiptar jashtë vendit",
         title: "Kthehu.",
         subtitle: "Sheshi të pret.",
-        // take the date out after 29 November 2026
-        date: {
-          day: "28-29",
-          month: "nëntor",
-          meta: "Protesta kombëtare",
-          note: "Një ditë e veçantë pavarësie dhe çlirimi",
-        },
         steps: [
           "Na thuaj në WhatsApp kur vjen",
           "Merr me vete familjen dhe miqtë",
           "Bashkohu në protestë, çdo ditë",
         ],
       },
-      title: "Kur dheu jep zë, diaspora zbret.",
       subtitle:
         "Qindra protesta në qytetet ku jetojmë dhe marshime në Tiranë, në mbështetje të sheshit.",
       subtitleEmphasis: "Paqësisht, vetëm nën flamurin shqiptar.",
@@ -495,8 +482,8 @@ export const content: Record<Locale, SiteContent> = {
       kicker: "Historiku",
       title: "Çfarë ka bërë diaspora për Revolucionin Flamingo.",
       body: SHOW_NEXT_MARCH
-        ? "Protestat jashtë Shqipërisë, autokolonat dhe marshimet në Tiranë, marshimi i radhës dhe kërkesat e protestës."
-        : "Protestat jashtë Shqipërisë, autokolonat dhe marshimet në Tiranë, ndihma për sheshin dhe kërkesat e protestës.",
+        ? "Protestat jashtë Shqipërisë, autokolonat dhe marshimet në Tiranë, marshimi i radhës dhe ndihma për sheshin."
+        : "Protestat jashtë Shqipërisë, autokolonat dhe marshimet në Tiranë dhe ndihma për sheshin.",
     },
     march: {
       kicker: "Marshimi",
@@ -636,12 +623,6 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
     context: {
       kicker: "Pse protestojmë",
       title: "Për të futur Shqipërinë në rrugën e zhvillimit të përshpejtuar",
-      body: {
-        before: "Zaten si ",
-        link: "tigrat e Azisë",
-        href: "https://www.youtube.com/watch?v=XF3nEmKziWU",
-        after: " në shekullin e kaluar.",
-      },
       demands: [
         { text: "Dorëheqjen e panegociueshme të Kryeministrit dhe të qeverisë." },
         {
@@ -670,8 +651,6 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
             "Hartimin e një kontrate të re sociale mes qytetarëve dhe shtetit, pas konsultimit me intelektualë, ekspertë teknikë dhe qytetarë apartiakë të propozuar nga sheshi i protestës.",
         },
       ],
-      closing:
-        "Gjithë shqiptaria zbret kur mëmëdheu thërret.",
     },
     history: {
       origin: {
@@ -683,7 +662,7 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
       abroad: {
         kicker: "Jashtë Shqipërisë",
         title: "Qindra protesta në qytetet ku jetojmë.",
-        body: `Jashtë Shqipërisë janë mbajtur ${protestsAbroad} protesta në ${citiesAbroad} qytete të ${countriesAbroad} shteteve, sipas hartës vullnetare Flamingo Map (gjendja më ${mapDate(mapSnapshot.asOf, "sq")}). Në shumë qytete protestat u bënë të përjavshme: në Mynih, Londër, Milano, Berlin, Frankfurt dhe Vjenë, diaspora doli pothuajse çdo javë gjatë gjithë verës.`,
+        body: `Në shumë qytete protestat u bënë të përjavshme: në Mynih, Londër, Milano, Berlin, Frankfurt dhe Vjenë, diaspora doli pothuajse çdo javë gjatë gjithë verës.`,
         highlightsTitle: "Disa nga momentet kryesore",
         carousel: {
           regionLabel: "Disa nga momentet kryesore të protestave jashtë Shqipërisë",
@@ -694,6 +673,7 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
         moments: [
           {
             dateLabel: "11 nëntor 2026",
+            source: { name: "Oculus News", href: "https://www.ocnal.com/2026/11/albanian-diaspora-protests-against-edi.html" },
             title: "Rama në Dublin",
             route: "Dublin, Irlandë",
             summary:
@@ -701,6 +681,7 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
           },
           {
             dateLabel: "3 tetor 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/Albania-is-not-for-sale-with-flamingos-and-a-giant-national-flag-as-Albanians-protested-in-Brussels/" },
             title: "Para Komisionit Evropian",
             route: "Bruksel, Belgjikë",
             summary:
@@ -715,13 +696,23 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
           },
           {
             dateLabel: "16 qershor 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/rama-duhet-te-largohet-sepse-nuk-perfaqeson-interesin-e-shqiperise-organizatorja-e-protestes-ne-gjermani-mund-te-rrezikonim-edhe-deportimin/" },
             title: "Rama në Berlin",
             route: "Berlin, Gjermani",
             summary:
               "Në Berlin, shqiptarët protestuan kur Rama doli nga një konferencë gjatë vizitës së tij në Gjermani.",
           },
           {
+            dateLabel: "14 qershor 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/nuk-ka-si-ty-o-shqiperia-ime-paralel-me-tiranen-shqiptaret-ne-mynih-proteste-kerkohet-largimi-i-kryeministrit-rama-nburg-berisha-nburg/" },
+            title: "Mynihu, paralel me Tiranën",
+            route: "Mynih, Gjermani",
+            summary:
+              "Ndërsa në Tiranë mbahej dita e 15-të e protestës, shqiptarët u mblodhën në Mynih, kërkuan dorëheqjen e Ramës dhe largimin e kastës së vjetër politike.",
+          },
+          {
             dateLabel: "5-6 qershor 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/shqiptaret-ne-kembe-protestat-kunder-rames-perhapen-ne-diaspore-neser-tubim-ne-frankfurt/" },
             title: "Protestat e para të diasporës",
             route: "Berlin, Mynih, Londër, Vjenë, Frankfurt",
             summary:
@@ -789,6 +780,14 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
       },
       items: [
         {
+          dateLabel: "28 nëntor 2026",
+          source: { name: "Albeu", href: "https://albeu.com/english/video-convoy-arrives-in-tirana-as-diaspora-albanians-join-national-protest-in-skanderbeg-square/1118851/" },
+          title: "Autokolona e Ditës së Pavarësisë",
+          route: "Sheshi Skënderbej",
+          summary:
+            "Një autokolonë e diasporës mbërriti në Tiranë dhe shqiptarë nga disa vende iu bashkuan protestës në 114-vjetorin e Pavarësisë, me flamuj kuq e zi në Sheshin Skënderbej.",
+        },
+        {
           dateLabel: "16-19 tetor 2026",
           title: "Diaspora kthehet për studentët",
           route: "Tiranë, në protestën e studentëve",
@@ -804,6 +803,7 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
         },
         {
           dateLabel: "14-16 gusht 2026",
+          source: { name: "Pressenza", href: "https://www.pressenza.com/2026/08/hundreds-of-the-albanian-diaspora-expected-in-tirana-for-day-76-of-flamingo-revolution-protests/" },
           title: "Marshimi i tretë i diasporës",
           route: "Bulevardi i Ri → Sheshi Skënderbej",
           summary:
@@ -818,6 +818,7 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
         },
         {
           dateLabel: "20 qershor 2026",
+          source: { name: "Al Jazeera", href: "https://www.aljazeera.com/gallery/2026/6/21/albanian-protesters-rally-against-kushner-backed-resort-in-protected-area" },
           title: "Autokolonat dhe marshimi i parë",
           route: "Bulevardi i Ri → Sheshi Skënderbej",
           summary:
@@ -899,10 +900,10 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
     },
     hero: {
       campaignTitle: {
-        lead: "Flamingo Revolution",
-        accent: "Diaspora",
+        lead: "Diaspora support for the",
+        accent: "Flamingo Revolution",
+        tail: "in Albania",
       },
-      eyebrow: "With the square in Tirana",
       dateLabel: "March date",
       dateDay: "TBA",
       dateMonth: "NEXT DATE",
@@ -916,20 +917,12 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
         label: "A call to every Albanian abroad",
         title: "Come home.",
         subtitle: "The square is waiting.",
-        // take the date out after 29 November 2026
-        date: {
-          day: "28-29",
-          month: "November",
-          meta: "National protest",
-          note: "A special day of independence and liberation",
-        },
         steps: [
           "Tell us on WhatsApp you're coming",
           "Bring your family and friends",
           "Join the protest, any day",
         ],
       },
-      title: "When the land speaks, the diaspora descends.",
       subtitle:
         "Hundreds of protests in the cities where we live, and marches in Tirana, in support of the square.",
       subtitleEmphasis: "Peacefully, under the Albanian flag only.",
@@ -1033,8 +1026,8 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
       kicker: "History",
       title: "What the diaspora has done for the Flamingo Revolution.",
       body: SHOW_NEXT_MARCH
-        ? "The protests outside Albania, the convoys and marches in Tirana, the next march and the protest's demands."
-        : "The protests outside Albania, the convoys and marches in Tirana, the help for the square and the protest's demands.",
+        ? "The protests outside Albania, the convoys and marches in Tirana, the next march and the help for the square."
+        : "The protests outside Albania, the convoys and marches in Tirana and the help for the square.",
     },
     march: {
       kicker: "The march",
@@ -1174,12 +1167,6 @@ I can help the protest with: [how you can help]`,
     context: {
       kicker: "Why we protest",
       title: "To put Albania on the path of accelerated development",
-      body: {
-        before: "Like the ",
-        link: "Asian tigers",
-        href: "https://www.youtube.com/watch?v=XF3nEmKziWU",
-        after: " of the last century.",
-      },
       demands: [
         { text: "The non-negotiable resignation of the Prime Minister and the government." },
         {
@@ -1208,8 +1195,6 @@ I can help the protest with: [how you can help]`,
             "A new social contract between citizens and the state, drafted after consultation with intellectuals, technical experts, and non-partisan citizens proposed by the protest square.",
         },
       ],
-      closing:
-        "All Albanians turn out when the motherland calls.",
     },
     history: {
       origin: {
@@ -1221,7 +1206,7 @@ I can help the protest with: [how you can help]`,
       abroad: {
         kicker: "Outside Albania",
         title: "Hundreds of protests in the cities where we live.",
-        body: `Outside Albania, ${protestsAbroad} protests have been held in ${citiesAbroad} cities in ${countriesAbroad} countries, according to the volunteer Flamingo Map (as of ${mapDate(mapSnapshot.asOf, "en")}). In many cities they became weekly: in Munich, London, Milan, Berlin, Frankfurt and Vienna the diaspora came out almost every week all summer.`,
+        body: `In many cities the protests became weekly: in Munich, London, Milan, Berlin, Frankfurt and Vienna the diaspora came out almost every week all summer.`,
         highlightsTitle: "Some of the highlights",
         carousel: {
           regionLabel: "Some highlights of the protests outside Albania",
@@ -1232,6 +1217,7 @@ I can help the protest with: [how you can help]`,
         moments: [
           {
             dateLabel: "11 November 2026",
+            source: { name: "Oculus News", href: "https://www.ocnal.com/2026/11/albanian-diaspora-protests-against-edi.html" },
             title: "Rama in Dublin",
             route: "Dublin, Ireland",
             summary:
@@ -1239,6 +1225,7 @@ I can help the protest with: [how you can help]`,
           },
           {
             dateLabel: "3 October 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/Albania-is-not-for-sale-with-flamingos-and-a-giant-national-flag-as-Albanians-protested-in-Brussels/" },
             title: "Outside the European Commission",
             route: "Brussels, Belgium",
             summary:
@@ -1253,13 +1240,23 @@ I can help the protest with: [how you can help]`,
           },
           {
             dateLabel: "16 June 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/rama-duhet-te-largohet-sepse-nuk-perfaqeson-interesin-e-shqiperise-organizatorja-e-protestes-ne-gjermani-mund-te-rrezikonim-edhe-deportimin/" },
             title: "Rama in Berlin",
             route: "Berlin, Germany",
             summary:
               "In Berlin, Albanians protested as Rama left a conference during his visit to Germany.",
           },
           {
+            dateLabel: "14 June 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/nuk-ka-si-ty-o-shqiperia-ime-paralel-me-tiranen-shqiptaret-ne-mynih-proteste-kerkohet-largimi-i-kryeministrit-rama-nburg-berisha-nburg/" },
+            title: "Munich, alongside Tirana",
+            route: "Munich, Germany",
+            summary:
+              "While Tirana held the protest's 15th day, Albanians gathered in Munich, calling for Rama's resignation and the removal of the old political caste.",
+          },
+          {
             dateLabel: "5-6 June 2026",
+            source: { name: "BalkanWeb", href: "https://www.balkanweb.com/en/shqiptaret-ne-kembe-protestat-kunder-rames-perhapen-ne-diaspore-neser-tubim-ne-frankfurt/" },
             title: "The diaspora's first protests",
             route: "Berlin, Munich, London, Vienna, Frankfurt",
             summary:
@@ -1327,6 +1324,14 @@ I can help the protest with: [how you can help]`,
       },
       items: [
         {
+          dateLabel: "November 28, 2026",
+          source: { name: "Albeu", href: "https://albeu.com/english/video-convoy-arrives-in-tirana-as-diaspora-albanians-join-national-protest-in-skanderbeg-square/1118851/" },
+          title: "The Independence Day convoy",
+          route: "Skanderbeg Square",
+          summary:
+            "A diaspora convoy reached Tirana and Albanians from several countries joined the protest on the 114th anniversary of independence, with red-and-black flags in Skanderbeg Square.",
+        },
+        {
           dateLabel: "October 16-19, 2026",
           title: "The diaspora returns for the students",
           route: "Tirana, at the students' protest",
@@ -1342,6 +1347,7 @@ I can help the protest with: [how you can help]`,
         },
         {
           dateLabel: "August 14-16, 2026",
+          source: { name: "Pressenza", href: "https://www.pressenza.com/2026/08/hundreds-of-the-albanian-diaspora-expected-in-tirana-for-day-76-of-flamingo-revolution-protests/" },
           title: "The third diaspora march",
           route: "Bulevardi i Ri → Skanderbeg Square",
           summary:
@@ -1356,6 +1362,7 @@ I can help the protest with: [how you can help]`,
         },
         {
           dateLabel: "June 20, 2026",
+          source: { name: "Al Jazeera", href: "https://www.aljazeera.com/gallery/2026/6/21/albanian-protesters-rally-against-kushner-backed-resort-in-protected-area" },
           title: "The convoys and the first march",
           route: "Bulevardi i Ri → Skanderbeg Square",
           summary:

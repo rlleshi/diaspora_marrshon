@@ -7,6 +7,7 @@ import {
 } from "@/components/participation/ParticipationChart";
 import { DayLog } from "@/components/participation/DayLog";
 import { SiteFooter } from "@/components/site-footer";
+import { PageHero } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header";
 import { participation } from "@/data/participation";
 import { pulsiDatasetJsonLd } from "@/lib/metadata";
@@ -23,7 +24,7 @@ const COPY: Record<
     explainer: string;
     methodology: string;
     /** one line under the intro: since when and where, how it is measured, a jump to
-     *  the method, and a link to the homepage mission for readers new to the protest */
+     *  the method, and a link to the about page for readers new to the protest */
     facts: { since: string; method: string; how: string; about: string; aboutHref: string };
     disclaimer: string;
     labels: ChartLabels;
@@ -49,7 +50,7 @@ const COPY: Record<
       method: "vlerësim me AI nga transmetimet live",
       how: "Si llogaritet",
       about: "Rreth protestës",
-      aboutHref: "/#mission",
+      aboutHref: "/rreth-nesh",
     },
     disclaimer:
       "Shënim: shifrat nuk mund të jenë plotësisht të sakta, për shkak të kufizimeve të kamerave gjatë transmetimit si dhe saktësisë së modeleve të inteligjencës artificiale.",
@@ -138,7 +139,7 @@ const COPY: Record<
       method: "AI estimate from livestreams",
       how: "How it's counted",
       about: "About the protest",
-      aboutHref: "/en#mission",
+      aboutHref: "/en/rreth-nesh",
     },
     disclaimer:
       "Note: the numbers cannot be fully accurate due to camera limitations during the livestream and the accuracy of machine-learning models.",
@@ -231,19 +232,13 @@ export function LiveTrackerPage({ locale }: { locale: Locale }) {
         current="tracker"
       />
 
-      <main>
-        <section className="section tracker-band" id="participation">
-          <div className="section-inner">
-            <div className="section-heading">
-              <p className="kicker">{t.eyebrow}</p>
-              <h1 className="tracker-title">
-                {t.title}
-                <span className="tracker-live">
-                  <span className="tracker-live-dot" aria-hidden="true" />
-                  {t.liveLabel}
-                </span>
-              </h1>
-              <p className="participation-caption">
+      <main id="main" tabIndex={-1}>
+        <PageHero
+          compact
+          eyebrow={t.eyebrow}
+          title={t.title}
+          lead={
+            <>
                 {t.intro.before}
                 <a
                   className="context-link"
@@ -254,8 +249,16 @@ export function LiveTrackerPage({ locale }: { locale: Locale }) {
                   {t.intro.link}
                 </a>
                 {t.intro.after}
-              </p>
-              <p className="tracker-explainer">{t.explainer}</p>
+            </>
+          }
+        >
+          <p className="tracker-explainer">
+            <span className="tracker-live">
+              <span className="tracker-live-dot" aria-hidden="true" />
+              {t.liveLabel}
+            </span>
+            {t.explainer}
+          </p>
               <p className="tracker-facts">
                 {t.facts.since}
                 <span aria-hidden="true"> · </span>
@@ -270,7 +273,10 @@ export function LiveTrackerPage({ locale }: { locale: Locale }) {
                   {t.facts.about}
                 </Link>
               </p>
-            </div>
+        </PageHero>
+
+        <section className="section tracker-band" id="participation">
+          <div className="section-inner">
             <figure className="participation-figure">
               <ParticipationChart locale={locale} labels={t.labels} />
               <figcaption className="participation-method" id="method">

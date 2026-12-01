@@ -1,5 +1,7 @@
 import { RootDocument, rootMetadata, rootViewport } from "@/components/root-document";
+import "../flamingo-tokens.css";
 import "../globals.css";
+import "../flamingo.css";
 
 export const metadata = rootMetadata("sq");
 export const viewport = rootViewport;

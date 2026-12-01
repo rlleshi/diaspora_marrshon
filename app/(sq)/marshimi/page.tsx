@@ -1,14 +1,12 @@
 import { MarchPage } from "@/components/march-page";
-import { SHOW_NEXT_MARCH } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   locale: "sq",
   path: "/marshimi",
-  title: "Historiku i diasporës në Revolucionin Flamingo | Flamingo Revolution Diaspora",
-  description: SHOW_NEXT_MARCH
-    ? "Çfarë ka bërë diaspora shqiptare për Revolucionin Flamingo: protestat jashtë Shqipërisë, autokolonat dhe marshimet në Tiranë që nga 20 qershori 2026, marshimi i radhës dhe kërkesat e protestës."
-    : "Çfarë ka bërë diaspora shqiptare për Revolucionin Flamingo: protestat jashtë Shqipërisë, autokolonat dhe marshimet në Tiranë që nga 20 qershori 2026, ndihma për sheshin dhe kërkesat e protestës.",
+  title: "Protestat në Shqipëri 2026: dhuna ndaj protestuesve dhe diaspora | Flamingo Revolution Diaspora",
+  description:
+    "Protestat e Revolucionit Flamingo që nga 31 maji 2026: dhuna ndaj protestuesve, arrestimet e të lënduarit sipas burimeve, shkaqet, kronologjia dhe çfarë ka bërë diaspora.",
 });
 
 export default function Page() {

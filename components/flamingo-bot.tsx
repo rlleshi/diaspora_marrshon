@@ -21,10 +21,12 @@ export function FlamingoBot({ botOrigin }: { botOrigin: string }) {
     widget.setAttribute("api-base", base);
     widget.setAttribute("asset-base", `${base}/widget/media`);
     widget.setAttribute("button-label", "Pyet Flamingon");
-    widget.style.setProperty("--flamingo-accent", "var(--red)");
-    widget.style.setProperty("--flamingo-ink", "var(--ink)");
-    widget.style.setProperty("--flamingo-muted", "var(--muted)");
-    widget.style.setProperty("--flamingo-paper", "var(--paper)");
+    widget.style.setProperty("--flamingo-accent", "var(--accent)");
+    // the widget's button text is always white and its bubbles always pale, so it
+    // keeps the light theme's values in both themes
+    widget.style.setProperty("--flamingo-ink", "#17181d");
+    widget.style.setProperty("--flamingo-muted", "#5d5e64");
+    widget.style.setProperty("--flamingo-paper", "#ffffff");
     const trackLauncher = (event: MouseEvent) => {
       if (
         event.composedPath().some(

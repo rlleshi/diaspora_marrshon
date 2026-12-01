@@ -3,6 +3,7 @@ import { Activity } from "lucide-react";
 import type { Locale } from "@/lib/content";
 import { methodologyPageContent } from "@/lib/methodology-content";
 import { SiteFooter } from "@/components/site-footer";
+import { PageHero, ProseSection } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header";
 
 /** How the Pulsi index is made, its limits, and where to get the data and code. */
@@ -17,26 +18,21 @@ export function MethodologyPage({ locale }: { locale: Locale }) {
         placement="methodology_header"
       />
 
-      <main className="section contact-band">
-        <div className="section-inner privacy-inner">
-          <div className="section-heading">
-            <p className="kicker">{t.kicker}</p>
-            <h1>{t.title}</h1>
-            <p>{t.lead}</p>
-            <p className="privacy-updated">{t.updated}</p>
-          </div>
-
+      <main id="main" tabIndex={-1}>
+        <PageHero eyebrow={t.kicker} title={t.title} lead={t.lead} compact>
+          <p className="page-hero-note">{t.updated}</p>
+        </PageHero>
+        <div className="section contact-band">
+        <div className="section-inner">
           {t.sections.map((section) => (
-            <section className="privacy-section" key={section.title}>
-              <h2>{section.title}</h2>
+            <ProseSection title={section.title} key={section.title}>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </section>
+            </ProseSection>
           ))}
 
-          <section className="privacy-section">
-            <h2>{t.resourcesTitle}</h2>
+          <ProseSection title={t.resourcesTitle}>
             <ul className="methodology-resources">
               {t.resources.map((resource) => (
                 <li key={resource.href}>
@@ -55,12 +51,13 @@ export function MethodologyPage({ locale }: { locale: Locale }) {
               </Link>
               {t.corrections.after}
             </p>
-          </section>
+          </ProseSection>
 
-          <Link className="button button-primary privacy-contact" href={t.trackerHref}>
+          <Link className="button button-primary prose-action" href={t.trackerHref}>
             <Activity aria-hidden="true" size={18} />
             {t.trackerLabel}
           </Link>
+        </div>
         </div>
       </main>
 

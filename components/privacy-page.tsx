@@ -3,6 +3,7 @@ import { Mail } from "lucide-react";
 import type { Locale } from "@/lib/content";
 import { privacyPageContent } from "@/lib/privacy-content";
 import { SiteFooter } from "@/components/site-footer";
+import { PageHero, ProseSection } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header";
 
 export function PrivacyPage({ locale }: { locale: Locale }) {
@@ -16,28 +17,25 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
         placement="privacy_header"
       />
 
-      <main className="section contact-band">
-        <div className="section-inner privacy-inner">
-          <div className="section-heading">
-            <p className="kicker">{t.kicker}</p>
-            <h1>{t.title}</h1>
-            <p>{t.lead}</p>
-            <p className="privacy-updated">{t.updated}</p>
-          </div>
-
+      <main id="main" tabIndex={-1}>
+        <PageHero eyebrow={t.kicker} title={t.title} lead={t.lead} compact>
+          <p className="page-hero-note">{t.updated}</p>
+        </PageHero>
+        <div className="section contact-band">
+        <div className="section-inner">
           {t.sections.map((section) => (
-            <section className="privacy-section" key={section.title}>
-              <h2>{section.title}</h2>
+            <ProseSection title={section.title} key={section.title}>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </section>
+            </ProseSection>
           ))}
 
-          <Link className="button button-primary privacy-contact" href={t.contactHref}>
+          <Link className="button button-primary prose-action" href={t.contactHref}>
             <Mail aria-hidden="true" size={18} />
             {t.contactLabel}
           </Link>
+        </div>
         </div>
       </main>
 

@@ -4,6 +4,7 @@ import { scandalsFor } from "@/data/scandals-en";
 import { scandalsPageContent, statusBucketOrder } from "@/lib/scandals-content";
 import { ScandalsExplorer } from "@/components/scandals-explorer";
 import { SiteFooter } from "@/components/site-footer";
+import { PageHero, StatTiles } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header";
 
 // Rama's tenure (2013–2026), not derived from scandal yearStart values —
@@ -29,32 +30,32 @@ export function ScandalsPage({ locale }: { locale: Locale }) {
         current="scandals"
       />
 
-      <main>
+      <main className="alternating" id="main" tabIndex={-1}>
+        <PageHero
+          eyebrow={t.hero.kicker}
+          title={t.hero.title}
+          lead={t.hero.intro}
+          compact
+        />
+
         <section className="section scandals-hero-band">
           <div className="section-inner">
-            <p className="kicker">{t.hero.kicker}</p>
-            <h1 className="scandals-title">{t.hero.title}</h1>
-            <p className="scandals-intro">{t.hero.intro}</p>
             <p className="scandals-methodology">{t.hero.methodology}</p>
             {t.hero.translationNote ? (
               <p className="scandals-en-note">{t.hero.translationNote}</p>
             ) : null}
 
             <div className="dossier-stats">
-              <div>
-                <span className="stat-num">{scandals.length}</span>
-                <span className="stat-label">{t.dashboard.totalLabel}</span>
-                <span className="stat-sub">{t.dashboard.totalSuffix}</span>
-              </div>
-              <div>
-                <span className="stat-num">
-                  {GOVERNANCE_END_YEAR - GOVERNANCE_START_YEAR + 1}
-                </span>
-                <span className="stat-label">{t.dashboard.yearsLabel}</span>
-                <span className="stat-sub">
-                  {GOVERNANCE_START_YEAR}–{GOVERNANCE_END_YEAR}
-                </span>
-              </div>
+              <StatTiles
+                stats={[
+                  { value: scandals.length, label: t.dashboard.totalLabel, note: t.dashboard.totalSuffix },
+                  {
+                    value: GOVERNANCE_END_YEAR - GOVERNANCE_START_YEAR + 1,
+                    label: t.dashboard.yearsLabel,
+                    note: `${GOVERNANCE_START_YEAR}–${GOVERNANCE_END_YEAR}`,
+                  },
+                ]}
+              />
               <div className="status-panel">
                 <div
                   className="status-bar"

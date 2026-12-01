@@ -50,17 +50,17 @@ export function pulseOgImage(locale: Locale) {
           display: "flex",
           flexDirection: "column",
           padding: `48px ${PAD_X}px`,
-          background: "#fffaf2",
-          color: "#151515",
+          background: "#fff8ef",
+          color: "#141414",
         }}
       >
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 3, color: "#b91c1c" }}>
+        <div style={{ display: "flex", fontSize: 22, letterSpacing: 3, color: "#b3235a" }}>
           {t.kicker}
         </div>
         <div style={{ display: "flex", marginTop: 8, fontSize: 68, lineHeight: 1 }}>
           {t.title(participation.length)}
         </div>
-        <div style={{ display: "flex", marginTop: 14, fontSize: 28, color: "#5f625f" }}>
+        <div style={{ display: "flex", marginTop: 14, fontSize: 28, color: "#5a514b" }}>
           {t.sub}
         </div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 30, gap: 40 }}>
@@ -81,15 +81,15 @@ export function pulseOgImage(locale: Locale) {
                         width: cell - GAP,
                         height: cell - GAP,
                         borderRadius: 5,
-                        background: "rgba(222, 215, 204, 0.3)",
+                        background: "#dff4fb",
                       }}
                     >
                       {/* a night with no figure is a hollow ring, as on the site */}
                       <div
                         style={
                           isMeasured(d)
-                            ? { width: dot, height: dot, borderRadius: dot, background: "#b91c1c" }
-                            : { width: dot, height: dot, borderRadius: dot, border: "1.5px solid #5f625f" }
+                            ? { width: dot, height: dot, borderRadius: dot, background: "#b3235a" }
+                            : { width: dot, height: dot, borderRadius: dot, border: "1.5px solid #5a514b" }
                         }
                       />
                     </div>
@@ -105,14 +105,14 @@ export function pulseOgImage(locale: Locale) {
               width: KEY_WIDTH,
               fontSize: 24,
               lineHeight: 1.4,
-              color: "#5f625f",
+              color: "#5a514b",
             }}
           >
             <div style={{ display: "flex" }}>{t.key[0]}</div>
             <div style={{ display: "flex" }}>{t.key[1]}</div>
           </div>
         </div>
-        <div style={{ display: "flex", marginTop: "auto", fontSize: 20, color: "#5f625f" }}>
+        <div style={{ display: "flex", marginTop: "auto", fontSize: 20, color: "#5a514b" }}>
           {t.source}
         </div>
       </div>

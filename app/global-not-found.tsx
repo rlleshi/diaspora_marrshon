@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Flag } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+import { PageHero } from "@/components/page-hero";
+import { fontClassName, themeScript } from "@/components/root-document";
+import "./flamingo-tokens.css";
 import "./globals.css";
+import "./flamingo.css";
 
 // The site has two root layouts (app/(sq) and app/en), so an unknown URL has no
 // layout to render inside; this page carries its own <html>.
@@ -12,31 +16,28 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="sq">
+    <html lang="sq" className={fontClassName} data-theme="light" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <div className="site-shell">
-          <header className="site-header">
-            <Link href="/" className="brand">
-              <Flag aria-hidden="true" size={22} />
-              <span>Flamingo Diaspora</span>
-            </Link>
+          <header className="topbar">
+            <BrandLogo locale="sq" />
           </header>
-          <main className="section">
-            <div className="section-inner">
-              <h1>404</h1>
-              <p>
-                Kjo faqe nuk u gjet.{" "}
-                <Link className="context-link" href="/">
+          <main id="main" tabIndex={-1}>
+            <PageHero
+              eyebrow="404"
+              title="Kjo faqe nuk u gjet."
+              lead={<span lang="en">This page could not be found.</span>}
+            >
+              <div className="page-hero-actions">
+                <Link className="button button-primary" href="/">
                   Kthehu te faqja kryesore
                 </Link>
-              </p>
-              <p lang="en">
-                This page could not be found.{" "}
-                <Link className="context-link" href="/en">
+                <Link className="button button-secondary" href="/en" lang="en">
                   Back to the homepage
                 </Link>
-              </p>
-            </div>
+              </div>
+            </PageHero>
           </main>
         </div>
       </body>

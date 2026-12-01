@@ -1134,18 +1134,18 @@ export function ParticipationChart({
       >
         <defs>
           <linearGradient id="pc-line-grad" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#7f1111" />
-            <stop offset="0.55" stopColor="#b91c1c" />
-            <stop offset="1" stopColor="#b7791f" />
+            <stop offset="0" stopColor="var(--red-dark)" />
+            <stop offset="0.55" stopColor="var(--red)" />
+            <stop offset="1" stopColor="var(--gold)" />
           </linearGradient>
           <linearGradient id="pc-area-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#d4453f" stopOpacity="0.34" />
-            <stop offset="0.45" stopColor="#b91c1c" stopOpacity="0.2" />
-            <stop offset="1" stopColor="#b91c1c" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--accent-strong)" stopOpacity="0.34" />
+            <stop offset="0.45" stopColor="var(--red)" stopOpacity="0.2" />
+            <stop offset="1" stopColor="var(--red)" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="pc-peak-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#d4453f" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#d4453f" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--accent-strong)" stopOpacity="0.55" />
+            <stop offset="1" stopColor="var(--accent-strong)" stopOpacity="0" />
           </radialGradient>
           <filter id="pc-grain">
             <feTurbulence
@@ -1178,7 +1178,7 @@ export function ParticipationChart({
           y="0"
           width={view.width}
           height={view.height}
-          fill="#fffaf2"
+          fill="var(--surface)"
           filter="url(#pc-grain)"
           opacity="0.9"
         />
@@ -1194,7 +1194,7 @@ export function ParticipationChart({
               y={plot.top}
               width={slotWidth}
               height={plot.bottom - plot.top}
-              fill="#b7791f"
+              fill="var(--gold)"
               opacity="0.08"
             />
           ))}
@@ -1207,7 +1207,7 @@ export function ParticipationChart({
               x2={plot.right}
               y1={g.y}
               y2={g.y}
-              stroke="#ded7cc"
+              stroke="var(--line)"
               strokeWidth="1"
               opacity={i === 0 ? 0.9 : 0.5}
             />
@@ -1217,7 +1217,7 @@ export function ParticipationChart({
               }
               x={plot.left + 4}
               y={g.y - 6}
-              fill="#5f625f"
+              fill="var(--muted)"
             >
               {g.label}
             </text>
@@ -1228,7 +1228,7 @@ export function ParticipationChart({
         <text
           className="pc-ylabel pc-ytitle"
           transform={`translate(${plot.left / 2}, ${(plot.top + plot.bottom) / 2}) rotate(-90)`}
-          fill="#5f625f"
+          fill="var(--muted)"
           textAnchor="middle"
           dominantBaseline="central"
         >
@@ -1242,7 +1242,7 @@ export function ParticipationChart({
             className="pc-xlabel"
             x={xOf(day)}
             y={plot.bottom + 28}
-            fill="#5f625f"
+            fill="var(--muted)"
             textAnchor="middle"
           >
             {/* "Dita 1" overruns the left edge of a phone-width plot */}
@@ -1263,7 +1263,7 @@ export function ParticipationChart({
             d={geo.meanPath}
             style={morphD(geo.meanPath)}
             fill="none"
-            stroke="#5f625f"
+            stroke="var(--muted)"
             strokeWidth="1.6"
             strokeOpacity="0.55"
             strokeDasharray="2 4"
@@ -1325,7 +1325,7 @@ export function ParticipationChart({
                   y1={py}
                   x2={px}
                   y2={leadEnd}
-                  stroke={isPeak ? "#7f1111" : "#8a8378"}
+                  stroke={isPeak ? "var(--red-dark)" : "var(--muted)"}
                   strokeWidth={isPeak ? 1.6 : 1}
                   strokeDasharray={isPeak ? "0" : "3 3"}
                 />
@@ -1334,8 +1334,8 @@ export function ParticipationChart({
                 cx={px}
                 cy={py}
                 r={isPeak ? 6 : 4}
-                fill={ev.icon === "rain" ? "#0f766e" : "#b91c1c"}
-                stroke="#fffaf2"
+                fill={ev.icon === "rain" ? "var(--green)" : "var(--red)"}
+                stroke="var(--surface)"
                 strokeWidth="2.2"
               />
             </g>
@@ -1350,7 +1350,7 @@ export function ParticipationChart({
               x2={activeAnchor.x}
               y1={plot.top}
               y2={plot.bottom}
-              stroke="#151515"
+              stroke="var(--ink)"
               strokeWidth="1"
               strokeOpacity="0.18"
             />
@@ -1359,8 +1359,8 @@ export function ParticipationChart({
                 cx={activePt.x}
                 cy={activePt.y}
                 r="6.5"
-                fill="#b91c1c"
-                stroke="#fffaf2"
+                fill="var(--red)"
+                stroke="var(--surface)"
                 strokeWidth="2.5"
               />
             )}

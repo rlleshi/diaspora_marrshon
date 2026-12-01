@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/content";
 import { contactPageContent } from "@/lib/contact-content";
 import { ContactForm } from "@/components/contact-form";
 import { SiteFooter } from "@/components/site-footer";
+import { PageHero } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header";
 
 export function ContactPage({ locale }: { locale: Locale }) {
@@ -19,14 +20,12 @@ export function ContactPage({ locale }: { locale: Locale }) {
         placement="contact_header"
       />
 
-      <main className="section contact-band">
+      <main id="main" tabIndex={-1}>
+        <PageHero eyebrow={t.kicker} title={t.title} titleId="contact-title" lead={t.lead} compact />
+        <div className="section contact-band">
         <div className="section-inner contact-inner">
-          <div className="section-heading">
-            <p className="kicker">{t.kicker}</p>
-            <h1 id="contact-title">{t.title}</h1>
-            <p>{t.lead}</p>
-          </div>
           <ContactForm locale={locale} content={t.form} turnstileSiteKey={turnstileSiteKey} />
+        </div>
         </div>
       </main>
 

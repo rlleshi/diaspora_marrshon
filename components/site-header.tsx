@@ -1,16 +1,41 @@
 import Link from "next/link";
-import { Flag, Languages, ShieldAlert } from "lucide-react";
+import {
+  Activity,
+  Gavel,
+  MapPinned,
+  ShieldCheck,
+  Shirt,
+  type LucideIcon,
+} from "lucide-react";
 import { content, type Locale } from "@/lib/content";
-import { SiteMenu } from "@/components/site-menu";
+import { chromeContent, projectLinks, siteLinks, type ProjectId } from "@/lib/chrome-content";
+import { BrandLogo } from "@/components/brand-logo";
+import { NavGroup, SiteMenu } from "@/components/site-menu";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { TrackedLink } from "@/components/analytics-events";
 
 /** The menu entry for the page the visitor is on, marked as current. */
-export type SiteHeaderPage = "home" | "tracker" | "map" | "march" | "scandals" | "safety";
+export type SiteHeaderPage =
+  | "home"
+  | "tracker"
+  | "map"
+  | "march"
+  | "scandals"
+  | "safety"
+  | "shirts"
+  | "about";
+
+const projectIcons: Record<ProjectId, LucideIcon> = {
+  tracker: Activity,
+  map: MapPinned,
+  scandals: Gavel,
+  safety: ShieldCheck,
+  shirts: Shirt,
+};
 
 /**
- * The sticky bar on every page: brand, the full page menu and the language
- * switch. The call to action leads back to the homepage's WhatsApp section,
- * so the menu reads the same wherever the visitor is.
+ * The sticky bar on every page: wordmark, protests, projects and about us, then
+ * language, theme and join.
  */
 export function SiteHeader({
   locale,
@@ -26,61 +51,54 @@ export function SiteHeader({
   current?: SiteHeaderPage;
 }) {
   const t = content[locale];
-  const homeHref = locale === "sq" ? "/" : "/en";
-  const ariaCurrent = (page: SiteHeaderPage) => (page === current ? "page" : undefined);
-  const pledgeHref = current === "home" ? "#pledge" : `${homeHref}#pledge`;
+  const c = chromeContent[locale];
+  const links = siteLinks(locale);
+  const projects = projectLinks(locale);
 
   return (
-    <header className="site-header">
-      <Link href={homeHref} className="brand">
-        <Flag aria-hidden="true" size={22} />
-        <span>Flamingo Diaspora</span>
-      </Link>
-      <nav aria-label="Primary navigation">
-        {/* wide screens keep the call to action in the bar; phones find it in the menu */}
-        <Link className="nav-cta nav-cta--bar" href={pledgeHref}>
-          {t.nav.pledge}
-        </Link>
-        <TrackedLink
-          className="lang-switch"
-          href={altLangHref}
-          eventName="Language Switched"
-          eventProperties={{
-            from: locale,
-            to: locale === "sq" ? "en" : "sq",
-            placement,
-          }}
-        >
-          <Languages aria-hidden="true" size={18} />
-          <span>{t.altLangLabel}</span>
-        </TrackedLink>
-        {/* last, so Tab reaches the menu's links right after its button */}
-        <SiteMenu openLabel={t.nav.menuOpen} closeLabel={t.nav.menuClose}>
-          <Link href={t.trackerTeaser.href} aria-current={ariaCurrent("tracker")}>
-            {t.nav.tracker}
+    <header className="topbar">
+      <BrandLogo locale={locale} />
+      <SiteMenu openLabel={t.nav.menuOpen} closeLabel={t.nav.menuClose}>
+        <nav className="site-menu" aria-label={c.menuLabel}>
+          <Link href={links.history} aria-current={current === "march" ? "page" : undefined}>
+            {c.protests}
           </Link>
-          <Link href={t.mapTeaser.href} aria-current={ariaCurrent("map")}>
-            {t.nav.map}
-          </Link>
-          <Link href={t.marchPage.href} aria-current={ariaCurrent("march")}>
-            {t.nav.march}
-          </Link>
-          <Link href={t.scandalsTeaser.href} aria-current={ariaCurrent("scandals")}>
-            {t.nav.scandals}
-          </Link>
+          <NavGroup label={c.projects} active={projects.some(({ id }) => id === current)}>
+            {projects.map(({ id, href, label }) => {
+              const Icon = projectIcons[id];
+              return (
+                <Link key={id} href={href} aria-current={id === current ? "page" : undefined}>
+                  <Icon aria-hidden="true" size={18} />
+                  <span>
+                    <strong>{label}</strong>
+                    <small>{c.menu[id]}</small>
+                  </span>
+                </Link>
+              );
+            })}
+          </NavGroup>
+          <Link href={links.about} aria-current={current === "about" ? "page" : undefined}>{c.about}</Link>
+        </nav>
+        <div className="topbar-icons">
           <Link
-            className="nav-safety"
-            href={locale === "sq" ? "/siguria" : "/en/siguria"}
-            aria-current={ariaCurrent("safety")}
+            className="topbar-join"
+            href={current === "home" ? "#pledge" : links.pledge}
+            title={t.nav.pledge}
           >
-            <ShieldAlert aria-hidden="true" size={16} />
-            {t.nav.safety}
+            {c.join}
           </Link>
-          <Link className="nav-cta" href={pledgeHref}>
-            {t.nav.pledge}
-          </Link>
-        </SiteMenu>
-      </nav>
+          <TrackedLink
+            className="lang-switch"
+            href={altLangHref}
+            aria-label={t.altLangLabel}
+            eventName="Language Switched"
+            eventProperties={{ from: locale, to: locale === "sq" ? "en" : "sq", placement }}
+          >
+            {locale === "sq" ? "EN" : "SQ"}
+          </TrackedLink>
+          <ThemeToggle label={c.theme} />
+        </div>
+      </SiteMenu>
     </header>
   );
 }

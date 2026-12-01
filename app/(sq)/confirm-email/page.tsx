@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { content, type Locale } from "@/lib/content";
 import {
   confirmEmailToken,
@@ -26,16 +28,22 @@ export default async function ConfirmEmailPage({
     : AlertCircle;
 
   return (
-    <main className="confirm-page">
-      <section className="confirm-panel">
-        <Icon aria-hidden="true" size={38} />
-        <h1>{copy.title}</h1>
-        <p>{copy.body}</p>
-        <Link className="button button-primary" href={homeHref}>
-          {content[locale].confirm.home}
-        </Link>
-      </section>
-    </main>
+    <div className="site-shell" lang={locale}>
+      <header className="topbar">
+        <BrandLogo locale={locale} />
+      </header>
+      <main className="confirm-page" id="main" tabIndex={-1}>
+        <section className="confirm-panel">
+          <Icon aria-hidden="true" size={38} />
+          <h1>{copy.title}</h1>
+          <p>{copy.body}</p>
+          <Link className="button button-primary" href={homeHref}>
+            {content[locale].confirm.home}
+          </Link>
+        </section>
+      </main>
+      <SiteFooter locale={locale} />
+    </div>
   );
 }
 

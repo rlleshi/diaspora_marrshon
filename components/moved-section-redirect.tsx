@@ -3,19 +3,15 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-// homepage sections that now live on the march page, under the same ids
-const MOVED_SECTION_IDS = ["context", "history", "marshimi"];
-
-/** Sends old shared links like /#history on to the same section of the march page. */
-export function MovedSectionRedirect({ marchHref }: { marchHref: string }) {
+/** Sends old shared links like /#history on to the page that section lives on now. */
+export function MovedSectionRedirect({ moved }: { moved: Record<string, string> }) {
   const router = useRouter();
+  const target = JSON.stringify(moved);
 
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (MOVED_SECTION_IDS.includes(id)) {
-      router.replace(`${marchHref}#${id}`);
-    }
-  }, [marchHref, router]);
+    const href = new Map(Object.entries<string>(JSON.parse(target))).get(window.location.hash.slice(1));
+    if (href) router.replace(href);
+  }, [target, router]);
 
   return null;
 }

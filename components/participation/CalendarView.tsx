@@ -15,12 +15,11 @@ type Locale = "sq" | "en";
 const BREAKS = [4, 5, 6.5, 11, 30];
 
 /**
- * One hue (the site red), light to dark on paper. Validated as an ordinal ramp
- * against #fffaf2: lightness strictly monotone, every adjacent step at least 0.06
- * apart in OKLab L, and the lightest step at 2.5:1, so even the quietest night
- * reads as a measured square rather than an empty slot.
+ * One hue (the Flamingo pink), from --ramp-1 to --ramp-6 in app/flamingo-tokens.css.
+ * Light paper runs light to dark and dark paper dark to light, so the biggest night
+ * always stands out most and the quietest still reads as a measured square.
  */
-const RAMP = ["#cb938b", "#c47269", "#ba4f47", "#ac2724", "#8b1818", "#651412"];
+const RAMP = [1, 2, 3, 4, 5, 6].map((step) => `var(--ramp-${step})`);
 
 /** Only the top step prints its number: a handful of squares, never a wall of digits. */
 const LABEL_FROM = BREAKS[BREAKS.length - 1];
