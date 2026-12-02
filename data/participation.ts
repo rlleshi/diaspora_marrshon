@@ -852,7 +852,15 @@
 // 33.46 (about 00:07:45). The research file says this does not establish attendance below 100: unlike
 // days 182 and 183, neither archive was analysed whole. The source is the evening broadcast. Missing,
 // not zero.
-// The notes for days 134 to 184 follow their research files (protest_story_notes_1_134 to _184); day
+// Day 185 has no figure. It arrived as one Syri TV replay of the gathering outside the Tirana court
+// (protesta_185, MEFeog_tv0A, 00:19:28, archived start 11:42:47), analysed whole at seven-second spacing on
+// native 1280x720 frames: 181 frames in 33 scenes, among them studio, a separate political press briefing,
+// advertisements and an opening split screen. The run finished at 01:21 on 2 December, before the research
+// file (cutoff 01:24, written 01:27). None of the 181 frames reaches 100: the full-width courthouse view
+// (02:16 to 06:17, 35 frames) peaks at 33.04 raw (03:20, about 11:46), mean 25.50, median 25.87. The
+// research file calls that one camera view, not a headcount, and no proof of a turnout below 100. The
+// source is the Syri replay. Missing, not zero.
+// The notes for days 134 to 185 follow their research files (protest_story_notes_1_134 to _185); day
 // 141's injury and arrest figures follow its refresh of 20 October, day 142's those of 21 October,
 // day 143's those of 22 October and day 144's those of 23 October, and the notes for days 156 and 157
 // follow their refresh of 5 November (day 157's rights statement has 15 signatories, not 13). Day
@@ -1120,7 +1128,22 @@
 // statement's call for transparency; the crossing of a police fence and the later police pursuit (News24,
 // VNA); the close in Skanderbeg Square; and a rally for Tuesday 1 December, given as 14:00 in one
 // headline only (Shekulli), not cross-checked. No official injury or custody total for Monday was found
-// by the cutoff.
+// by the cutoff. Its refresh of 2 December (cutoff 01:24) adds the police tally published on Tuesday
+// (RTSH, VNA, Lapsi): 10 arrests and four others proceeded against without being held, which the note now
+// gives. Left out: the two administrative notices, the police's allegation of objects thrown at officers
+// and the building, and the fines, whose amounts the outlets present differently.
+// Day 185's note follows its research file (cutoff 01:24 on 2 December). The gathering outside the court
+// and its demands (the detainees' release, an investigation into police violence) are Syri's, Report TV's
+// and CNA's. The 14-person case group of 28 November, the house arrest for one activist instead of the
+// detention prosecutors sought, and the 12 reporting requirements are Report TV's, Reporter's and VNA's
+// (BalkanWeb for the house arrest). The 18-year-old's custody is disputed: News24 and Report TV's 20:10
+// update give detention, VNA's 19:43 account house arrest; no court order was found. At the user's request
+// the note leaves him out, and with him the group's size of 14. The Albanian Helsinki Committee's call is its own statement via Shqiptarja, about the 28 and 29
+// November protests. Left out: the names of the two activists and the 18-year-old (no protesters'
+// names); the molotov allegation against him and the defence's account for the activist; Syri's morning
+// figure of 29 hearings, with no matching list; the anti-Rama chants; Tuesday's police tally for Monday,
+// which sits in day 184's note; and the 14:00 rally previewed on Monday, which the research pass did not
+// verify.
 
 export type ParticipationDay = {
   day: number;
@@ -1532,7 +1555,9 @@ export const participation: ParticipationDay[] = [
   { day: 183, date: "2026-11-29", saturday: false, peak: 7.95, mean: 3.79, median: 2.97, source: yt("SAlEh5UnroI"),
     note: { sq: "E diela, Dita e Çlirimit: protestuesit mblidhen sërish në Sheshin Skënderbej dhe marshojnë drejt Kryeministrisë me thirrjet \"Dorëheqje\" dhe \"Poshtë diktatura\". Sipas vlerësimit të Pulsit, kjo fundjavë sjell dy ditët më të mëdha që nga protesta e 31 tetorit. Përplasjet rinisin në Bulevardin Dëshmorët e Kombit dhe në shesh; policia përdor top uji dhe gaz lotsjellës. Një efektiv policie kthehet dhe qëllon pas shpine me plumb gome deputetin e opozitës Kliti Hoti, ndërsa të dy lëvizin në drejtime të kundërta. Një televizion vendas thotë se policia hedh ujë me presion drejt kamerës së tij gjatë transmetimit të drejtpërdrejtë. Deri në orën 15:00, Ministria e Shëndetësisë raporton 12 raste në spitale. Të hënën, policia njofton nëntë të arrestuar.", en: "Sunday, Liberation Day: protesters gather again in Skanderbeg Square and march toward the PM's office, chanting \"Resign\" and \"Down with the dictatorship\". By Pulsi's estimate, this weekend brings the two biggest days since the 31 October protest. Clashes resume on Bulevardi Dëshmorët e Kombit and in the square; police use water cannon and tear gas. A police officer turns and shoots opposition MP Kliti Hoti in the back with a rubber bullet as the two move in opposite directions. A local TV channel says police spray pressurised water at its camera during a live broadcast. By 15:00, the Health Ministry reports 12 hospital cases. On Monday, police report nine arrests." } },
   { day: 184, date: "2026-11-30", saturday: false, peak: null, mean: null, median: null, source: yt("ZSSKT5uGvdU"),
-    note: { sq: "E hëna: pas përplasjeve të fundjavës, protestuesit mblidhen sërish në Sheshin Skënderbej dhe marshojnë drejt Drejtorisë së Përgjithshme të Policisë së Shtetit, duke kërkuar lirimin e të arrestuarve dhe dorëheqjen e Ramës. Para drejtorisë ata bllokojnë rrugën dhe thërrasin \"Lironi protestuesit!\"; sipas mediave vendase, policia përdor spraj me piper e gaz lotsjellës dhe shoqëron disa persona. Më pas protestuesit marshojnë pranë Kuvendit dhe Ministrisë së Arsimit. Pa shifër: u numëruan vetëm rreth katër minuta pamjesh të përzgjedhura dhe asnjë pamje nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Monday: after the weekend's clashes, protesters gather again in Skanderbeg Square and march toward the State Police headquarters, demanding the release of those arrested and Rama's resignation. Outside the headquarters they block the road and chant \"Release the protesters!\"; according to local media, police use pepper spray and tear gas and take several people away. The protesters then march past Parliament and the Ministry of Education. No figure: only about four minutes of selected footage was counted, and no shot reaches the 100-person threshold the index uses." } },
+    note: { sq: "E hëna: pas përplasjeve të fundjavës, protestuesit mblidhen sërish në Sheshin Skënderbej dhe marshojnë drejt Drejtorisë së Përgjithshme të Policisë së Shtetit, duke kërkuar lirimin e të arrestuarve dhe dorëheqjen e Ramës. Para drejtorisë ata bllokojnë rrugën dhe thërrasin \"Lironi protestuesit!\"; sipas mediave vendase, policia përdor spraj me piper e gaz lotsjellës dhe shoqëron disa persona. Më pas protestuesit marshojnë pranë Kuvendit dhe Ministrisë së Arsimit. Të martën, policia njofton 10 të arrestuar dhe katër të proceduar në gjendje të lirë. Pa shifër: u numëruan vetëm rreth katër minuta pamjesh të përzgjedhura dhe asnjë pamje nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Monday: after the weekend's clashes, protesters gather again in Skanderbeg Square and march toward the State Police headquarters, demanding the release of those arrested and Rama's resignation. Outside the headquarters they block the road and chant \"Release the protesters!\"; according to local media, police use pepper spray and tear gas and take several people away. The protesters then march past Parliament and the Ministry of Education. On Tuesday, police report 10 arrests and proceedings against four others not held in custody. No figure: only about four minutes of selected footage was counted, and no shot reaches the 100-person threshold the index uses." } },
+  { day: 185, date: "2026-12-01", saturday: false, peak: null, mean: null, median: null, source: yt("MEFeog_tv0A"),
+    note: { sq: "E marta: protestuesit mblidhen para Gjykatës së Tiranës, ku shqyrtohen masat e sigurisë për të arrestuarit e protestës së 28 nëntorit. Ata kërkojnë lirimin e tyre dhe hetimin e dhunës së policisë. Sipas mediave vendase, gjykata lë në arrest shtëpie një aktiviste (prokuroria kërkonte arrest me burg) dhe vendos detyrim paraqitjeje për 12 të arrestuar të tjerë. Komiteti Shqiptar i Helsinkit kërkon hetimin e zinxhirit komandues të policisë për përplasjet e 28 dhe 29 nëntorit. Pa shifër: asnjë pamje nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Tuesday: protesters gather outside the Tirana court, where pretrial measures for those arrested at the 28 November protest are under review. They call for the detainees' release and for an investigation into police violence. According to local media, the court places one activist under house arrest (prosecutors had sought detention) and requires 12 other detainees to report to the authorities. The Albanian Helsinki Committee calls for an investigation into the police chain of command over the 28 and 29 November clashes. No figure: no shot reaches the 100-person threshold the index uses." } },
 ];
 export type ParticipationEvent = {
   day: number;
