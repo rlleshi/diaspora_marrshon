@@ -860,7 +860,18 @@
 // (02:16 to 06:17, 35 frames) peaks at 33.04 raw (03:20, about 11:46), mean 25.50, median 25.87. The
 // research file calls that one camera view, not a headcount, and no proof of a turnout below 100. The
 // source is the Syri replay. Missing, not zero.
-// The notes for days 134 to 185 follow their research files (protest_story_notes_1_134 to _185); day
+// Day 186 has no figure. It arrived as two clips of the evening outside the PM's office: a News24 field
+// clip (protesta_186.1, BQSakx2ZQ2c, 00:05:37, 1920x1080) and a Syri TV replay (protesta_186.2,
+// o4J2_54xOgg, 00:02:54, archived start 19:06:05, 1280x720), both analysed whole from 00:00 at seven-second
+// spacing: 51 and 26 frames, two views of the same evening, never added. The runs finished at 03:24 and
+// 03:50 on 3 December, before the research file (cutoff 09:14, written 09:18). One frame of the 77
+// reaches 100: 103.25 raw (186.1, 04:01), a full-width street shot where police, bystanders and
+// protesters can't be told apart. As on day 171 (the user's call, 17 November), one retained frame is too
+// thin to carry a day. The Syri march scene (00:00 to 02:05, 18 frames) peaks at 82.89 (01:53), mean
+// 62.96, median 62.48. The research file calls 103.25 the highest sampled estimate, not a headcount;
+// the station arrival, News24's longer programme and Report TV's footage were not analysed. The source
+// is the News24 clip. Missing, not zero.
+// The notes for days 134 to 186 follow their research files (protest_story_notes_1_134 to _186); day
 // 141's injury and arrest figures follow its refresh of 20 October, day 142's those of 21 October,
 // day 143's those of 22 October and day 144's those of 23 October, and the notes for days 156 and 157
 // follow their refresh of 5 November (day 157's rights statement has 15 signatories, not 13). Day
@@ -1148,6 +1159,20 @@
 // figure of 29 hearings, with no matching list; the anti-Rama chants; Tuesday's police tally for Monday,
 // which sits in day 184's note; and the 14:00 rally previewed on Monday, which the research pass did not
 // verify.
+// Day 186's note follows its research file (cutoff 09:14 on 3 December). The gathering on the boulevard,
+// the resignation call and the banner for the 18-year-old's release are News24's (BalkanWeb) and Report
+// TV's (Shqiptarja); the police moving people off the road onto the pavements, citing the government's
+// normative act, is News24's 18:40 dispatch and Report TV's account, attributed to them. The march to
+// Police Station No. 3, where he is reportedly held in the nearby security block, is Syri's, Report TV's
+// (21:33) and Koha Jonë's. His pretrial detention concerns the 28 November protest (VNA's Wednesday
+// dispatch now also reports detention, settling day 185's conflicting accounts); it is not a new arrest.
+// The 35 opposition MPs' request for a parliamentary inquiry (24 October, 17 November, 28 and 29
+// November) is Euronews Albania's, with the written request, and Shqiptarja's; it is a request, not a
+// formed commission. Left out: the 18-year-old's name (no protesters' names); Report TV's banner
+// version also calling for Rama's arrest; the Administrative Court of Appeal's interim refusal to suspend
+// the electronic register decree (case 396), not a ruling on the merits; and the police bulletin of
+// Wednesday, which concerns Tuesday 1 December (two arrested or detained, 14 criminal proceedings, three
+// fines). No Wednesday incident tally was verified.
 
 export type ParticipationDay = {
   day: number;
@@ -1562,6 +1587,8 @@ export const participation: ParticipationDay[] = [
     note: { sq: "E hëna: pas përplasjeve të fundjavës, protestuesit mblidhen sërish në Sheshin Skënderbej dhe marshojnë drejt Drejtorisë së Përgjithshme të Policisë së Shtetit, duke kërkuar lirimin e të arrestuarve dhe dorëheqjen e Ramës. Para drejtorisë ata bllokojnë rrugën dhe thërrasin \"Lironi protestuesit!\"; sipas mediave vendase, policia përdor spraj me piper e gaz lotsjellës dhe shoqëron disa persona. Më pas protestuesit marshojnë pranë Kuvendit dhe Ministrisë së Arsimit. Të martën, policia njofton 10 të arrestuar dhe katër të proceduar në gjendje të lirë. Pa shifër: u numëruan vetëm rreth katër minuta pamjesh të përzgjedhura dhe asnjë pamje nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Monday: after the weekend's clashes, protesters gather again in Skanderbeg Square and march toward the State Police headquarters, demanding the release of those arrested and Rama's resignation. Outside the headquarters they block the road and chant \"Release the protesters!\"; according to local media, police use pepper spray and tear gas and take several people away. The protesters then march past Parliament and the Ministry of Education. On Tuesday, police report 10 arrests and proceedings against four others not held in custody. No figure: only about four minutes of selected footage was counted, and no shot reaches the 100-person threshold the index uses." } },
   { day: 185, date: "2026-12-01", saturday: false, peak: null, mean: null, median: null, source: yt("MEFeog_tv0A"),
     note: { sq: "E marta: protestuesit mblidhen para Gjykatës së Tiranës, ku shqyrtohen masat e sigurisë për të arrestuarit e protestës së 28 nëntorit. Ata kërkojnë lirimin e tyre dhe hetimin e dhunës së policisë. Sipas mediave vendase, gjykata lë në arrest shtëpie një aktiviste (prokuroria kërkonte arrest me burg) dhe vendos detyrim paraqitjeje për 12 të arrestuar të tjerë. Komiteti Shqiptar i Helsinkit kërkon hetimin e zinxhirit komandues të policisë për përplasjet e 28 dhe 29 nëntorit. Pa shifër: asnjë pamje nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Tuesday: protesters gather outside the Tirana court, where pretrial measures for those arrested at the 28 November protest are under review. They call for the detainees' release and for an investigation into police violence. According to local media, the court places one activist under house arrest (prosecutors had sought detention) and requires 12 other detainees to report to the authorities. The Albanian Helsinki Committee calls for an investigation into the police chain of command over the 28 and 29 November clashes. No figure: no shot reaches the 100-person threshold the index uses." } },
+  { day: 186, date: "2026-12-02", saturday: false, peak: null, mean: null, median: null, source: yt("BQSakx2ZQ2c"),
+    note: { sq: "E mërkura: protestuesit mblidhen në bulevard para Kryeministrisë, kërkojnë dorëheqjen e Ramës dhe lirimin e një 18-vjeçari, në paraburgim për protestën e 28 nëntorit. Sipas mediave vendase, policia i largon nga rruga drejt trotuareve, duke iu referuar aktit normativ të qeverisë. Më pas ata marshojnë te Komisariati Nr. 3, ku sipas raportimeve mbahet 18-vjeçari. Të njëjtën ditë, 35 deputetë të opozitës depozitojnë kërkesën për një komision hetimor parlamentar për përdorimin e forcës nga policia në protesta, veçanërisht më 24 tetor, 17 nëntor, 28 dhe 29 nëntor.", en: "Wednesday: protesters gather on the boulevard outside the PM's office, calling for Rama's resignation and the release of an 18-year-old held in pretrial detention over the 28 November protest. According to local media, police move them off the road onto the pavements, citing the government's normative act. They then march to Police Station No. 3, where the 18-year-old is reportedly held. The same day, 35 opposition MPs file a request for a parliamentary inquiry into police use of force at protests, notably on 24 October, 17 November and 28 and 29 November." } },
 ];
 export type ParticipationEvent = {
   day: number;
