@@ -378,12 +378,10 @@ export const content: Record<Locale, SiteContent> = {
         label: "Thirrje për çdo shqiptar jashtë vendit",
         title: "Kthehu.",
         subtitle: "Sheshi të pret.",
-        // take the date out after 29 November 2026
         date: {
-          day: "28-29",
-          month: "nëntor",
-          meta: "Protesta kombëtare",
-          note: "Një ditë e veçantë pavarësie dhe çlirimi",
+          day: "Do",
+          month: "njoftohet",
+          meta: "Protesta kombëtare e radhës",
         },
         steps: [
           "Na thuaj në WhatsApp kur vjen",
@@ -789,6 +787,13 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
       },
       items: [
         {
+          dateLabel: "28-29 nëntor 2026",
+          title: "Mijëra kthehen për protestën e Pavarësisë",
+          route: "Sheshi Skënderbej → Kryeministria",
+          summary:
+            "Mijëra shqiptarë të diasporës u kthyen në Tiranë për protestën kombëtare të 28 dhe 29 nëntorit, në Ditën e Pavarësisë dhe Ditën e Çlirimit. Një autokolonë e diasporës u bashkua me protestuesit në Sheshin Skënderbej.",
+        },
+        {
           dateLabel: "16-19 tetor 2026",
           title: "Diaspora kthehet për studentët",
           route: "Tiranë, në protestën e studentëve",
@@ -916,12 +921,10 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
         label: "A call to every Albanian abroad",
         title: "Come home.",
         subtitle: "The square is waiting.",
-        // take the date out after 29 November 2026
         date: {
-          day: "28-29",
-          month: "November",
-          meta: "National protest",
-          note: "A special day of independence and liberation",
+          day: "TBA",
+          month: "Next date",
+          meta: "Next national protest",
         },
         steps: [
           "Tell us on WhatsApp you're coming",
@@ -1326,6 +1329,13 @@ I can help the protest with: [how you can help]`,
         goToLabel: "Go to march",
       },
       items: [
+        {
+          dateLabel: "November 28-29, 2026",
+          title: "Thousands return for the Independence Day protest",
+          route: "Skanderbeg Square → the PM's office",
+          summary:
+            "Thousands of Albanians from the diaspora came back to Tirana for the national protest on November 28 and 29, Independence Day and Liberation Day. A diaspora convoy joined the protesters in Skanderbeg Square.",
+        },
         {
           dateLabel: "October 16-19, 2026",
           title: "The diaspora returns for the students",
