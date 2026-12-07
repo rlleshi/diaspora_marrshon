@@ -25,8 +25,9 @@ export const speechPageContent: Record<
         title: "Pse duhet",
         paragraphs: [
           "Modelet open-source që ekzistojnë sot gabojnë shpesh me shqipen e përditshme: të folurit e shpejtë, dialektet, emrat. Modelet më të mira janë të mbyllura dhe përdoren për qëllime tregtare.",
-          "Një model open-source mund ta përdorë kushdo: gazetarët për intervistat, redaksitë për titrat, arkivat dhe njerëzit me vështirësi në dëgjim.",
+          "Një model open-source mund ta përdorë kushdo: gazetarët për intervistat, redaksitë për titrat, arkivat, njerëzit me vështirësi në dëgjim dhe të huajt që mësojnë shqip.",
           "Me të duam të përpilojmë edhe një listë të gjerë me hallet e shqiptarëve, nga të gjitha intervistat në rrugë të bëra gjatë protestës deri tani.",
+          "Do ta përdorim edhe për të ndjekur politikanët: çfarë thonë dhe çfarë premtojnë, që njerëzit të votojnë më të informuar. Objektivi i parë janë zgjedhjet vendore të Tiranës në 2027.",
         ],
       },
       {
@@ -61,8 +62,9 @@ export const speechPageContent: Record<
         title: "Why it's needed",
         paragraphs: [
           "The open-source models available today often get everyday Albanian wrong: fast speech, dialects, names. The better models are closed and used commercially.",
-          "An open-source model is there for anyone: journalists transcribing interviews, newsrooms adding subtitles, archives, and people who are deaf or hard of hearing.",
+          "An open-source model is there for anyone: journalists transcribing interviews, newsrooms adding subtitles, archives, people who are deaf or hard of hearing, and foreigners learning Albanian.",
           "We also want to use it to compile an extensive list of the grievances Albanians have voiced in all the street interviews recorded during the protest so far.",
+          "We will also use it to track what politicians say and what they promise, so people can vote better informed. The first target is the 2027 local elections in Tirana.",
         ],
       },
       {
