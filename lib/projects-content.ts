@@ -41,7 +41,7 @@ export const projectsContent: Record<
     shirtsTitle: "Bluzat",
     shirts: "Nga marshimet e verës",
     speechTitle: "Njohja e të folurit shqip",
-    speech: "Një model i hapur që e kthen të folurin shqip në tekst",
+    speech: "Një model open-source që e kthen të folurin shqip në tekst",
     slider: { prev: "Rrëshqit majtas", next: "Rrëshqit djathtas", goTo: "Shko te" },
   },
   en: {
@@ -54,7 +54,7 @@ export const projectsContent: Record<
     shirtsTitle: "Shirts",
     shirts: "From the summer marches",
     speechTitle: "Albanian speech recognition",
-    speech: "An open model that turns spoken Albanian into text",
+    speech: "An open-source model that turns spoken Albanian into text",
     slider: { prev: "Scroll left", next: "Scroll right", goTo: "Go to" },
   },
 };
