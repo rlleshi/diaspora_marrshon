@@ -3924,23 +3924,6 @@ textarea:focus {
 }
 
 /* ===================================================================
- * Homepage overview — one link card per page beyond the pulse
- * =================================================================== */
-
-.overview-band {
-  background: var(--paper);
-}
-
-/* "What you'll find here", between the mission and the cards */
-.overview-cards-title {
-  margin-top: 40px;
-}
-
-.overview-cards-title + .link-card-grid {
-  margin-top: 16px;
-}
-
-/* ===================================================================
  * Scandals dossier — standalone page (/liste_vuajtjesh)
  * =================================================================== */
 
@@ -4692,7 +4675,7 @@ a.source-chip-link:hover {
   line-height: 1.6;
 }
 
-/* Cards that lead somewhere: the guide's topic jumps and the homepage overview. */
+/* Cards that lead somewhere: the guide's topic jumps. */
 .link-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5240,7 +5223,7 @@ a.source-chip-link:hover {
 }
 
 /* ===================================================================
- * Homepage map teaser, and the overview cards that now open their band
+ * Homepage map teaser
  * =================================================================== */
 
 .map-teaser-band {
@@ -5293,11 +5276,6 @@ a.source-chip-link:hover {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.overview-band .overview-cards-title {
-  margin-top: 0;
-  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
 }
 
 /* ===================================================================
@@ -5548,28 +5526,6 @@ a.source-chip-link:hover {
   }
 }
 
-/* Homepage overview: five cards. Wide screens get three over two, each row filling
-   the width; on two columns the fifth card takes the whole last row. */
-@media (min-width: 901px) {
-  .link-card-grid-five {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .link-card-grid-five > * {
-    grid-column: span 2;
-  }
-
-  .link-card-grid-five > :nth-child(n + 4) {
-    grid-column: span 3;
-  }
-}
-
-@media (min-width: 521px) and (max-width: 900px) {
-  .link-card-grid-five > :last-child {
-    grid-column: 1 / -1;
-  }
-}
-
 /* "Some of the highlights": a heading over a carousel that is only a selection */
 .carousel-heading {
   margin: 38px 0 0;
@@ -5579,4 +5535,83 @@ a.source-chip-link:hover {
 
 .carousel-heading + .history-carousel {
   margin-top: 14px;
+}
+
+/* Homepage projects: picture cards in a slider (components/card-slider.tsx) */
+.projects-band {
+  background: var(--paper);
+}
+
+.card-slider .history-carousel {
+  margin-top: 26px;
+}
+
+.card-slider .history-track {
+  padding: 2px 2px 8px;
+  scroll-padding-left: 2px;
+}
+
+.slider-card {
+  display: flex;
+  flex: 0 0 calc((100% - 28px) / 3);
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  scroll-snap-align: start;
+  transition: border-color .18s ease;
+}
+
+a.slider-card:hover,
+a.slider-card:focus-visible {
+  border-color: var(--red);
+}
+
+.slider-card img {
+  display: block;
+  width: calc(100% + 36px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0 -18px 6px;
+  border-bottom: 1px solid var(--line);
+  object-fit: cover;
+}
+
+.slider-card img.is-contained {
+  object-fit: contain;
+}
+
+.slider-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.slider-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+/* the slider's phone counter; the dots are enough for six cards */
+.history-count {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .slider-card {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .slider-card {
+    flex-basis: 82%;
+  }
 }

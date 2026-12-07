@@ -5,8 +5,6 @@ import {
   ArrowRight,
   ExternalLink,
   Flag,
-  Footprints,
-  Gavel,
   HandHeart,
   Lock,
   MapPinned,
@@ -14,7 +12,6 @@ import {
   MessageCircle,
   Plane,
   QrCode,
-  ShieldCheck,
   UserCheck,
   Users,
 } from "lucide-react";
@@ -30,6 +27,7 @@ import { CopyButton } from "@/components/copy-button";
 import { PledgeForm } from "@/components/pledge-form";
 import { SectionViewTracker, TrackedLink } from "@/components/analytics-events";
 import { MovedSectionRedirect } from "@/components/moved-section-redirect";
+import { ProjectsSection } from "@/components/projects-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -76,43 +74,6 @@ export function HomePage({ locale }: { locale: Locale }) {
     ? `${t.hero.dateLabel}: ${t.hero.dateText}; ${heroScheduleLabel}`
     : `${t.hero.dateLabel}: ${t.hero.dateText}`;
   // one card per page of the site, Pulsi and the map included, even though both also have a band above
-  const overviewCards = [
-    {
-      href: t.trackerTeaser.href,
-      title: t.nav.tracker,
-      body: t.overview.tracker,
-      Icon: Activity,
-      eventName: "Tracker Page Opened",
-    },
-    {
-      href: t.mapTeaser.href,
-      title: t.nav.map,
-      body: t.overview.map,
-      Icon: MapPinned,
-      eventName: "Map Page Opened",
-    },
-    {
-      href: t.marchPage.href,
-      title: t.nav.march,
-      body: t.marchPage.body,
-      Icon: Footprints,
-      eventName: "March Page Opened",
-    },
-    {
-      href: t.scandalsTeaser.href,
-      title: t.nav.scandals,
-      body: t.overview.scandals,
-      Icon: Gavel,
-      eventName: "Scandals Page Opened",
-    },
-    {
-      href: locale === "sq" ? "/siguria" : "/en/siguria",
-      title: t.nav.safety,
-      body: t.overview.safety,
-      Icon: ShieldCheck,
-      eventName: "Safety Guide Clicked",
-    },
-  ];
   const turnstileSiteKey =
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
     process.env.TURNSTILE_SITE_KEY ||
@@ -494,33 +455,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="section overview-band" aria-labelledby="overview-title">
-          <div className="section-inner">
-            <h2 className="overview-cards-title" id="overview-title">
-              {t.overview.title}
-            </h2>
-            <div className="link-card-grid link-card-grid-five">
-              {overviewCards.map((card) => (
-                <TrackedLink
-                  className="link-card"
-                  href={card.href}
-                  key={card.href}
-                  eventName={card.eventName}
-                  eventProperties={{ locale, placement: "home_overview" }}
-                >
-                  <span className="link-card-icon" aria-hidden="true">
-                    <card.Icon size={22} />
-                  </span>
-                  <span className="link-card-text">
-                    <strong>{card.title}</strong>
-                    <small>{card.body}</small>
-                  </span>
-                  <ArrowRight className="link-card-arrow" aria-hidden="true" size={18} />
-                </TrackedLink>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProjectsSection locale={locale} />
       </main>
 
       <SiteFooter locale={locale} />
