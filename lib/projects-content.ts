@@ -8,6 +8,7 @@ export function projectCards(locale: Locale) {
   return [
     { href: `${prefix}/te-folurit`, title: c.speechTitle, body: c.speech, image: { src: "/projects/te-folurit-card.jpg", width: 960, height: 720 } },
     { href: t.trackerTeaser.href, title: t.nav.tracker, body: c.tracker, image: { src: "/projects/pulsi-card.jpg", width: 960, height: 583 } },
+    { href: "#flamingo-bot", title: c.botTitle, body: c.bot, image: { src: "/projects/pyet-flamingon-card.jpg", width: 960, height: 720 } },
     { href: t.mapTeaser.href, title: t.mapTeaser.kicker, body: c.map, image: { src: "/map/flamingo-map-preview.jpg", width: 1280, height: 550 } },
     { href: t.scandalsTeaser.href, title: t.nav.scandals, body: c.scandals, image: { src: "/projects/skandalet-card.jpg", width: 960, height: 720 } },
     { href: `${prefix}/siguria`, title: t.nav.safety, body: c.safety, image: { src: "/projects/siguria-topics.jpg", width: 690, height: 517 } },
@@ -28,6 +29,8 @@ export const projectsContent: Record<
     shirts: string;
     speechTitle: string;
     speech: string;
+    botTitle: string;
+    bot: string;
     slider: { prev: string; next: string; goTo: string };
   }
 > = {
@@ -42,6 +45,8 @@ export const projectsContent: Record<
     shirts: "Nga marshimet e verës",
     speechTitle: "Njohja e të folurit shqip",
     speech: "Një model open-source që e kthen të folurin shqip në tekst",
+    botTitle: "Pyet Flamingon",
+    bot: "U përgjigjet pyetjeve të thella për protestat, me koston e dy birrave në muaj. Sipas opozitës, Diella kushtoi 4 milionë euro; qeveria nuk e ka bërë publike shifrën.",
     slider: { prev: "Rrëshqit majtas", next: "Rrëshqit djathtas", goTo: "Shko te" },
   },
   en: {
@@ -55,6 +60,8 @@ export const projectsContent: Record<
     shirts: "From the summer marches",
     speechTitle: "Albanian speech recognition",
     speech: "An open-source model that turns spoken Albanian into text",
+    botTitle: "Ask Flamingo",
+    bot: "Answers in-depth questions about the protests, for the price of a couple of beers a month. The opposition says Diella cost €4 million; the government hasn't disclosed the figure.",
     slider: { prev: "Scroll left", next: "Scroll right", goTo: "Go to" },
   },
 };

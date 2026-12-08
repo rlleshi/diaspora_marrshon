@@ -35,10 +35,21 @@ export function FlamingoBot({ botOrigin }: { botOrigin: string }) {
       }
     };
     widget.addEventListener("click", trackLauncher);
+    // A link to #flamingo-bot, such as the projects card, opens the chat instead of navigating.
+    const openFromLink = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest('a[href$="#flamingo-bot"]')) return;
+      event.preventDefault();
+      // Before the widget script has loaded, open as soon as it renders.
+      void customElements.whenDefined("flamingo-chat").then(() =>
+        setTimeout(() => widget.shadowRoot?.querySelector<HTMLButtonElement>(".launcher")?.click()),
+      );
+    };
+    document.addEventListener("click", openFromLink, true);
     mount.current?.append(widget);
 
     return () => {
       widget.removeEventListener("click", trackLauncher);
+      document.removeEventListener("click", openFromLink, true);
       widget.remove();
     };
   }, [base]);
