@@ -2120,6 +2120,104 @@ textarea:focus {
   color: var(--red);
 }
 
+.day-log-head .day-log-day {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.day-log-head .day-log-day:hover {
+  text-decoration-color: currentColor;
+}
+
+/* one protest day's page, /pulsi/<date> */
+.night-when {
+  margin: 0;
+  font-weight: 700;
+}
+
+.night-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 24px 0 0;
+}
+
+.night-stats div {
+  display: grid;
+  gap: 2px;
+}
+
+.night-stats dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.night-stats dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.night-scale {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.night-spark {
+  margin: 24px 0 0;
+}
+
+.night-spark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.night-spark polyline {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.night-spark line {
+  stroke: var(--ink);
+  stroke-dasharray: 3 3;
+  opacity: 0.4;
+}
+
+.night-spark .night-spark-lone {
+  fill: var(--red);
+}
+
+.night-spark .night-spark-day {
+  fill: var(--white);
+  stroke: var(--red);
+  stroke-width: 3;
+}
+
+.night-spark figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.night-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 30px;
+}
+
 /* ---- chart shell ---- */
 .pc {
   position: relative;

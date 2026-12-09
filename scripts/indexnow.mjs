@@ -1,11 +1,15 @@
 // Asks Bing and the other IndexNow engines to recrawl changed pages. Run once a push is live:
-//   node scripts/indexnow.mjs  (homepage and Pulsi, both languages) | /harta /en/harta | --all (live sitemap)
+//   node scripts/indexnow.mjs [/harta /en/harta]   homepage, Pulsi, the two newest day pages, plus any paths given
+//   node scripts/indexnow.mjs --all                every page in the live sitemap
 // The key is public by design: the engines check it against public/<key>.txt on the site.
 import { readFileSync } from "node:fs";
 
 const KEY = "4829af0060c77ea3ef5337a595fbf3c9";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
-const DAILY = ["/", "/en", "/pulsi", "/en/pulsi"];
+// The newest day's page is new, and the one before it gains a link to it.
+const data = readFileSync(new URL("../data/participation.ts", import.meta.url), "utf8");
+const newest = [...data.matchAll(/\bdate: "(\d{4}-\d{2}-\d{2})"/g)].map((match) => match[1]).sort().slice(-2);
+const DAILY = ["/", "/en", "/pulsi", "/en/pulsi", ...newest.flatMap((date) => [`/pulsi/${date}`, `/en/pulsi/${date}`])];
 
 const metadata = readFileSync(new URL("../lib/metadata.ts", import.meta.url), "utf8");
 const site = metadata.match(/export const SITE_URL = "([^"]+)"/)?.[1];
@@ -18,7 +22,7 @@ if (args.includes("--all")) {
   if (!sitemap.ok) throw new Error(`${site}/sitemap.xml: HTTP ${sitemap.status}`);
   urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 } else {
-  urls = (args.length ? args : DAILY).map((path) => (path === "/" ? site : `${site}${path}`));
+  urls = [...new Set([...DAILY, ...args])].map((path) => (path === "/" ? site : `${site}${path}`));
 }
 if (!urls.length) throw new Error("no URLs to send");
 console.log(urls.join("\n"));

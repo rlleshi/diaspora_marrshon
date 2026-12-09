@@ -484,15 +484,22 @@ everything from the bot folder, and keep each run's reports in
 
 ## 11. After the push: tell Bing about the new day
 
-Once the push is live on Vercel, run `node scripts/indexnow.mjs` from the repo
-root. It asks Bing and the other IndexNow engines to recrawl the homepage and
-Pulsi in both languages; ChatGPT and Copilot search through Bing. When the same
-push changed other pages too (map counts from step 8, not just its date, or a
-diaspora item from step 9), list every changed path instead, the four daily
-ones included: `node scripts/indexnow.mjs / /en /pulsi /en/pulsi /harta /en/harta /marshimi /en/marshimi`.
+Every day has its own page, `/pulsi/YYYY-MM-DD` and `/en/pulsi/YYYY-MM-DD`, built
+from its entry in `data/participation.ts`, so there is nothing to add by hand.
+Its opening lines (the peak, the rank and "the biggest day since …") are
+computed from the figures; the note is the page's main text.
+
+Once the push is live on Vercel, check that the new day's page answers 200
+(`curl -s -o /dev/null -w '%{http_code}' https://www.diaspora-zbarkon.com/pulsi/YYYY-MM-DD`),
+then run `node scripts/indexnow.mjs` from the repo root. It asks Bing and the
+other IndexNow engines to recrawl the homepage, Pulsi and the two newest day
+pages in both languages; ChatGPT and Copilot search through Bing. Add the paths
+of any other page the push changed: map counts from step 8 (not just its date)
+or a diaspora item from step 9 (`/harta /en/harta /marshimi /en/marshimi`), or
+an older day whose note was edited (`/pulsi/2026-11-27 /en/pulsi/2026-11-27`).
 Expect "HTTP 200" or "HTTP 202". If it says the key file isn't live yet, wait a
-minute for the deploy and run it again. Other pushes go by path the same way,
-and `--all` sends every page in the sitemap. Google doesn't take part in IndexNow.
+minute for the deploy and run it again. `--all` sends every page in the sitemap.
+Google doesn't take part in IndexNow.
 
 ## Background: how the chart absorbs new days
 

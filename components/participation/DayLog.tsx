@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { participation } from "@/data/participation";
+import { dayPath } from "@/lib/pulsi-days";
 
 type Locale = "sq" | "en";
 
@@ -46,11 +48,13 @@ export function DayLog({ locale }: { locale: Locale }) {
         {days.map((d) => (
           <li key={d.day} id={`dita-${d.day}`}>
             <p className="day-log-head">
-              <strong>
-                {t.day} {d.day}
-              </strong>
-              <span aria-hidden="true"> · </span>
-              <time dateTime={d.date}>{formatDate(d.date, locale)}</time>
+              <Link className="day-log-day" href={dayPath(d.date, locale)}>
+                <strong>
+                  {t.day} {d.day}
+                </strong>
+                <span aria-hidden="true"> · </span>
+                <time dateTime={d.date}>{formatDate(d.date, locale)}</time>
+              </Link>
               <span aria-hidden="true"> · </span>
               <span>{d.peak === null ? t.noData : `${t.index} ${d.peak.toFixed(1)}`}</span>
               <span aria-hidden="true"> · </span>
