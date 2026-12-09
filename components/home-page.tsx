@@ -85,12 +85,17 @@ export function HomePage({ locale }: { locale: Locale }) {
   // rather than dipping to a zero nobody measured. x stays keyed to the day number so
   // the skipped day still occupies its slot along the axis.
   const sparkSpan = participation.length - 1;
+  // Log scale, as on the Pulsi chart, so June's peaks don't flatten every later month.
+  const sparkPeaks = participation.flatMap((entry) => (entry.peak != null ? [entry.peak] : []));
+  const sparkLogMin = Math.log10(Math.min(...sparkPeaks));
+  const sparkLogMax = Math.log10(Math.max(...sparkPeaks));
   const sparkPoints = participation
     .map((entry, index) => ({ entry, index }))
     .filter(({ entry }) => entry.peak != null)
     .map(({ entry, index }) => {
       const x = (index / sparkSpan) * sparkWidth;
-      const y = sparkHeight - 4 - ((entry.peak as number) / 100) * (sparkHeight - 12);
+      const level = (Math.log10(entry.peak as number) - sparkLogMin) / (sparkLogMax - sparkLogMin);
+      const y = sparkHeight - 4 - level * (sparkHeight - 12);
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     })
     .join(" ");

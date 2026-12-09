@@ -423,7 +423,7 @@ export const content: Record<Locale, SiteContent> = {
       kicker: "Indeksi i pjesëmarrjes",
       title: `${protestDays} ditë në shesh, ditë pas dite.`,
       body:
-        "Ndiq pulsin e protestës: pjesëmarrje e dokumentuar qartësisht në kamera, nga vala e parë e 6 qershorit dhe marshimet e diasporës (20 qershor, 4 korrik, 14-16 gusht, 12 shtator), te protestat e studentëve që nga 13 tetori, deri te protesta kombëtare e 24 tetorit, nata më e madhe që nga 4 korriku.",
+        "Ndiq pulsin e protestës: pjesëmarrje e dokumentuar qartësisht në kamera, nga vala e parë e 6 qershorit dhe marshimet e diasporës (20 qershor, 4 korrik, 14-16 gusht, 12 shtator), te protestat e studentëve që nga 13 tetori dhe protesta kombëtare e 24 tetorit (nata më e madhe që nga 4 korriku), deri te protestat e Ditës së Pavarësisë dhe të Çlirimit, më 28 dhe 29 nëntor.",
       href: "/pulsi",
       cta: "Shiko pulsin e protestës",
       heroChip: `Nata ${protestDays} · shiko pulsin e protestës`,
@@ -966,7 +966,7 @@ Mund ta ndihmoj protestën me: [si mund të ndihmosh]`,
       kicker: "Participation index",
       title: `${protestDays} days in the square, day by day.`,
       body:
-        "Follow the pulse of the protest: participation clearly documented on camera, from the 6 June surge and the diaspora marches (20 June, 4 July, 14-16 August, 12 September), through the student protests since 13 October, to the 24 October national protest, the biggest night since 4 July.",
+        "Follow the pulse of the protest: participation clearly documented on camera, from the 6 June surge and the diaspora marches (20 June, 4 July, 14-16 August, 12 September), through the student protests since 13 October and the 24 October national protest (the biggest night since 4 July), to the Independence Day and Liberation Day protests on 28 and 29 November.",
       href: "/en/pulsi",
       cta: "See the protest pulse",
       heroChip: `Night ${protestDays} · see the protest pulse`,

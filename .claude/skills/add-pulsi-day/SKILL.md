@@ -119,7 +119,7 @@ Established conventions:
   against the source file (e.g. an explicit mobilization call with a date
   and time is exactly the kind of detail that belongs in the note).
 
-Eight standing rules the user has corrected notes for more than once, or set
+Nine standing rules the user has corrected notes for more than once, or set
 outright. Apply them while drafting rather than waiting to be told:
 
 - **Short enough for a phone.** The notes are read on phones. Keep each to the
@@ -170,6 +170,16 @@ outright. Apply them while drafting rather than waiting to be told:
   en note, predates this rule; leave it unless the user says otherwise.
   Older notes still carry abbreviations (PD, SPAK, BIRN, AMA); don't sweep
   them unasked.
+- **No figure, without a headcount.** A day with no figure ends with what
+  the footage lacked, never a number of people. The standard line is "Pa
+  shifër: pamjet e ditës nuk mjaftojnë për një matje të krahasueshme me
+  ditët e tjera." / "No figure: the day's footage isn't enough for a
+  measurement comparable with other days."; a short reason in the same terms
+  is fine ("u gjet vetëm një klip prej 18 sekondash, i pamjaftueshëm për një
+  matje të krahasueshme"). The old "pragun prej 100 vetësh" / "100-person
+  threshold" read as "fewer than 100 people came", so every note was reworded
+  on 9 Dec 2026 (the user's call). The 100 stays on the methodology page,
+  where it is a filter for close-ups, graphics and empty frames.
 
 Draft the Albanian note first, pulling the single most newsworthy thread out
 of the Story Note section — usually one of: a notable rebound/dip and why,
