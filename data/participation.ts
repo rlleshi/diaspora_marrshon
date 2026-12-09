@@ -908,7 +908,41 @@
 // found by the research pass, at 08:12, after it. None of the 50 frames reaches 100: the high is 77.90 raw
 // (190.1, 00:43, a portrait phone shot with blurred side padding, not a full-width view), then 32.27
 // (190.2, 00:36) and 26.29 (190.3, 00:15). The source is the gathering clip. Missing, not zero.
-// The notes for days 134 to 190 follow their research files (protest_story_notes_1_134 to _190); day
+// Day 191 has no figure. No livestream replay of the street was found (News24's only stream that day,
+// besides talk shows, is a 22-minute studio programme; Syri's streams page has only talk shows). It arrived
+// as three News24 inputs, all analysed whole from 00:00 at seven-second spacing on native 1920x1080 frames:
+// the studio programme (protesta_191.1, 6cySNhB_DI4, 00:22:28, live from 18:29:26, 227 frames), the
+// gathering outside the PM's office (191.2, 38GxzBisf8k, 00:03:04, 28) and the march (191.3, _3XeQ2um5p8,
+// 00:01:23, 13): views of the same evening, never added. The research file (cutoff 22:32 on 8 December)
+// read the studio run and listed the two clips as candidates; their runs finished at 22:40 and 22:42, after
+// it. The studio run's three frames of 100 or more (110.06 raw at 01:18, 103.60 at 01:51, 103.57 at 03:34)
+// show the studio interview set with protest images on its backdrop, not a street view, and are dropped.
+// The clips' highs are 58.89 raw (191.3, 00:36) and 35.13 (191.2, 01:30). The source is the gathering clip.
+// Missing, not zero.
+// Day 192 arrived as four streams, all analysed whole from 00:00 at seven-second spacing on native frames:
+// News24's daytime stream (protesta_192.1, m0WFzoobQYc, 05:47:17, live from 12:15:30, 1920x1080, 3,008
+// frames), its 18:30 stream (192.2, y7CvFs6i3Ec, 01:22:32, 1920x1080, 713), its evening stream (192.3,
+// EWdw5OOHRMM, 01:49:21, live from 19:56, 1920x1080, 1,013) and Syri TV's replay (192.4, OLENSjMGuE8,
+// 09:39:29, about 11:33 to 21:13, 1280x720, 5,011). Syri's run finished at 08:38 on 9 December, during the
+// research file's second pass (cutoff 08:39), which leaves the counts to this log. At the user's instruction
+// for this day (9 December), split screens count, as whole frames with every panel, as on day 182. Dropped:
+// the ad-break slate, a crowd graphic: 254 of 192.1's frames of 100 or more (scenes 16 and 108, about 13:30
+// to 13:41 and 17:45 to 18:03) and all 123 of 192.2's (00:00 to 00:14, up to 623.9 raw). 192.3, mostly the
+// studio debate, has no frame reaching 100 (high 32.5). Syri's 1,057 frames of 100 or more are all live
+// street views, single or in splits of several feeds, some beside an interview or a reporter; none is
+// dropped. That leaves 1,387 frames (330 from 192.1, 1,057 from 192.4), pooled for all three figures
+// (top-10 peak avg 622.1, mean 243.7, median 212.4). The ten highest are News24's drone flight over a packed
+// Skanderbeg Square (scenes 21, 23 and 24, 01:29:40 to 01:32:05, about 13:45 to 13:48, headed by 706.24 raw
+// at 01:31:44). Day 182's pooled peak left drone shots out; by that rule (14 frames out) the day would read
+// 1,373 frames and 461.2 / 240.4 / 211.6 (stored 8.93 / 4.65 / 4.10), its ten highest nine of Syri's (470.17
+// at 02:18:29, about 13:51 on Dëshmorët e Kombit, then eight outside the PM's office, about 14:13 to 14:26)
+// and one News24 full-screen view of the march (452.6 at 01:36:16). At the user's call (9 December) the
+// stored figures keep the drone frames. News24 alone would read 622.1 / 190.3 / 144.3
+// (stored 12.04 / 3.69 / 2.79), Syri alone 461.1 / 260.3 / 240.3. Dropping every split, the usual rule,
+// News24 keeps 135 frames (622.1 / 274.3 / 237.8); almost all of Syri's are splits. Unlike day 182, whose
+// mean and median are News24's alone, all three figures pool the two whole streams: views of the same day,
+// never added.
+// The notes for days 134 to 192 follow their research files (protest_story_notes_1_134 to _192); day
 // 141's injury and arrest figures follow its refresh of 20 October, day 142's those of 21 October,
 // day 143's those of 22 October and day 144's those of 23 October, and the notes for days 156 and 157
 // follow their refresh of 5 November (day 157's rights statement has 15 signatories, not 13). Day
@@ -1259,6 +1293,33 @@
 // (open-list proportional elections with 110 MPs, immunity oversight, a citizen referendum route); the
 // 8 December Youth Day call, already in day 188's note. No Sunday tally of arrests, injuries or fines was
 // verified.
+// Day 191's note follows its research file (cutoff 22:32 on 8 December). The gathering and the march are
+// News24's 18:55 and 19:22 dispatches; the link to the normative act's limits on gatherings outside the
+// building, which protesters call unconstitutional, is News24's and Report TV's reading, not a legal finding
+// or proof of a forced dispersal. No incidents is Report TV's dispatch, updated at 19:51. The call to join
+// the 8 December protest is Dosja's and Panorama's. The family statement is Panorama's and Report TV's;
+// they date the injury to 28 and 29 November, and the note keeps 28 November, as day 190's does. Left out:
+// the injured protester's name; the lawyer's studio interview on Sunday's proposals, already in day 190's
+// note. No Monday tally of arrests, injuries or fines was verified.
+// Day 192's note follows its research file as refreshed on Wednesday 9 December (second pass, cutoff 08:39;
+// the first, cutoff 22:31 on 8 December, carried 20 taken in, a running count). The Student City call is
+// the National Student Movement's (7 December); the march through Skanderbeg Square to the PM's office is
+// A2's, Insajderi's and TV Klan's, calm until about 14:08. The stones and petrol bombs thrown by some masked
+// participants and the water cannon are A2's, TV Klan's and Report TV's, from about 14:41; reports differ
+// on the order of the first exchange and the first use of tear gas. The spread through central Tirana
+// (Parku Rinia, Myslym Shyri, Durrës Street, the square, the Democratic Party headquarters) is the
+// liveblogs'. The six cases are the Health Ministry's 18:00 bulletin for that hospital only (Report TV
+// 18:19, Euronews 18:21): the police officer with burns in intensive care, four protesters and opposition MP
+// Agron Shehaj; the Trauma Hospital's separate reports (two, then three young women) have no verified
+// combined total. About 30 taken in, three of them arrested (two foreign nationals), is Report TV's and
+// News24's morning tally (08:00, 08:19); no police census, charges or court decisions were verified. Left
+// out: the banner remembering a young man killed by a police officer on this date in 2020; the fires in
+// bins, the damaged kiosks and the fire near the Et'hem Bey Mosque that protesters helped put out (RTSH: no
+// damage to the mosque); a News24 reporter taken in and released, the journalists' associations' calls and
+// AGSH's complaint of obstructed crews; the Ombudsman's overnight visits (A2: 25 people, minors among them,
+// at Station No. 1); Balla's claim of paid and foreign involvement, Berisha's blame of Rama and the other
+// political reactions (no direct response from Rama was verified); the U.S. Embassy's alert; the coverage by
+// Reuters, AP, ANSA and Anadolu; the calls to keep protesting, with no date set.
 
 export type ParticipationDay = {
   day: number;
@@ -1683,6 +1744,10 @@ export const participation: ParticipationDay[] = [
     note: { sq: "E shtuna: protestuesit mblidhen para Kryeministrisë; sipas mediave vendase, policia i largon nga rruga drejt trotuareve, duke iu referuar aktit normativ të qeverisë. Me thirrjen \"Arrestoni Ramën!\" ata marshojnë te Blloku i Sigurisë dhe kërkojnë lirimin e 18-vjeçarit në paraburgim për protestën e 28 nëntorit, i cili sipas mediave vendase mbush 19 vjeç atë ditë. Protesta mbyllet në Sheshin Skënderbej. Pa shifër: pamjet e gjetura janë vetëm nga afër dhe asnjëra nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Saturday: protesters gather outside the PM's office; according to local media, police move them off the road onto the pavements, citing the government's normative act. Chanting \"Arrest Rama!\", they march to Blloku i Sigurisë, the police detention facility, demanding the release of the 18-year-old held in pretrial detention over the 28 November protest, who according to local media turns 19 that day. The protest ends in Skanderbeg Square. No figure: the footage found shows only close views, and no shot reaches the 100-person threshold the index uses." } },
   { day: 190, date: "2026-12-06", saturday: false, peak: null, mean: null, median: null, source: yt("iWr-p0DWNdA"),
     note: { sq: "E diela: protestuesit mblidhen para Kryeministrisë dhe marshojnë nëpër Tiranë duke kërkuar dorëheqjen e Ramës. Ata kalojnë nga Sheshi Skënderbej gjatë ndezjes së dritave të pemës së Krishtlindjeve, me banderolën \"Nuk harrojmë\", pa incidente. Pastaj shkojnë te Spitali i Traumës në mbështetje të një protestuesi të plagosur në kokë më 28 nëntor; sipas mediave vendase, policia u bllokon hyrjen. Më herët, përfaqësuesit e protestës prezantojnë një projekt ndryshimesh kushtetuese dhe zgjedhore, mes tyre kufizimin e mandatit të kryeministrit në dy. Pa shifër: asnjë pamje nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Sunday: protesters gather outside the PM's office and march through Tirana, calling for Rama's resignation. They pass through Skanderbeg Square during the lighting of the Christmas tree, carrying a \"We do not forget\" banner, without incidents. They then go to the Trauma Hospital in support of a protester who suffered a head injury on 28 November; according to local media, police block the entrance. Earlier, the protest's representatives present draft constitutional and electoral changes, among them a two-term limit for prime ministers. No figure: no shot reaches the 100-person threshold the index uses." } },
+  { day: 191, date: "2026-12-07", saturday: false, peak: null, mean: null, median: null, source: yt("38GxzBisf8k"),
+    note: { sq: "E hëna: protestuesit mblidhen para Kryeministrisë duke kërkuar dorëheqjen e Ramës dhe një qeveri tranzitore. Sipas mediave vendase, ata kalojnë në marshim nëpër Tiranë edhe për shkak të kufizimeve që akti normativ i qeverisë vendos për tubimet para godinës; protestuesit e quajnë aktin antikushtetues. Nuk raportohen incidente. Protestuesit u bëjnë thirrje qytetarëve të marrin pjesë të nesërmen, më 8 dhjetor, në protestën e Ditës Kombëtare të Rinisë. Sipas familjes, protestuesi i plagosur në kokë më 28 nëntor ka ardhur në vete pas operacionit, por mbetet në terapi intensive. Pa shifër: asnjë pamje e rrugës nuk arrin pragun prej 100 vetësh që përdor indeksi.", en: "Monday: protesters gather outside the PM's office, calling for Rama's resignation and a transitional government. According to local media, they move on to a march through Tirana partly because of the limits the government's normative act sets on gatherings outside the building; protesters call the act unconstitutional. No incidents are reported. Protesters call on people to join the National Youth Day protest the next day, 8 December. According to the family, the protester injured in the head on 28 November has regained consciousness after surgery but remains in intensive care. No figure: no street shot reaches the 100-person threshold the index uses." } },
+  { day: 192, date: "2026-12-08", saturday: false, peak: 12.04, mean: 4.72, median: 4.11, source: yt("m0WFzoobQYc"),
+    note: { sq: "E marta, Dita Kombëtare e Rinisë: studentë dhe qytetarë marshojnë nga Qyteti Studenti përmes Sheshit Skënderbej deri te Kryeministria, duke kërkuar dorëheqjen e Ramës. Sipas vlerësimit të Pulsit, është dita më e madhe që nga 28 nëntori. Pasdite nisin përplasjet, që përhapen në qendër të Tiranës: sipas mediave vendase, disa protestues me maska hedhin gurë dhe bomba molotov, ndërsa policia përdor top uji, gaz lotsjellës dhe spraj me piper. Deri në orën 18:00, Ministria e Shëndetësisë raporton gjashtë raste në Qendrën Spitalore Universitare \"Nënë Tereza\", mes tyre një polic me djegie në reanimacion. Të nesërmen, mediat vendase raportojnë rreth 30 të shoqëruar, tre prej tyre të arrestuar.", en: "Tuesday, National Youth Day: students and other citizens march from the Student City through Skanderbeg Square to the PM's office, calling for Rama's resignation. By Pulsi's estimate, it is the biggest day since 28 November. In the afternoon clashes break out and spread through central Tirana: according to local media, some masked protesters throw stones and petrol bombs, while police use water cannon, tear gas and pepper spray. By 18:00, the Health Ministry reports six cases at the Mother Teresa University Hospital Centre, among them a police officer in intensive care with burns. The next day, local media report about 30 people taken in by police, three of them arrested." } },
 ];
 export type ParticipationEvent = {
   day: number;
@@ -1781,6 +1846,9 @@ export const participationEvents: ParticipationEvent[] = [
   { day: 182, tier: "primary", icon: "people", mobile: true, pin: true,
     label: { sq: "Dita e Pavarësisë", en: "Independence Day" },
     sub: { sq: "diaspora · gaz nga dronët", en: "diaspora · tear gas from drones" } },
+  { day: 192, tier: "secondary", icon: "people", mobile: true,
+    label: { sq: "Dita e Rinisë", en: "Youth Day" },
+    sub: { sq: "8 dhjetor · protesta kombëtare", en: "8 December · national protest" } },
 ];
 
 /** Normalization reference shown in the methodology note. */
