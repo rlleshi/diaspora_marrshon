@@ -942,7 +942,10 @@
 // News24 keeps 135 frames (622.1 / 274.3 / 237.8); almost all of Syri's are splits. Unlike day 182, whose
 // mean and median are News24's alone, all three figures pool the two whole streams: views of the same day,
 // never added.
-// The notes for days 134 to 192 follow their research files (protest_story_notes_1_134 to _192); day
+// Day 193 has no figure. No livestream or full recording was found (a search of News24, Syri TV and ten
+// other channels on 10 December); the only footage is an 11-second portrait clip uploaded by PISK
+// (a4ayGPBGKAA, 19:48), not analysed. The source is News24's opening dispatch. Missing, not zero.
+// The notes for days 134 to 193 follow their research files (protest_story_notes_1_134 to _193); day
 // 141's injury and arrest figures follow its refresh of 20 October, day 142's those of 21 October,
 // day 143's those of 22 October and day 144's those of 23 October, and the notes for days 156 and 157
 // follow their refresh of 5 November (day 157's rights statement has 15 signatories, not 13). Day
@@ -1326,6 +1329,16 @@
 // political reactions (no direct response from Rama was verified); the U.S. Embassy's alert; the coverage by
 // Reuters, AP, ANSA and Anadolu; the calls to keep protesting, with no date set.
 
+// Day 193's note follows its research file (cutoff 04:48 on 10 December). The return to the PM's office
+// is News24's 18:18 dispatch, with VNA and Publik; the calmer gathering is Zhurma's and Lapsi's. The march
+// to Police Station No. 1 is MCN's (19:23), News24's (20:05) and Pamfleti's (20:09). Three arrests and 24
+// people facing criminal proceedings are the State Police bulletin about 8 December, issued on 9 December;
+// the conditions and the damaged first-aid post are the Ombudsman's statement about 8 December. Left out: the
+// five administrative notices; the missing interpreters and the Ombudsman's ongoing review of police force;
+// Pamfleti's traffic blockages; Interior Minister Demo's remarks in Skanderbeg Square; Berisha's call to keep
+// mobilising; the Democratic Party's announced complaint against the police; the dispute over the remit of
+// the parliamentary inquiry into protest violence. No Wednesday tally of arrests, injuries or fines was
+// verified.
 export type ParticipationDay = {
   day: number;
   /** ISO date of the protest day. Day 1 = 2026-05-31. */
@@ -1753,6 +1766,8 @@ export const participation: ParticipationDay[] = [
     note: { sq: "E hëna: protestuesit mblidhen para Kryeministrisë duke kërkuar dorëheqjen e Ramës dhe një qeveri tranzitore. Sipas mediave vendase, ata kalojnë në marshim nëpër Tiranë edhe për shkak të kufizimeve që akti normativ i qeverisë vendos për tubimet para godinës; protestuesit e quajnë aktin antikushtetues. Nuk raportohen incidente. Protestuesit u bëjnë thirrje qytetarëve të marrin pjesë të nesërmen, më 8 dhjetor, në protestën e Ditës Kombëtare të Rinisë. Sipas familjes, protestuesi i plagosur në kokë më 28 nëntor ka ardhur në vete pas operacionit, por mbetet në terapi intensive. Në Strasburg nis mbledhja e Komitetit të Përhershëm të Konventës së Bernës; në raportin e dorëzuar për të, qeveria pranon se punimet përgatitore në Zvërnec kanë dëmtuar vegjetacionin dhe elemente të habitateve natyrore, por thotë se shkalla e dëmit kërkon vlerësim të mëtejshëm. Pa shifër: pamjet e ditës nuk mjaftojnë për një matje të krahasueshme me ditët e tjera.", en: "Monday: protesters gather outside the PM's office, calling for Rama's resignation and a transitional government. According to local media, they move on to a march through Tirana partly because of the limits the government's normative act sets on gatherings outside the building; protesters call the act unconstitutional. No incidents are reported. Protesters call on people to join the National Youth Day protest the next day, 8 December. According to the family, the protester injured in the head on 28 November has regained consciousness after surgery but remains in intensive care. In Strasbourg, the Bern Convention's Standing Committee opens its meeting; in its report for it, the government admits that the preparatory works in Zvërnec have damaged vegetation and elements of natural habitats, but says the extent of the damage needs further assessment. No figure: the day's footage isn't enough for a measurement comparable with other days." } },
   { day: 192, date: "2026-12-08", saturday: false, peak: 12.04, mean: 4.72, median: 4.11, source: yt("m0WFzoobQYc"),
     note: { sq: "E marta, Dita Kombëtare e Rinisë: studentë dhe qytetarë marshojnë nga Qyteti Studenti përmes Sheshit Skënderbej deri te Kryeministria, duke kërkuar dorëheqjen e Ramës. Sipas vlerësimit të Pulsit, është dita më e madhe që nga 28 nëntori. Pasdite nisin përplasjet, që përhapen në qendër të Tiranës: sipas mediave vendase, disa protestues me maska hedhin gurë dhe bomba molotov, ndërsa policia përdor top uji, gaz lotsjellës dhe spraj me piper. Deri në orën 18:00, Ministria e Shëndetësisë raporton gjashtë raste në Qendrën Spitalore Universitare \"Nënë Tereza\", mes tyre një polic me djegie në reanimacion. Të nesërmen, mediat vendase raportojnë rreth 30 të shoqëruar, tre prej tyre të arrestuar.", en: "Tuesday, National Youth Day: students and other citizens march from the Student City through Skanderbeg Square to the PM's office, calling for Rama's resignation. By Pulsi's estimate, it is the biggest day since 28 November. In the afternoon clashes break out and spread through central Tirana: according to local media, some masked protesters throw stones and petrol bombs, while police use water cannon, tear gas and pepper spray. By 18:00, the Health Ministry reports six cases at the Mother Teresa University Hospital Centre, among them a police officer in intensive care with burns. The next day, local media report about 30 people taken in by police, three of them arrested." } },
+  { day: 193, date: "2026-12-09", saturday: false, peak: null, mean: null, median: null, source: "https://www.balkanweb.com/dita-e-193-qytetaret-serish-ne-proteste-para-kryeministrise-kerkojne-doreheqjen-e-qeverise/",
+    note: { sq: "E mërkura: protestuesit rikthehen para Kryeministrisë duke kërkuar dorëheqjen e Ramës; sipas mediave vendase, tubimi është më i qetë se të martën. Më pas ata marshojnë te Komisariati Nr. 1 dhe kërkojnë lirimin e të shoqëruarve pas protestës së 8 dhjetorit. Për atë protestë, policia njofton tre të arrestuar dhe 24 të proceduar penalisht. Avokati i Popullit raporton dhoma të mbipopulluara pa ngrohje për të mbajturit dhe thotë se topi i ujit i policisë dëmtoi një pikë të ndihmës së parë. Pa shifër: u gjet vetëm një klip prej 11 sekondash, i pamjaftueshëm për një matje të krahasueshme.", en: "Wednesday: protesters return to the PM's office, calling for Rama's resignation; according to local media, the gathering is calmer than on Tuesday. They then march to Police Station No. 1, demanding the release of the people taken in after the 8 December protest. For that protest, police report three arrests and 24 people facing criminal proceedings. The Ombudsman reports overcrowded, unheated rooms for those held and says police water cannon damaged a first-aid post. No figure: only an 11-second clip was found, not enough for a comparable measurement." } },
 ];
 export type ParticipationEvent = {
   day: number;
