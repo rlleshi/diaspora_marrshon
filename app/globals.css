@@ -4698,7 +4698,10 @@ a.source-chip-link:hover {
 }
 
 .safety-hero-inner {
-  max-width: 1000px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
 }
 
 .safety-kicker {
@@ -4835,36 +4838,175 @@ a.source-chip-link:hover {
   color: var(--red-dark);
 }
 
+.safety-shell .link-card {
+  border-top: 5px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 6%, var(--white));
+}
+
+.safety-shell .link-card:hover {
+  border-color: var(--tone);
+}
+
+.safety-shell .link-card-icon {
+  background: var(--tone);
+  color: var(--on-tone);
+}
+
+.safety-shell .link-card-arrow {
+  color: var(--tone);
+}
+
+.safety-tile-parts {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.safety-tile-parts span {
+  padding-left: 12px;
+  border-left: 2px solid var(--tone);
+}
+
+/* "help now": the emergency number and the sections needed in a hurry */
+.safety-urgent {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.safety-urgent h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.safety-urgent-call {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.safety-urgent-call strong {
+  margin-left: auto;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.safety-urgent-call:hover {
+  background: var(--red-dark);
+}
+
+.safety-urgent ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety-urgent li + li {
+  border-top: 1px solid var(--line);
+}
+
+.safety-urgent li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  font-weight: 650;
+}
+
+.safety-urgent li a:hover {
+  color: var(--red);
+}
+
+.safety-urgent svg {
+  flex: none;
+}
+
 .safety-details {
   background: var(--bg);
 }
 
 .safety-details-inner {
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+/* every topic has its own colour: its card above, its panel, its nav entry */
+.safety-shell [data-topic] {
+  --tone: #8a5a10;
+  --on-tone: #fff;
+}
+.safety-shell [data-topic="siguria"] { --tone: #1b5c8f; }
+.safety-shell [data-topic="ndalimi"] { --tone: #5f3a9c; }
+.safety-shell [data-topic="ndihma"] { --tone: #b3202c; }
+.safety-shell [data-topic="kontaktet"] { --tone: #0f6b63; }
+.safety-shell [data-topic="dokumentimi"] { --tone: #9c2563; }
+
+.safety-nav {
+  position: sticky;
+  top: 96px;
+}
+
+.safety-nav ul,
+.safety-jumps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 4px 14px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.safety-nav a:hover {
+  color: var(--ink);
+}
+
+.safety-nav a[aria-current] {
+  border-color: var(--tone);
+  color: var(--tone);
+  font-weight: 850;
+}
+
+.safety-topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
 }
 
 .safety-topic {
-  scroll-margin-top: 96px;
-  padding: 0 0 50px;
-}
-
-.safety-topic + .safety-topic {
-  padding-top: 52px;
-  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 7%, var(--paper));
 }
 
 .safety-topic-title {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-}
-
-.safety-topic-index {
-  padding-top: 12px;
-  color: #8b8580;
-  font-size: .8rem;
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
+  padding: clamp(18px, 3vw, 30px);
+  background: var(--tone);
+  color: var(--on-tone);
 }
 
 .safety-topic-icon {
@@ -4874,12 +5016,76 @@ a.source-chip-link:hover {
   width: 48px;
   height: 48px;
   border-radius: 10px;
-  background: #fbe9e9;
-  color: var(--red-dark);
+  background: var(--on-tone);
+  color: var(--tone);
 }
 
 .safety-topic-title .kicker {
   margin-top: 0;
+  color: inherit;
+  opacity: .85;
+}
+
+.safety-topic-body {
+  padding: clamp(16px, 3vw, 30px);
+}
+
+.safety-topic-body > :first-child {
+  margin-top: 0;
+}
+
+.safety-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.safety-jumps a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--tone);
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.safety-jumps a:hover {
+  border-color: var(--tone);
+}
+
+/* the numbers to remember, above the details */
+.safety-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety-facts li {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.safety-facts strong {
+  display: block;
+  color: var(--tone);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.safety-facts span {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.45;
 }
 
 .safety-topic-title h2 {
@@ -4890,27 +5096,30 @@ a.source-chip-link:hover {
 
 .safety-topic-title > div > p:last-child {
   margin: 0;
-  color: var(--muted);
   line-height: 1.6;
+  opacity: .9;
 }
 
 /* each topic splits into white cards, one per situation */
 .safety-subsections {
   display: grid;
   gap: 18px;
-  margin: 26px 0 0 80px;
+  margin: 26px 0 0;
 }
 
 .safety-subsection {
+  scroll-margin-top: 16px;
   padding: 22px 24px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
   border-radius: 10px;
   background: var(--white);
 }
 
 .safety-subsection h3 {
   margin: 0 0 14px;
-  color: var(--red-dark);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--tone);
+  color: var(--tone);
   font-size: 1.12rem;
   line-height: 1.3;
 }
@@ -4936,6 +5145,87 @@ a.source-chip-link:hover {
   flex: 0 0 auto;
   margin-top: 4px;
   color: var(--green);
+  stroke-width: 3;
+}
+
+.safety-steps .is-dont svg {
+  color: var(--red);
+}
+
+/* what to do beside what not to do */
+.safety-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.safety-split h4 {
+  margin: 0 0 10px;
+  font-size: .95rem;
+}
+
+.safety-split-dont {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #fdeeee;
+}
+
+.safety-split-dont h4 {
+  color: var(--red);
+}
+
+/* a packing list */
+.safety-kit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety-kit li {
+  padding: 14px;
+  border: 1px dashed var(--tone);
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+/* each legal source beside what it says */
+.safety-law {
+  margin: 0;
+}
+
+.safety-law > div {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 14px 0;
+}
+
+.safety-law > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.safety-law > div:last-child {
+  padding-bottom: 0;
+}
+
+.safety-law dt {
+  color: var(--tone);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.safety-law dd {
+  max-width: 68ch;
+  margin: 0;
+  line-height: 1.62;
+}
+
+.safety-law dd::first-letter {
+  text-transform: uppercase;
 }
 
 .safety-steps strong {
@@ -4943,7 +5233,7 @@ a.source-chip-link:hover {
 }
 
 .safety-inline-link {
-  color: var(--red-dark);
+  color: var(--tone, var(--red-dark));
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -4951,15 +5241,15 @@ a.source-chip-link:hover {
 
 .safety-topic-intro {
   max-width: 68ch;
-  margin: 22px 0 0 80px;
+  margin: 22px 0 0;
   font-size: 1.02rem;
   line-height: 1.65;
 }
 
 .safety-phrase {
-  margin: 24px 0 0 80px;
+  margin: 24px 0 0;
   padding: 17px 20px;
-  border-left: 4px solid var(--red);
+  border-left: 4px solid var(--tone);
   border-radius: 0 8px 8px 0;
   background: var(--white);
 }
@@ -4987,7 +5277,7 @@ a.source-chip-link:hover {
 }
 
 .safety-topic-alert {
-  margin: 24px 0 0 80px;
+  margin: 24px 0 0;
   padding: 14px 16px;
   border: 1px solid #e9cda1;
   border-radius: 7px;
@@ -4999,23 +5289,49 @@ a.source-chip-link:hover {
 
 /* contacts: call cards, the unconfirmed-list warning and a note for help without a number */
 .safety-contacts {
-  margin: 26px 0 0 80px;
+  margin: 26px 0 0;
+}
+
+/* contacts that offer the same thing share one description */
+.safety-offer + .safety-offer {
+  margin-top: 22px;
+}
+
+.safety-offer > p {
+  max-width: 72ch;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+.safety-offer ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .safety-contact {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin: 9px 0;
-  padding: 18px;
-  border: 1px solid var(--line);
+  gap: 8px 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
   border-radius: 10px;
   background: var(--white);
 }
 
+.safety-contact-copy {
+  min-width: 0;
+}
+
 .safety-contact-tag {
-  color: var(--red-dark);
+  color: var(--tone);
   font-size: .69rem;
   font-weight: 850;
   letter-spacing: .045em;
@@ -5023,16 +5339,8 @@ a.source-chip-link:hover {
 }
 
 .safety-contact-copy h4 {
-  margin: 5px 0 4px;
-  font-size: 1.06rem;
-}
-
-.safety-contact-copy p {
-  max-width: 60ch;
-  margin: 0;
-  color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.55;
+  margin: 2px 0 0;
+  font-size: 1.02rem;
 }
 
 .safety-contact-copy a {
@@ -5040,7 +5348,7 @@ a.source-chip-link:hover {
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  color: var(--red-dark);
+  color: var(--tone);
   font-size: .85rem;
   font-weight: 700;
   text-decoration: underline;
@@ -5052,6 +5360,15 @@ a.source-chip-link:hover {
   min-height: 44px;
   padding: 10px 14px;
   font-size: .91rem;
+}
+
+.safety-shell .safety-contact .safety-contact-call {
+  background: var(--tone);
+  color: var(--on-tone);
+}
+
+.safety-shell .safety-contact .safety-contact-call:hover {
+  background: var(--ink);
 }
 
 .safety-unverified {
@@ -5081,20 +5398,42 @@ a.source-chip-link:hover {
 }
 
 .safety-contact-group {
+  scroll-margin-top: 16px;
   margin-top: 22px;
 }
 
-.safety-contact-group h3 {
-  margin: 0 0 10px;
+.safety-contact-group + .safety-contact-group {
+  margin-top: 34px;
+}
+
+.safety-contact-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--tone);
+}
+
+.safety-contact-group-title h3 {
+  margin: 0;
+  color: var(--tone);
   font-size: 1.15rem;
+}
+
+.safety-contact-group-title span {
+  font-size: .82rem;
+  font-weight: 700;
 }
 
 .safety-contact-note {
   margin: 12px 0;
   padding: 16px 18px;
-  border-left: 4px solid var(--green);
+  border-left: 4px solid var(--tone);
   border-radius: 0 8px 8px 0;
-  background: #eaf5f0;
+  background: var(--white);
 }
 
 .safety-contact-note p {
@@ -5113,6 +5452,97 @@ a.source-chip-link:hover {
   .link-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .safety-hero-inner,
+  .safety-details-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .safety-details-inner {
+    gap: 28px;
+  }
+
+  /* on phones the topic nav is a strip under the header */
+  .safety-nav {
+    top: 60px;
+    z-index: 5;
+    margin: 0 calc(-1 * clamp(18px, 4vw, 56px));
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .safety-nav ul {
+    display: flex;
+    padding: 0 clamp(18px, 4vw, 56px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .safety-nav li {
+    flex: none;
+  }
+
+  .safety-nav a {
+    min-height: 48px;
+    padding: 0 12px;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    font-size: .92rem;
+  }
+
+  /* the strip scrolls sideways, so an outward focus ring would be clipped */
+  .safety-shell .safety-nav a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* the page already scrolls clear of the header; this clears the strip too */
+  .safety-topic,
+  .safety-subsection,
+  .safety-contact-group {
+    scroll-margin-top: 56px;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 900px) {
+  .safety-nav {
+    position: static;
+  }
+}
+
+/* sections narrow their side padding to 14px here; the strip follows */
+@media (max-width: 620px) {
+  .safety-nav {
+    margin-inline: -14px;
+  }
+
+  .safety-nav ul {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .safety-split,
+  .safety-kit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* stopped by the police: not talking and not signing come before the rest */
+  [data-topic="ndalimi"] .safety-split-dont {
+    order: -1;
+  }
+
+  .safety-law > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .safety-facts li {
+    padding: 14px 12px;
+  }
+
+  /* one tap target per topic: the list of parts is inside each panel */
+  .safety-tile-parts {
+    display: none;
+  }
 }
 
 @media (max-width: 700px) {
@@ -5123,14 +5553,6 @@ a.source-chip-link:hover {
 
   .safety-contact-call {
     width: 100%;
-  }
-
-  .safety-subsections,
-  .safety-topic-intro,
-  .safety-phrase,
-  .safety-topic-alert,
-  .safety-contacts {
-    margin-left: 0;
   }
 
   .safety-subsection {
@@ -5151,10 +5573,6 @@ a.source-chip-link:hover {
 
   .safety-topic-title {
     gap: 10px;
-  }
-
-  .safety-topic-index {
-    display: none;
   }
 
   .safety-topic-icon {
