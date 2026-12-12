@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   locale: "en",
   path: "/",
-  title: "Flamingo Revolution Diaspora: Albanians abroad in the Tirana protests",
+  title: "Flamingo Revolution Diaspora: Albanians abroad in the 2026 Albania protests",
   description:
-    "The diaspora wing of Albania's Flamingo Revolution: Albanians abroad in the anti-government protests since 31 May 2026, in Tirana and in hundreds of protests around the world. Protest pulse, map, history, scandals and safety.",
+    "The anti-government protests in Tirana since 31 May 2026 and the Albanians abroad who joined them: daily turnout, a map of protests worldwide, protest safety, the Rama government scandals and Albanian speech recognition.",
 });
 
 export default function EnglishPage() {

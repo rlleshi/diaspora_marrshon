@@ -6,9 +6,9 @@ export const metadata = pageMetadata({
   path: "/pulsi",
   ownImage: true,
   feed: "/pulsi/feed.xml",
-  title: "Revolucioni Flamingo ditë pas dite: pulsi i protestës në Tiranë | Flamingo Revolution Diaspora",
+  title: "Protesta në Tiranë ditë pas dite: pjesëmarrja që nga 31 maji 2026 | Flamingo Revolution Diaspora",
   description:
-    "Protestat kundër qeverisë Rama në Tiranë që nga 31 maji 2026: 193 ditë në shesh, me indeksin e pjesëmarrjes, një shënim për çdo natë dhe momentet kyçe.",
+    "Sa e madhe është protesta kundër qeverisë Rama në Tiranë çdo ditë që nga 31 maji 2026: 193 ditë në shesh, me indeksin e pjesëmarrjes nga transmetimet live, një shënim për çdo ditë dhe momentet kyçe.",
 });
 
 export default function Page() {

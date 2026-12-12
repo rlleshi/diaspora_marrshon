@@ -8,7 +8,7 @@ import {
 import { DayLog } from "@/components/participation/DayLog";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { participation } from "@/data/participation";
+import { isMeasured, participation } from "@/data/participation";
 import { pulsiDatasetJsonLd } from "@/lib/metadata";
 import { methodologyLinks, methodologyPageContent } from "@/lib/methodology-content";
 
@@ -214,6 +214,7 @@ export function LiveTrackerPage({ locale }: { locale: Locale }) {
   const dataset = pulsiDatasetJsonLd(
     locale,
     participation.length,
+    participation.filter(isMeasured).length,
     participation[0].date,
     participation[participation.length - 1].date,
   );

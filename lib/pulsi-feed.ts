@@ -1,6 +1,7 @@
 import { participation } from "@/data/participation";
 import { formatDate } from "@/components/participation/DayLog";
 import { SITE_URL } from "@/lib/metadata";
+import { dayPath } from "@/lib/pulsi-days";
 
 type Locale = "sq" | "en";
 
@@ -44,7 +45,9 @@ export function pulsiFeed(locale: Locale) {
   const days = participation.slice(-ITEMS).reverse();
 
   const items = days.map((d) => {
-    const link = `${page}#dita-${d.day}`;
+    // Items link to the day's own page; the guid keeps its old value so readers don't show them again.
+    const link = `${SITE_URL}${dayPath(d.date, locale)}`;
+    const guid = `${page}#dita-${d.day}`;
     const figures =
       d.peak === null || d.mean === null || d.median === null
         ? t.noData
@@ -53,7 +56,7 @@ export function pulsiFeed(locale: Locale) {
       "    <item>",
       `      <title>${escape(`${t.day} ${d.day} · ${formatDate(d.date, locale)}`)}</title>`,
       `      <link>${link}</link>`,
-      `      <guid isPermaLink="true">${link}</guid>`,
+      `      <guid isPermaLink="false">${guid}</guid>`,
       `      <pubDate>${rfc822(d.date)}</pubDate>`,
       `      <description>${escape(`${d.note[locale]} ${figures}`)}</description>`,
       "    </item>",

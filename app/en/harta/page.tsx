@@ -1,12 +1,13 @@
 import { MapPage } from "@/components/map-page";
+import { mapSnapshot } from "@/lib/map-content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   locale: "en",
   path: "/harta",
-  title: "Map of the diaspora protests | Flamingo Revolution Diaspora",
+  title: "Flamingo Map: Albanian protests around the world | Flamingo Revolution Diaspora",
   description:
-    "The map of Flamingo Revolution protests in Albania and around the world: hundreds of protests by Albanians in dozens of cities abroad, from Vancouver to Melbourne.",
+    `${mapSnapshot.protestsAbroad} protests by Albanians in ${mapSnapshot.citiesAbroad} cities across ${mapSnapshot.countriesAbroad} countries outside Albania, from Vancouver to Melbourne, on the volunteer Flamingo Map: where and when each was held, and how many took part where known.`,
 });
 
 export default function EnglishPage() {

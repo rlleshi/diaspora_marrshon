@@ -1,12 +1,13 @@
 import { MapPage } from "@/components/map-page";
+import { mapSnapshot } from "@/lib/map-content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   locale: "sq",
   path: "/harta",
-  title: "Harta e protestave të diasporës | Flamingo Revolution Diaspora",
+  title: "Flamingo Map: harta e protestave të shqiptarëve në botë | Flamingo Revolution Diaspora",
   description:
-    "Harta e protestave të Revolucionit Flamingo në Shqipëri dhe në botë: qindra protesta të shqiptarëve në dhjetëra qytete jashtë vendit, nga Vankuveri te Melburni.",
+    `${mapSnapshot.protestsAbroad} protesta të shqiptarëve në ${mapSnapshot.citiesAbroad} qytete të ${mapSnapshot.countriesAbroad} shteteve jashtë Shqipërisë, nga Vankuveri te Melburni, në hartën vullnetare Flamingo Map: ku dhe kur u mbajt secila dhe sa vetë morën pjesë, kur dihet.`,
 });
 
 export default function Page() {

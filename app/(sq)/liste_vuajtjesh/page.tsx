@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   locale: "sq",
   path: "/liste_vuajtjesh",
-  title: "Lista e vuajtjeve: skandalet e qeverisë Rama | Flamingo Revolution Diaspora",
+  title: "Skandalet e qeverisë Rama 2013–2026: lista e vuajtjeve | Flamingo Revolution Diaspora",
   description:
     `${scandals.length} skandale të qeverisjes Rama (2013–2026), kërkuar dhe verifikuar kundrejt gazetarisë investigative shqiptare.`,
 });

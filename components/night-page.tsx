@@ -29,7 +29,12 @@ const COPY = {
   sq: {
     kicker: (n: number) => `Pulsi i protestës · Dita ${n}`,
     heading: (date: string) => `Protesta në Tiranë, ${date}`,
-    metaTitle: (date: string) => `Protesta në Tiranë më ${date}: pjesëmarrja në Pulsi | Flamingo Revolution Diaspora`,
+    metaTitle: (date: string, label: string | null, measured: boolean) =>
+      `${label ? `${label}, ${date}: ` : `Protesta në Tiranë, ${date}: `}${
+        measured
+          ? label ? "pjesëmarrja në protestën e Tiranës dhe çfarë ndodhi" : "pjesëmarrja dhe çfarë ndodhi"
+          : label ? "çfarë ndodhi në protestën e Tiranës" : "çfarë ndodhi"
+      } | Flamingo Revolution Diaspora`,
     lead: (date: string, peak: string) => `Më ${date} piku i pjesëmarrjes sipas Pulsit ishte ${peak}.`,
     since: (date: string) => `Ishte dita më e madhe që nga ${date}.`,
     record: "Ishte dita më e madhe e protestës.",
@@ -54,7 +59,12 @@ const COPY = {
   en: {
     kicker: (n: number) => `Protest Pulse · Day ${n}`,
     heading: (date: string) => `Protest in Tirana, ${date}`,
-    metaTitle: (date: string) => `Protest in Tirana on ${date}: turnout on Pulsi | Flamingo Revolution Diaspora`,
+    metaTitle: (date: string, label: string | null, measured: boolean) =>
+      `${label ? `${label}, ${date}: ` : `Albania protest in Tirana, ${date}: `}${
+        measured
+          ? label ? "Tirana protest turnout and what happened" : "turnout and what happened"
+          : label ? "what happened at the Tirana protest" : "what happened"
+      } | Flamingo Revolution Diaspora`,
     lead: (date: string, peak: string) => `On ${date}, Pulsi's participation index peaked at ${peak}.`,
     since: (date: string) => `It was the biggest day since ${date}.`,
     record: "It was the biggest day of the protest.",
@@ -156,23 +166,28 @@ function Spark({ day, caption }: { day: ParticipationDay; caption: string }) {
   );
 }
 
+/** The note says what happened, which is what people search for; early one-line notes get the figure too. */
 function description(day: ParticipationDay, locale: Locale) {
-  const t = COPY[locale];
-  if (!isMeasured(day)) {
-    const note = day.note[locale];
-    return note.length > 220 ? `${note.slice(0, note.lastIndexOf(" ", 217))}…` : note;
+  const note = day.note[locale];
+  if (note.length > 220) {
+    // End on a whole sentence, so a cut never drops a qualifier like "since 28 November".
+    const end = note.lastIndexOf(". ", 219);
+    return end > 80 ? note.slice(0, end + 1) : `${note.slice(0, note.lastIndexOf(" ", 217))}…`;
   }
-  const { text, standing: s } = lead(day, locale);
-  return `${text} ${t.rank}: ${t.rankValue(s.rank, s.total)}.`;
+  return isMeasured(day) && note.length < 120 ? `${note} ${lead(day, locale).text}` : note;
 }
 
 export function nightMetadata(date: string, locale: Locale): Metadata {
   const day = dayByDate(date);
   if (!day) return {};
+  const when = formatDate(date, locale);
+  // A key moment's name leads the title, unless it already is the date ("The 31 October protest").
+  const label = participationEvents.find((e) => e.day === day.day)?.label[locale] ?? null;
+  const named = label && !label.includes(when.replace(/ \d{4}$/, "")) ? label : null;
   return pageMetadata({
     locale,
     path: `/pulsi/${date}`,
-    title: COPY[locale].metaTitle(formatDate(date, locale)),
+    title: COPY[locale].metaTitle(when, named, isMeasured(day)),
     description: description(day, locale),
   });
 }

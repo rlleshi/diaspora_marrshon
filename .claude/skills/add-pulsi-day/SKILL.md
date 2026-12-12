@@ -299,7 +299,7 @@ Every time you add a day, also check whether the volunteer Flamingo Map
 quotes its numbers (the user's request, 13 Nov 2026). They live in
 `mapSnapshot` in `lib/map-content.ts`, and every count and date the site shows
 for the map is built from it: the homepage map band, the history text on
-/marshimi, and the stats and "as of" note on /harta, in both languages.
+/marshimi, and the stats, "as of" note and search description of /harta, in both languages.
 
 1. Run `node scripts/refresh-map-snapshot.mjs`. It reads the map's
    `data/locations.json` and rewrites the five `mapSnapshot` fields: protests,
@@ -310,10 +310,10 @@ for the map is built from it: the homepage map band, the history text on
    report "map unchanged" in one line. If a count or `lastRecord` changed,
    report old → new.
 3. When the counts change, check the hand-written phrases the numbers don't
-   drive, in `lib/content.ts` and the metadata of `app/(sq)/harta/page.tsx` and
-   `app/en/harta/page.tsx`: "qindra protesta … dhjetëra qytete" / "hundreds of
-   protests … dozens of cities", and "nga Vankuveri te Melburni" / "from
-   Vancouver to Melbourne" (are those still the farthest cities?). The summer
+   drive: "qindra protesta … dhjetëra qytete" / "hundreds of protests … dozens
+   of cities" in `lib/content.ts`, and "nga Vankuveri te Melburni" / "from
+   Vancouver to Melbourne" there and in the metadata of `app/(sq)/harta/page.tsx`
+   and `app/en/harta/page.tsx` (are those still the farthest cities?). The summer
    sentence ("Në Mynih, Londër, Milano, Berlin, Frankfurt dhe Vjenë … gjatë gjithë verës")
    is history and stays.
 4. When new cities appear, offer to retake the map still

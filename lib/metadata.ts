@@ -119,9 +119,9 @@ export function siteJsonLd(locale: Locale) {
 
 /**
  * schema.org Dataset for the Pulsi index, which makes it eligible for Google
- * Dataset Search. `days`/`first`/`last` come from the participation data.
+ * Dataset Search. `days`/`measured`/`first`/`last` come from the participation data.
  */
-export function pulsiDatasetJsonLd(locale: Locale, days: number, first: string, last: string) {
+export function pulsiDatasetJsonLd(locale: Locale, days: number, measured: number, first: string, last: string) {
   const en = locale === "en";
   return {
     "@context": "https://schema.org",
@@ -130,8 +130,8 @@ export function pulsiDatasetJsonLd(locale: Locale, days: number, first: string, 
       ? "Albania protests 2026: daily crowd participation index (Tirana)"
       : "Protestat në Shqipëri 2026: indeksi ditor i pjesëmarrjes (Tiranë)",
     description: en
-      ? `A day-by-day participation index for the anti-government protests in Tirana, Albania (the Flamingo Revolution), covering ${days} consecutive nights from ${first} to ${last}. Each night is estimated by a crowd-counting model from News24 livestreams, normalized so 100 = the largest day (20 June 2026), with a short note on what happened.`
-      : `Indeksi ditor i pjesëmarrjes në protestat kundër qeverisë në Tiranë (Revolucioni Flamingo), për ${days} net radhazi nga ${first} deri më ${last}. Çdo natë vlerësohet me një model numërimi turme nga transmetimet live të News24, e normalizuar me 100 = dita më e madhe (20 qershor 2026), me një shënim të shkurtër për ç'ndodhi.`,
+      ? `A day-by-day participation index for the anti-government protests in Tirana, Albania (the Flamingo Revolution), covering ${days} consecutive days from ${first} to ${last}, ${measured} of them with a figure. The figures come from a crowd-counting model run on livestream footage, with the three largest days anchored to on-the-ground estimates; 100 = the largest day (20 June 2026). Every day has a short note on what happened.`
+      : `Indeksi ditor i pjesëmarrjes në protestat kundër qeverisë në Tiranë (Revolucioni Flamingo), për ${days} ditë radhazi nga ${first} deri më ${last}, ${measured} prej tyre me shifër. Shifrat vijnë nga një model numërimi turme mbi pamjet e transmetimeve live, ndërsa tri ditët më të mëdha ankorohen te vlerësimet në terren; 100 = dita më e madhe (20 qershor 2026). Çdo ditë ka një shënim të shkurtër për ç'ndodhi.`,
     url: `${SITE_URL}${en ? "/en/pulsi" : "/pulsi"}`,
     inLanguage: locale,
     keywords: en

@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   locale: "sq",
   path: "/te-folurit",
-  title: "Njohja e të folurit shqip (ASR): një model open-source | Flamingo Revolution Diaspora",
+  title: "Njohja e të folurit shqip: nga zëri në tekst me një model open-source (ASR) | Flamingo Revolution Diaspora",
   description:
-    "Po ndërtojmë një model open-source për njohjen automatike të të folurit (ASR) që e kthen të folurin shqip në tekst, falas për këdo. Vullnetarët shkruajnë copëza të shkurtra me të folur të vërtetë shqip.",
+    "Po ndërtojmë një model open-source që e kthen të folurin shqip në tekst, falas për këdo. Mund të ndihmosh edhe ti: vullnetarët shkruajnë copëza të shkurtra me të folur shqip, 5 minuta në ditë nga telefoni.",
 });
 
 export default function Page() {

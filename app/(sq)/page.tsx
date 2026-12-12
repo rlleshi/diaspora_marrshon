@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   locale: "sq",
   path: "/",
-  title: "Flamingo Revolution Diaspora: Revolucioni Flamingo i diasporës shqiptare",
+  title: "Revolucioni Flamingo i diasporës: shqiptarët jashtë vendit në protestat e Tiranës | Flamingo Revolution Diaspora",
   description:
-    "Krahu i diasporës i Revolucionit Flamingo: shqiptarët jashtë vendit në protestat kundër qeverisë që nga 31 maji 2026, në Tiranë dhe në qindra protesta në botë. Pulsi i protestës, harta, historiku, skandalet dhe siguria.",
+    "Protestat kundër qeverisë në Tiranë që nga 31 maji 2026 dhe shqiptarët jashtë vendit që iu bashkuan: pjesëmarrja ditë pas dite, harta e protestave në botë, siguria në protestë, skandalet e qeverisë Rama dhe njohja e të folurit shqip.",
 });
 
 export default function Page() {
