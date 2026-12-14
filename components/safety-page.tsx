@@ -278,7 +278,12 @@ export function SafetyPage({ locale }: { locale: Locale }) {
             <div className="safety-heading">
               <p className="kicker">{t.quick.kicker}</p>
               <h2 id="safety-quick-title">{t.quick.title}</h2>
-              <p>{t.quick.body}</p>
+              <p>
+                {t.quick.body}{" "}
+                <a className="context-link" href="#flamingo-bot">
+                  {t.quick.ask}
+                </a>
+              </p>
             </div>
             <div className="link-card-grid">
               {t.topics.map((topic) => {

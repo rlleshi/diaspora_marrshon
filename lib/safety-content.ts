@@ -79,7 +79,8 @@ type SafetyPageContent = {
     call: string;
     links: Array<{ href: string; label: string }>;
   };
-  quick: { kicker: string; title: string; body: string };
+  /** ask: the link that opens the site chatbot */
+  quick: { kicker: string; title: string; body: string; ask: string };
   labels: { do: string; dont: string };
   topics: SafetyTopic[];
   footer: string;
@@ -109,6 +110,7 @@ export const safetyPageContent: Record<Locale, SafetyPageContent> = {
       kicker: "Në këtë faqe",
       title: "Zgjidh një temë",
       body: "Nga përgatitja para protestës deri te dokumentimi pas saj. Lexoji para se të dalësh.",
+      ask: "Pyet Flamingon për të drejtat e tua",
     },
     labels: { do: "Bëj", dont: "Mos bëj" },
     topics: [
@@ -543,6 +545,7 @@ export const safetyPageContent: Record<Locale, SafetyPageContent> = {
       kicker: "On this page",
       title: "Pick a topic",
       body: "From getting ready before the protest to documenting what you saw afterwards. Read them before you go.",
+      ask: "Ask Flamingo about your rights",
     },
     labels: { do: "Do", dont: "Don't" },
     topics: [
