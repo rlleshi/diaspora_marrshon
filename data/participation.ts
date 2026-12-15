@@ -974,19 +974,30 @@
 // 1280x720, 460 frames), analysed whole from 00:00 at seven-second spacing on native frames; the run
 // finished at 06:49 on 14 December, after the research file (cutoff 04:08). The stream holds 41 seconds
 // of the gathering outside the PM's office (high 39.66 raw at 00:00:01), an advert and then a 52-minute
-// holding screen; no frame reaches 100. The two News24 clips are not analysed yet; the GPU has been
-// unavailable since 07:11 on 14 December. The source is Syri's stream. Missing, not zero.
+// holding screen; no frame reaches 100. The two News24 clips, analysed since (196.2, 196.3), stay
+// below 40. The source is Syri's stream. Missing, not zero.
 // The note leaves out a circulating video of a protester slapping a police officer (what set it off is
 // unclear), Rama's remarks to the Socialist parliamentary group and the court's lighter measures.
 // Day 197 has no figure. News24 streamed the evening (fCdg9-L2Al0, embedded in its 18:09 dispatch,
 // listed at 01:30:38), but by 14 December YouTube no longer played the replay (taken down over a
 // copyright issue, the user says); a search of News24, Syri TV and ten other channels that day found
 // no other full stream. Two News24 clips remain, the march (h6ZXo5p9Dz8, 00:05:49) and a costume clip
-// (uAJbpVAR36I, 00:00:21), not analysed yet; the GPU has been unavailable since that morning. The source is the march
-// clip. Missing, not zero. The note leaves out the police directing protesters onto the pavements, an
+// (uAJbpVAR36I, 00:00:21). The march clip (protesta_197.1) has a single frame of 100 or more (102),
+// too little for a figure; the costume clip is not analysed. The source is the march clip. Missing,
+// not zero. The note leaves out the police directing protesters onto the pavements, an
 // activist's unconfirmed claim that people in plain clothes took bystanders to police stations, the
 // slogans against Rama and Berisha and the Zvërnec companies dropping the place name.
-// The notes for days 134 to 197 follow their research files (protest_story_notes_1_134 to _197); day
+// Day 198 has no figure. It arrived as News24's evening stream (protesta_198.1, itCWeBzzAwE, 01:33:34,
+// live from 19:11, 815 frames), analysed whole at seven-second spacing. All 153 frames of 100 or more
+// are dropped: 143 are the ad-break slate, a crowd graphic (00:46:47 to 01:03:21, about 610 raw each),
+// and 10 are blue-framed splits beside other crowds (up to 822.5). The best street view reads 79 raw.
+// Missing, not zero. The press-freedom letter is quoted from the European Federation of Journalists'
+// copy: it addresses the Socialist proposal before the vote, and the approved text drops the provisions
+// on civil society but keeps media in scope (SafeJournalists, 15 December). The note leaves out the
+// court measures against six officers over earlier protests, the Santa costumes, the cake at the
+// Dialogue Table, the Council of Europe commissioner's meetings and the call for 19 December (in day
+// 196's note).
+// The notes for days 134 to 198 follow their research files (protest_story_notes_1_134 to _198); day
 // 141's injury and arrest figures follow its refresh of 20 October, day 142's those of 21 October,
 // day 143's those of 22 October and day 144's those of 23 October, and the notes for days 156 and 157
 // follow their refresh of 5 November (day 157's rights statement has 15 signatories, not 13). Day
@@ -1817,6 +1828,8 @@ export const participation: ParticipationDay[] = [
     note: { sq: "E shtuna: protestuesit rikthehen para Kryeministrisë duke kërkuar dorëheqjen e Ramës dhe të gjithë qeverisë. Sipas mediave vendase, policia i largon nga rruga; më pas ata marshojnë përmes Unazës së Vogël deri në Sheshin Skënderbej, ku ftojnë njerëzit te kabinat festive t'u bashkohen. Njoftohet edhe një protestë kombëtare për të shtunën, 19 dhjetor. Gjykata e Tiranës shpall të paligjshëm arrestimin e dy vizitorëve moldavë dhe të një të mituri pas protestës së 8 dhjetorit. Pa shifër: transmetimi i gjetur ka vetëm 41 sekonda nga tubimi, të pamjaftueshme për një matje të krahasueshme.", en: "Saturday: protesters return to the PM's office, calling for the resignation of Rama and the whole government. According to local media, police move them off the road; they then march along the Small Ring Road to Skanderbeg Square, where they invite people at the holiday stalls to join them. A national protest is also announced for Saturday, 19 December. The Tirana court rules unlawful the arrests of two Moldovan visitors and a minor after the 8 December protest. No figure: the stream found holds only 41 seconds of the gathering, not enough for a comparable measurement." } },
   { day: 197, date: "2026-12-13", saturday: false, peak: null, mean: null, median: null, source: yt("h6ZXo5p9Dz8"),
     note: { sq: "E diela: protestuesit rikthehen para Kryeministrisë, disa të veshur si Babagjyshë, me këngë satirike për dorëheqjen e qeverisë deri në Vitin e Ri; pastaj marshojnë nëpër Tiranë. Kuvendi pritet të votojë të hënën për komisionin hetimor për protestat: Partia Socialiste kërkon që ai të shqyrtojë edhe pretendimet për ndërhyrje të huaj dhe dezinformim, ndërsa Partia Demokratike, në opozitë, kundërshton zgjerimin përtej dhunës së policisë. Pa shifër: transmetimi live i ditës u hoq nga YouTube dhe nuk u gjet asnjë transmetim tjetër i plotë.", en: "Sunday: protesters return to the PM's office, some dressed as Santa Claus, with satirical songs about the government resigning by the New Year; they then march through Tirana. Parliament is due to vote on Monday on the inquiry committee into the protests: the Socialist Party wants it to examine allegations of foreign interference and disinformation as well, while the opposition Democratic Party rejects widening it beyond police violence. No figure: the day's livestream was taken down from YouTube and no other full stream was found." } },
+  { day: 198, date: "2026-12-14", saturday: false, peak: null, mean: null, median: null, source: yt("itCWeBzzAwE"),
+    note: { sq: "E hëna: protestuesit mblidhen para Kryeministrisë duke kërkuar dorëheqjen e Ramës. Policia i largon nga bulevardi drejt trotuareve; më pas ata marshojnë te Kuvendi, ku i ndal një gardh metalik. Policia i pengon edhe të afrohen te Komisariati Nr. 3, ku kërkojnë lirimin e të shoqëruarve. Në mungesë të opozitës, Kuvendi miraton me 74 vota komisionin hetimor për dhunën në protesta, të zgjeruar edhe me ndërhyrjet e huaja. Para votimit, organizata për lirinë e shtypit i kërkojnë Bashkimit Evropian të kundërshtojë propozimin për hetimin e mediave dhe shoqërisë civile. Pa shifër: pamjet e ditës nuk mjaftojnë për një matje të krahasueshme me ditët e tjera.", en: "Monday: protesters gather outside the PM's office, calling for Rama's resignation. Police move them off the boulevard onto the pavements; they then march to Parliament, where a metal barrier stops them. Police also keep them from reaching Police Station No. 3, where they demand the release of people taken in. With the opposition absent, Parliament approves with 74 votes the inquiry committee into violence at the protests, widened to cover foreign interference. Before the vote, press-freedom organisations ask the European Union to oppose the proposal to investigate media and civil society. No figure: the day's footage isn't enough for a measurement comparable with other days." } },
 ];
 export type ParticipationEvent = {
   day: number;

@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   feed: "/pulsi/feed.xml",
   title: "Protesta në Tiranë ditë pas dite: pjesëmarrja që nga 31 maji 2026 | Flamingo Revolution Diaspora",
   description:
-    "Sa e madhe është protesta kundër qeverisë Rama në Tiranë çdo ditë që nga 31 maji 2026: 197 ditë në shesh, me indeksin e pjesëmarrjes nga transmetimet live, një shënim për çdo ditë dhe momentet kyçe.",
+    "Sa e madhe është protesta kundër qeverisë Rama në Tiranë çdo ditë që nga 31 maji 2026: 198 ditë në shesh, me indeksin e pjesëmarrjes nga transmetimet live, një shënim për çdo ditë dhe momentet kyçe.",
 });
 
 export default function Page() {
