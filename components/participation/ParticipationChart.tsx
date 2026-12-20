@@ -1284,6 +1284,11 @@ export function ParticipationChart({
           pathLength={1}
         />
 
+        {/* a window with one measured day draws no line, so mark that day with a dot */}
+        {geo.points.length === 1 && !events.some((ev) => ev.day === geo.points[0].day) && (
+          <circle cx={geo.points[0].x} cy={geo.points[0].y} r="6" fill="#b91c1c" stroke="#fffaf2" strokeWidth="2.2" />
+        )}
+
         {/* peak apex glow + pulse */}
         {peakVisible && (
           <circle

@@ -61,6 +61,14 @@ export function DayLog({ locale }: { locale: Locale }) {
               <a href={d.source} target="_blank" rel="noreferrer">
                 {d.source.includes("youtube.com") || d.source.includes("youtu.be") ? t.stream : t.report}
               </a>
+              {d.moreSources?.map((s) => (
+                <span key={s.url}>
+                  <span aria-hidden="true"> · </span>
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    {s.label}
+                  </a>
+                </span>
+              ))}
             </p>
             <p>{d.note[locale]}</p>
           </li>

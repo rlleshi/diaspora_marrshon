@@ -7,7 +7,8 @@ import type { ParticipationDay } from "@/data/participation";
  * argument and imports nothing at runtime (the script runs outside Next).
  *
  * The first six columns keep the order of the original snapshot; days without a
- * publishable figure leave the three index cells empty.
+ * publishable figure leave the three index cells empty. The last column lists the
+ * further streams pooled into a day's figures, separated by spaces.
  */
 const HEADER = [
   "day",
@@ -19,6 +20,7 @@ const HEADER = [
   "source_url",
   "note_sq",
   "note_en",
+  "more_source_urls",
 ];
 
 const YOUTUBE_ID = /[?&]v=([\w-]{11})/;
@@ -41,6 +43,7 @@ export function pulsiCsv(days: ParticipationDay[]) {
       d.source,
       d.note.sq,
       d.note.en,
+      (d.moreSources ?? []).map((s) => s.url).join(" "),
     ]
       .map(cell)
       .join(","),

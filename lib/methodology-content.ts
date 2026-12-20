@@ -40,19 +40,19 @@ export const methodologyPageContent: Record<Locale, MethodologyPageContent> = {
     kicker: "Pulsi i protestës · Metodologjia",
     title: "Si i numëron Pulsi protestat",
     lead:
-      "Pulsi është një indeks i përditshëm i pjesëmarrjes në protestat e Tiranës që nga 31 maji 2026. Ai mat sa turmë shfaq çdo natë transmetimi live i News24, në të njëjtën mënyrë çdo natë. Nuk është numër i saktë i pjesëmarrësve.",
-    updated: "Përditësuar më 22 tetor 2026",
+      "Pulsi është një indeks i përditshëm i pjesëmarrjes në protestat e Tiranës që nga 31 maji 2026. Ai mat sa turmë shfaq çdo natë transmetimi live, kryesisht ai i News24, me të njëjtin model dhe të njëjtën shkallë. Nuk është numër i saktë i pjesëmarrësve.",
+    updated: "Përditësuar më 20 dhjetor 2026",
     sections: [
       {
         title: "Burimi",
         paragraphs: [
-          "Çdo ditë proteste lidhet me një transmetim live të News24 në YouTube; kronika ditore në faqen e Pulsit jep lidhjen për secilin. Kur një ditë ka pasur më shumë se një aksion ose transmetim, zgjidhet njëri si seria e ditës dhe zgjedhja shënohet pranë të dhënave. Kur nuk ka transmetim të përdorshëm, dita e ruan shënimin, por nuk ka shifër.",
+          "Çdo ditë proteste lidhet me një transmetim live në YouTube, kryesisht ai i News24; kronika ditore në faqen e Pulsit jep lidhjen për secilin. Kur një ditë ka pasur më shumë se një aksion ose transmetim, zakonisht zgjidhet njëri si seria e ditës dhe zgjedhja shënohet pranë të dhënave. Që nga 28 nëntori, disa ditë bashkojnë në shifrat e tyre disa video, mes tyre transmetime të kanaleve të tjera dhe klipe të shkurtra (më 28 nëntor vetëm për pikun); faqja e ditës dhe skedari i të dhënave japin lidhjen për secilën. Kur nuk ka transmetim të përdorshëm, dita e ruan shënimin, por nuk ka shifër.",
         ],
       },
       {
         title: "Nga videoja te kuadrot",
         paragraphs: [
-          "Numërimi nis 20 minuta pas fillimit të transmetimit, që njerëzit të kenë kohë të mblidhen. Videoja ndahet në plane kamere dhe brenda planeve që duken si pamje turme merret një kuadër me rezolucion të plotë çdo 10 sekonda.",
+          "Videoja ndahet në plane kamere dhe brenda planeve që duken si pamje turme merret një kuadër me rezolucion të plotë në një interval të caktuar. Intervali ka ndryshuar me kohën: çdo 15 deri në 20 sekonda në qershor dhe në fillim të korrikut, çdo 10 sekonda nga 11 korriku dhe çdo 7 sekonda që nga fundi i tetorit; klipet e shkurtra, që nga dhjetori, çdo 2 sekonda. Deri në mesin e tetorit, numërimi niste 20 minuta pas fillimit të transmetimit, që njerëzit të kishin kohë të mblidheshin; që atëherë fillimi caktohet për çdo transmetim, zakonisht që nga minuta e parë.",
         ],
       },
       {
@@ -64,7 +64,7 @@ export const methodologyPageContent: Record<Locale, MethodologyPageContent> = {
       {
         title: "Kontrolli me sy",
         paragraphs: [
-          "Transmetimi shpesh e vendos turmën në ekran të ndarë pranë një reporteri, studios ose pamjeve të tjera. Ndonjëherë e shfaq turmën në murin me ekrane të studios. Një fletë me kuadrin më të fortë të çdo plani kontrollohet me sy. Ekranet e ndara ku paneli i dytë tregon pamje të regjistruara ose të njëjtën turmë nga një kamerë e dytë mund t'i fryjnë shifrat e natës, prandaj hiqen, ashtu si edhe pamjet e murit me ekrane të studios. Që nga 7 nëntori, një ekran i ndarë numërohet kur paneli i dytë nuk tregon turmë tjetër, për shembull një reporter ose një të intervistuar, kurse që nga 14 nëntori edhe kur tregon studion; ky panel shton të shumtën disa njerëz. Në këto kuadro turma zë vetëm një pjesë të ekranit, prandaj zakonisht japin shifra më të ulëta. Më parë, që nga fundi i shtatorit, ekranet e ndara hiqeshin nga të tria shifrat; për ditët më të hershme janë hequr nga piku, aty ku i gjeti rishikimi. Vendimet e çdo dite shënohen pranë të dhënave në GitHub.",
+          "Transmetimi shpesh e vendos turmën në ekran të ndarë pranë një reporteri, studios ose pamjeve të tjera. Ndonjëherë e shfaq turmën në murin me ekrane të studios. Një fletë me kuadrin më të fortë të çdo plani kontrollohet me sy. Ekranet e ndara ku paneli i dytë tregon pamje të regjistruara ose të njëjtën turmë nga një kamerë e dytë mund t'i fryjnë shifrat e natës, prandaj hiqen, ashtu si edhe pamjet e murit me ekrane të studios. Që nga 7 nëntori, një ekran i ndarë numërohet kur paneli i dytë nuk tregon turmë tjetër, për shembull një reporter ose një të intervistuar, kurse që nga 14 nëntori edhe kur tregon studion; ky panel shton të shumtën disa njerëz. Në këto kuadro turma zë vetëm një pjesë të ekranit, prandaj zakonisht japin shifra më të ulëta. Më parë, që nga fundi i shtatorit, ekranet e ndara hiqeshin nga të tria shifrat; për ditët më të hershme janë hequr nga piku, aty ku i gjeti rishikimi. Në disa ditë, mes tyre protestat kombëtare të 28 nëntorit, 8 dhjetorit dhe 19 dhjetorit, ekranet e ndara me pamje live nga rruga u numëruan të plota, me të gjitha panelet; më 8 dhe 19 dhjetor shifrat përfshijnë edhe pamje me dron. Vendimet e çdo dite shënohen pranë të dhënave në GitHub.",
         ],
       },
       {
@@ -129,19 +129,19 @@ export const methodologyPageContent: Record<Locale, MethodologyPageContent> = {
     kicker: "Protest Pulse · Method",
     title: "How Pulsi counts the protests",
     lead:
-      "Pulsi is a nightly participation index for the protests in Tirana since 31 May 2026. It measures how much crowd the News24 livestream shows each night, the same way every night. It is not a head count.",
-    updated: "Updated 22 October 2026",
+      "Pulsi is a nightly participation index for the protests in Tirana since 31 May 2026. It measures how much crowd each night's livestream shows, mostly News24's, with the same model and the same scale. It is not a head count.",
+    updated: "Updated 20 December 2026",
     sections: [
       {
         title: "The source",
         paragraphs: [
-          "Each protest day is matched to one News24 livestream on YouTube; the day-by-day log on the Pulsi page links every stream. When a day had more than one action or stream, one is chosen as the day's series and the choice is recorded with the data. When there is no usable stream, the day keeps its note but has no figure.",
+          "Each protest day is matched to a livestream on YouTube, mostly News24's; the day-by-day log on the Pulsi page links every stream. When a day had more than one action or stream, one is usually chosen as the day's series and the choice is recorded with the data. Since 28 November, some days pool several videos into their figures, among them other channels' streams and short clips (on 28 November for the peak only); the day's page and the data file link each of them. When there is no usable stream, the day keeps its note but has no figure.",
         ],
       },
       {
         title: "From video to frames",
         paragraphs: [
-          "Counting starts 20 minutes into the stream, to give people time to gather. The video is split into camera shots, and within shots that look like crowd views a full-resolution frame is taken every 10 seconds.",
+          "The video is split into camera shots, and within shots that look like crowd views a full-resolution frame is taken at a fixed interval. The interval has changed over time: every 15 to 20 seconds in June and early July, every 10 seconds from 11 July and every 7 seconds since late October; short clips, since December, every 2 seconds. Until mid-October, counting started 20 minutes into the stream, to give people time to gather; since then the start is set for each stream, usually its first minute.",
         ],
       },
       {
@@ -153,7 +153,7 @@ export const methodologyPageContent: Record<Locale, MethodologyPageContent> = {
       {
         title: "Checking by eye",
         paragraphs: [
-          "The broadcast often puts the crowd in a split screen beside a reporter, the studio or other footage. Sometimes it shows the crowd on a studio video wall. A sheet of each shot's strongest frame is checked by eye. Splits whose second panel shows recorded footage or the same crowd from a second camera can inflate a night's figures, so they are removed, as are shots of a studio video wall. Since 7 November, a split counts when its second panel shows no other crowd, for example a reporter or an interviewee, and since 14 November also when it shows the studio; that panel adds a few people at most. In these frames the crowd fills only part of the screen, so they tend to count lower. Before that, from late September, splits were removed from all three figures; on earlier days they were removed from the peak where the review found them. Each day's decisions are recorded with the data on GitHub.",
+          "The broadcast often puts the crowd in a split screen beside a reporter, the studio or other footage. Sometimes it shows the crowd on a studio video wall. A sheet of each shot's strongest frame is checked by eye. Splits whose second panel shows recorded footage or the same crowd from a second camera can inflate a night's figures, so they are removed, as are shots of a studio video wall. Since 7 November, a split counts when its second panel shows no other crowd, for example a reporter or an interviewee, and since 14 November also when it shows the studio; that panel adds a few people at most. In these frames the crowd fills only part of the screen, so they tend to count lower. Before that, from late September, splits were removed from all three figures; on earlier days they were removed from the peak where the review found them. On some days, among them the national protests of 28 November, 8 December and 19 December, splits of live street feeds were counted whole, with every panel; on 8 and 19 December the figures also include drone footage. Each day's decisions are recorded with the data on GitHub.",
         ],
       },
       {

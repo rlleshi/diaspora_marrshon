@@ -212,6 +212,13 @@ Two edits, both near the end of the file:
    { day: N, date: "YYYY-MM-DD", saturday: <bool>, peak: <stored>, mean: <stored>, median: <stored>, source: yt("VIDEO_ID"),
      note: { sq: "...", en: "..." } },
    ```
+   When the figures pool more than one stream (days 182, 192 and 203), keep the
+   main News24 stream in `source` and list every other pooled stream, kept frames
+   or not, in `moreSources: [{ label: "Syri TV", url: yt("…") }, …]` right after
+   it: the day page, the day log and the CSV's `more_source_urls` column show
+   them, so others can reproduce the figure (the user's request, 20 Dec 2026).
+   `source` must stay the first `yt(` in the entry: the chatbot's parser takes
+   that one as the day's livestream.
 
 ## 5. Bump every hardcoded day count
 

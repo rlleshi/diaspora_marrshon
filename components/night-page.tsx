@@ -51,6 +51,7 @@ const COPY = {
     what: "Çfarë ndodhi",
     stream: "Videoja e ditës",
     report: "Kronika e ditës",
+    moreSources: "Për shifrën u analizuan edhe:",
     ask: "Pyet Flamingon për këtë ditë",
     day: (n: number) => `Dita ${n}`,
     all: "Të gjitha ditët te Pulsi",
@@ -82,6 +83,7 @@ const COPY = {
     what: "What happened",
     stream: "The day's video",
     report: "The day's coverage",
+    moreSources: "Also analysed for the figure:",
     ask: "Ask Flamingo about this day",
     day: (n: number) => `Day ${n}`,
     all: "Every day on Pulsi",
@@ -265,6 +267,19 @@ export function NightPage({ date, locale }: { date: string; locale: Locale }) {
                 {stream ? t.stream : t.report} ↗
               </a>
             </p>
+            {day.moreSources && (
+              <p>
+                {t.moreSources}{" "}
+                {day.moreSources.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && " · "}
+                    <a className="context-link" href={s.url} target="_blank" rel="noreferrer">
+                      {s.label} ↗
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
             <p>
               {/* FlamingoBot opens the chat for links to #flamingo-bot. */}
               <a className="context-link" href="#flamingo-bot">
