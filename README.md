@@ -106,7 +106,7 @@ Run `npm run typecheck` before committing. Run `npm run build` before release wh
 - `components/scandals-page.tsx` - `/liste_vuajtjesh` wrapper: hero, stats dashboard, status composition bar.
 - `components/scandals-explorer.tsx` - client-side category filters, chronology ruler, and expandable case-file cards.
 - `docs/` - campaign source assets, posters, maps, and the scandal research dossier.
-- `public/` - deployable public images, QR code, and shirt previews.
+- `public/` - deployable public images, QR code, shirt previews and the safety guide's videos.
 - `specs/Features.md` - feature ledger for major product changes over time.
 
 ## Updating The Protest Pulse

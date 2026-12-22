@@ -4692,16 +4692,25 @@ a.source-chip-link:hover {
 }
 
 .safety-hero {
-  padding: clamp(54px, 7vw, 98px) clamp(18px, 4vw, 56px) clamp(46px, 6vw, 80px);
+  padding: clamp(30px, 4vw, 56px) clamp(18px, 4vw, 56px) clamp(40px, 5vw, 64px);
   color: var(--white);
   background: radial-gradient(circle at 85% 10%, #5c2323 0%, transparent 40%), #181717;
 }
 
+/* the note keeps to the text above it, and the help box is centred on both */
 .safety-hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
+  grid-template-areas:
+    "copy urgent"
+    "note urgent"
+    "videos videos";
+  column-gap: clamp(28px, 4vw, 56px);
+}
+
+.safety-hero-copy {
+  grid-area: copy;
+  align-self: end;
 }
 
 .safety-kicker {
@@ -4752,6 +4761,8 @@ a.source-chip-link:hover {
 }
 
 .safety-hero-note {
+  grid-area: note;
+  align-self: start;
   max-width: 90ch;
   margin: 18px 0 0;
   color: rgba(255, 255, 255, .71);
@@ -4869,8 +4880,165 @@ a.source-chip-link:hover {
   border-left: 2px solid var(--tone);
 }
 
+/* the short videos: a strip of stills, and a player over the page */
+.safety-videos {
+  grid-area: videos;
+  min-width: 0;
+  margin-top: 32px;
+}
+
+.safety-videos h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.safety-videos .history-carousel {
+  margin-top: 14px;
+}
+
+.safety-video {
+  flex: 0 0 calc((100% - 5 * 14px) / 6);
+  align-self: flex-start;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.safety-video strong {
+  display: block;
+  margin-top: 8px;
+  font-size: .97rem;
+  line-height: 1.25;
+}
+
+.safety-video-still {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.safety-video-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .2s ease;
+}
+
+.safety-video:hover img {
+  transform: scale(1.03);
+}
+
+.safety-video-length {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: .82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.safety-video:focus-visible,
+.safety-player button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -3px;
+}
+
+/* several cards show at once, so a dot per card would lead nowhere */
+.safety-videos .history-dots {
+  display: none;
+}
+
+/* six videos fit side by side on wide screens: nothing to slide */
+@media (min-width: 901px) {
+  .safety-videos:not(:has(.safety-video:nth-child(7))) .history-controls {
+    display: none;
+  }
+}
+
+.safety-player {
+  --height: min(94dvh, 900px);
+  width: calc((var(--height) - 104px) * 9 / 16);
+  min-width: 300px;
+  max-width: none;
+  height: var(--height);
+  max-height: none;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #0e0e0e;
+  color: var(--white);
+}
+
+.safety-player[open] {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 52px;
+}
+
+.safety-player::backdrop {
+  background: rgba(0, 0, 0, .82);
+}
+
+html:has(.safety-player[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.safety-player video {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.safety-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.safety-player-bar h3 {
+  margin: 0 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.safety-player button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.safety-player button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
 /* "help now": the emergency number and the sections needed in a hurry */
 .safety-urgent {
+  grid-area: urgent;
+  align-self: center;
   padding: 20px;
   border-radius: 12px;
   background: var(--white);
@@ -5458,6 +5626,35 @@ a.source-chip-link:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* title, videos and the help number share the first screen; the reading comes after */
+  .safety-hero-inner {
+    grid-template-areas: "kicker" "title" "videos" "urgent" "lead" "note";
+  }
+
+  .safety-hero-copy {
+    display: contents;
+  }
+
+  .safety-kicker {
+    grid-area: kicker;
+  }
+
+  .safety-hero h1 {
+    grid-area: title;
+  }
+
+  .safety-lead {
+    grid-area: lead;
+  }
+
+  .safety-urgent {
+    margin-top: 24px;
+  }
+
+  .safety-video {
+    flex-basis: calc((100% - 3 * 14px) / 4);
+  }
+
   .safety-details-inner {
     gap: 28px;
   }
@@ -5506,6 +5703,41 @@ a.source-chip-link:hover {
 @media (max-height: 500px) and (max-width: 900px) {
   .safety-nav {
     position: static;
+  }
+}
+
+/* phones: swiping is enough, and the strip runs to the edge of the screen */
+@media (max-width: 760px) {
+  .safety-videos {
+    margin-top: 22px;
+  }
+
+  .safety-videos .history-carousel {
+    margin: 10px calc(-1 * clamp(18px, 4vw, 56px)) 0;
+  }
+
+  .safety-videos .history-track {
+    gap: 12px;
+    padding: 0 clamp(18px, 4vw, 56px);
+    scroll-padding: 0 clamp(18px, 4vw, 56px);
+    scrollbar-width: none;
+  }
+
+  .safety-videos .history-controls {
+    display: none;
+  }
+
+  .safety-video {
+    flex-basis: 132px;
+  }
+
+  .safety-player {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100vw;
+    min-width: 0;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
   }
 }
 
@@ -5583,7 +5815,8 @@ a.source-chip-link:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link-card {
+  .link-card,
+  .safety-video-still img {
     transition: none;
   }
 }

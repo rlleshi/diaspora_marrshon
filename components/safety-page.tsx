@@ -13,8 +13,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Locale } from "@/lib/content";
+import { projectsContent } from "@/lib/projects-content";
 import {
   safetyPageContent,
+  safetyVideos,
   type SafetyContact,
   type SafetySubsection,
   type SafetyTopic,
@@ -22,6 +24,7 @@ import {
 } from "@/lib/safety-content";
 import { SiteFooter } from "@/components/site-footer";
 import { SafetyNav } from "@/components/safety-nav";
+import { SafetyVideos } from "@/components/safety-videos";
 import { SiteHeader } from "@/components/site-header";
 
 const topicIcons: Record<SafetyTopicId, LucideIcon> = {
@@ -250,7 +253,6 @@ export function SafetyPage({ locale }: { locale: Locale }) {
               </p>
               <h1 id="safety-title">{t.hero.title}</h1>
               <p className="safety-lead">{t.hero.lead}</p>
-              <p className="safety-hero-note">{t.hero.note}</p>
             </div>
             <nav className="safety-urgent" aria-labelledby="safety-urgent-title">
               <h2 id="safety-urgent-title">{t.urgent.title}</h2>
@@ -270,6 +272,11 @@ export function SafetyPage({ locale }: { locale: Locale }) {
                 ))}
               </ul>
             </nav>
+            <SafetyVideos
+              labels={{ ...t.videos, slider: projectsContent[locale].slider }}
+              videos={safetyVideos.map(({ id, length }) => ({ id, length, title: t.videos.titles[id] }))}
+            />
+            <p className="safety-hero-note">{t.hero.note}</p>
           </div>
         </section>
 

@@ -65,6 +65,18 @@ export type SafetyTopic = {
   alert?: string;
 };
 
+/** The short videos, in order: public/safety/<id>.mp4 with a still of the same name. */
+export const safetyVideos = [
+  { id: "para-se-te-shkosh", length: "1:07" },
+  { id: "siguria-e-telefonit", length: "1:23" },
+  { id: "maskat", length: "1:20" },
+  { id: "gazi-lotsjelles", length: "1:09" },
+  { id: "autoboti-me-uje", length: "1:33" },
+  { id: "canta-e-ndihmes-se-pare", length: "0:23" },
+] as const;
+
+export type SafetyVideoId = (typeof safetyVideos)[number]["id"];
+
 type SafetyPageContent = {
   altLangHref: string;
   hero: {
@@ -72,6 +84,15 @@ type SafetyPageContent = {
     title: string;
     lead: string;
     note: string;
+  };
+  /** the strip of short videos under the title; they are spoken and captioned in Albanian */
+  videos: {
+    title: string;
+    play: string;
+    close: string;
+    previous: string;
+    next: string;
+    titles: Record<SafetyVideoId, string>;
   };
   /** beside the title: the emergency number and the sections needed in a hurry */
   urgent: {
@@ -94,6 +115,21 @@ export const safetyPageContent: Record<Locale, SafetyPageContent> = {
       title: "Siguria në protestë. Të drejtat e tua.",
       lead: "Udhëzime të shkurtra për protestën: çfarë të marrësh me vete, si të kujdesesh për veten e të tjerët dhe cilat janë të drejtat e tua.",
       note: "Ky material është përgatitur për orientim praktik. Për këshilla ligjore kërko avokat; për urgjenca mjekësore telefono 127.",
+    },
+    videos: {
+      title: "Udhëzuesi në video",
+      play: "Luaj videon",
+      close: "Mbyll",
+      previous: "E mëparshmja",
+      next: "Tjetra",
+      titles: {
+        "para-se-te-shkosh": "Para se të shkosh",
+        "siguria-e-telefonit": "Siguria e telefonit",
+        maskat: "Maskat kundër gazit",
+        "gazi-lotsjelles": "Gazi lotsjellës",
+        "autoboti-me-uje": "Autoboti me ujë",
+        "canta-e-ndihmes-se-pare": "Çanta e ndihmës së parë",
+      },
     },
     urgent: {
       title: "Ndihmë tani",
@@ -140,7 +176,7 @@ export const safetyPageContent: Record<Locale, SafetyPageContent> = {
               "!**Mos përdor makijazh**, kremra me bazë vaji apo vazelinë mbi lëkurën që mund të ekspozohet: e mbajnë gazin mbi lëkurë.",
               "!**Mos vendos lente kontakti.**",
               "Lidh flokët dhe shmang aksesorët që mund të tërhiqen.",
-              "**Maska N95 nuk mbron nga gazi lotsjellës**, por është më mirë se asgjë; maska kundërgaz mbron më shumë. Çdo maskë kufizon edhe identifikimin nga kamerat.",
+              "**Maska N95 nuk mbron nga gazi lotsjellës**, por është më mirë se asgjë; maska kundërgaz mbron më shumë. Vendose vetëm kur hidhet gaz: ligji ndalon fshehjen e identitetit në tubime.",
               "**Mbro sytë** me syze noti ose syze mbrojtëse. Në mot të ftohtë ose me shi, vish një xhup kundër shiut mbi rroba të ngrohta.",
             ],
           },
@@ -530,6 +566,21 @@ export const safetyPageContent: Record<Locale, SafetyPageContent> = {
       lead: "Short guidance for the protest: what to bring, how to look after yourself and others, and what your rights are.",
       note: "This material is for practical orientation. For legal advice, ask a lawyer; for medical emergencies, call 127.",
     },
+    videos: {
+      title: "The guide in short videos (in Albanian)",
+      play: "Play video",
+      close: "Close",
+      previous: "Previous",
+      next: "Next",
+      titles: {
+        "para-se-te-shkosh": "Before you go",
+        "siguria-e-telefonit": "Phone security",
+        maskat: "Masks against gas",
+        "gazi-lotsjelles": "Tear gas",
+        "autoboti-me-uje": "Water cannon",
+        "canta-e-ndihmes-se-pare": "First-aid kit",
+      },
+    },
     urgent: {
       title: "Help now",
       call: "Medical emergency",
@@ -575,7 +626,7 @@ export const safetyPageContent: Record<Locale, SafetyPageContent> = {
               "!**No make-up**, oil-based creams or Vaseline on skin that may be exposed: they hold the gas on your skin.",
               "!**Don't wear contact lenses.**",
               "Tie your hair back and avoid accessories that can be grabbed.",
-              "**An N95 mask does not protect against tear gas**, but it is better than nothing; a gas mask protects more. Any mask also limits identification by cameras.",
+              "**An N95 mask does not protect against tear gas**, but it is better than nothing; a gas mask protects more. Put it on only when gas is fired: the law bans hiding your identity at gatherings.",
               "**Protect your eyes** with swimming goggles or safety goggles. In cold or wet weather, wear a waterproof jacket over warm layers.",
             ],
           },
