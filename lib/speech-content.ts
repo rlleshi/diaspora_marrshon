@@ -1,8 +1,12 @@
 import type { Locale } from "@/lib/content";
 import type { PrivacySection } from "@/lib/privacy-content";
 
-/** The demo page of Jehona on Hugging Face, without its frame. */
-export const SPEECH_DEMO_SRC = "https://rleshi-jehona.hf.space/?__theme=light";
+/** What the recorder on the page says. */
+export type SpeechDemoContent = Record<
+  | "open" | "record" | "again" | "upload" | "listening" | "transcribe" | "sending" | "full" | "noAnswer"
+  | "nothingHeard" | "noMicrophone" | "tooLarge" | "busy" | "failed" | "copy" | "copied" | "note",
+  string
+>;
 
 /** /te-folurit: Jehona, the open Albanian speech recognition model. */
 export const speechPageContent: Record<
@@ -12,7 +16,7 @@ export const speechPageContent: Record<
     kicker: string;
     title: string;
     lead: string;
-    demo: { title: string; loadLabel: string; loadNote: string };
+    demo: SpeechDemoContent;
     links: { label: string; href: string }[];
     sections: PrivacySection[];
     contactLabel: string;
@@ -26,10 +30,23 @@ export const speechPageContent: Record<
     lead:
       "Jehona është një model për njohjen automatike të të folurit (automatic speech recognition, ASR) që e kthen të folurin shqip në tekst. Është modeli open-source më i saktë që njohim për shqipen e përditshme, falas për këdo.",
     demo: {
-      title: "Demoja e Jehonës",
-      loadLabel: "Provo Jehonën",
-      loadNote:
-        "Regjistro zërin ose ngarko një audio deri në 15 minuta. Demoja punon te Hugging Face dhe audioja jote dërgohet atje. Pa llogari te Hugging Face mund ta provosh vetëm disa herë në ditë.",
+      open: "Provo Jehonën",
+      record: "Regjistro",
+      again: "Regjistro përsëri",
+      upload: "Ngarko një audio",
+      listening: "Po dëgjoj…",
+      transcribe: "Transkripto",
+      sending: "Po e kthej në tekst…",
+      full: "Kufiri falas i Hugging Face për sot u mbush. Po të gjejmë një server tjetër, kjo mund të zgjasë rreth një minutë…",
+      noAnswer: "Hugging Face nuk po përgjigjet. Po të gjejmë një server tjetër, kjo mund të zgjasë rreth një minutë…",
+      nothingHeard: "Nuk dëgjova asnjë fjalë. Provo përsëri, më afër mikrofonit.",
+      noMicrophone: "Lejo mikrofonin te browseri që të regjistrosh ose ngarko një audio.",
+      tooLarge: "Serveri ynë merr audio deri në një minutë dhe 4 MB. Provo me një më të shkurtër.",
+      busy: "Serveri ynë është i zënë. Provo përsëri pas pak.",
+      failed: "Diçka nuk shkoi. Provo përsëri pas pak.",
+      copy: "Kopjo tekstin",
+      copied: "U kopjua",
+      note: "Fol deri në një minutë. Audioja dërgohet te Hugging Face. Kur ai nuk e merr, shkon te serveri ynë, ku fshihet menjëherë.",
     },
     links: [
       { label: "Hape te Hugging Face", href: "https://huggingface.co/spaces/rleshi/jehona" },
@@ -78,10 +95,23 @@ export const speechPageContent: Record<
     lead:
       "Jehona is an automatic speech recognition (ASR) model that turns spoken Albanian into text. It is the most accurate open-source model we know of for everyday Albanian, free for anyone to use.",
     demo: {
-      title: "The Jehona demo",
-      loadLabel: "Try Jehona",
-      loadNote:
-        "Record your voice or upload audio of up to 15 minutes. The demo runs on Hugging Face, and your audio is sent there. Without a Hugging Face account you can only try it a few times a day.",
+      open: "Try Jehona",
+      record: "Record",
+      again: "Record again",
+      upload: "Upload audio",
+      listening: "Listening…",
+      transcribe: "Transcribe",
+      sending: "Turning it into text…",
+      full: "Today's free limit on Hugging Face is used up. We are finding you another server, which can take about a minute…",
+      noAnswer: "Hugging Face is not answering. We are finding you another server, which can take about a minute…",
+      nothingHeard: "I heard no words. Try again, closer to the microphone.",
+      noMicrophone: "Allow the microphone in your browser to record, or upload audio.",
+      tooLarge: "Our server takes audio of up to a minute and 4 MB. Try a shorter one.",
+      busy: "Our server is busy. Try again in a moment.",
+      failed: "Something went wrong. Try again in a moment.",
+      copy: "Copy the text",
+      copied: "Copied",
+      note: "Speak Albanian for up to a minute. The audio is sent to Hugging Face. When it cannot take it, it goes to our own server, which deletes it right away.",
     },
     links: [
       { label: "Open on Hugging Face", href: "https://huggingface.co/spaces/rleshi/jehona" },

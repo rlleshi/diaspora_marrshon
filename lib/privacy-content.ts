@@ -46,7 +46,7 @@ export const privacyPageContent: Record<Locale, PrivacyPageContent> = {
       {
         title: "Demoja e Jehonës",
         paragraphs: [
-          "Demoja e njohjes së të folurit punon te Hugging Face. Nuk ngarkohet derisa të shtypësh “Provo Jehonën”; atëherë browseri yt lidhet me Hugging Face, që merr adresën tënde IP. Audioja që regjistron ose ngarkon dërgohet atje dhe demoja e fshin brenda rreth dy orësh. Ne nuk e marrim dhe nuk e ruajmë.",
+          "Demoja e Jehonës nuk lidhet me askënd derisa ta përdorësh. Kur nis regjistrimin ose zgjedh një audio, browseri yt zgjon serverin tonë në Google Cloud. Audioja dërgohet te Hugging Face, që merr edhe adresën tënde IP; demoja atje i fshin audion dhe tekstin brenda rreth dy orësh. Kur Hugging Face nuk e merr ose vonohet, audioja shkon te serveri ynë, që e fshin sapo e kthen në tekst. Ne nuk i ruajmë as audion, as tekstin.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const privacyPageContent: Record<Locale, PrivacyPageContent> = {
       {
         title: "The Jehona demo",
         paragraphs: [
-          "The speech recognition demo runs on Hugging Face. It doesn't load until you press “Try Jehona”; your browser then connects to Hugging Face, which receives your IP address. Audio you record or upload is sent there, and the demo deletes it within about two hours. We don't receive or keep it.",
+          "The Jehona demo contacts nobody until you use it. When you start to record or choose a file, your browser wakes our server on Google Cloud. The audio is sent to Hugging Face, which also receives your IP address; the demo there deletes the audio and the text within about two hours. When Hugging Face can't take it or is slow, the audio goes to our server, which deletes it as soon as it has the text. We keep neither the audio nor the text.",
         ],
       },
       {
