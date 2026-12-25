@@ -129,7 +129,11 @@ export function SpeechDemo({
   }
 
   async function firstAnswer(audio: Blob, signal: AbortSignal): Promise<string> {
-    const free = askHuggingFace(audio, signal);
+    const free = askHuggingFace(audio, signal).then((answer) => {
+      // our server's log counts its own recordings; this counts the ones Hugging Face answered
+      if (answer && serverUrl) fetch(`${serverUrl}/?done=huggingface`, { mode: "no-cors" }).catch(() => {});
+      return answer;
+    });
     const problem = await Promise.race([
       free.then(() => null, (error) => (error instanceof SpeechError ? error.reason : "failed")),
       new Promise<"slow">((resolve) => setTimeout(() => resolve("slow"), PATIENCE_MS)),
