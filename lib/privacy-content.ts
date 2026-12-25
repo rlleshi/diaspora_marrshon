@@ -23,7 +23,7 @@ export const privacyPageContent: Record<Locale, PrivacyPageContent> = {
     title: "Si i trajtojmë të dhënat e tua",
     lead:
       "Flamingo Revolution Diaspora është një faqe vullnetare dhe jofitimprurëse. Mbledhim vetëm të dhënat që na jep vetë, i përdorim vetëm për qëllimin për të cilin na i dhe dhe nuk i shesim kurrë.",
-    updated: "Përditësuar më 12 nëntor 2026",
+    updated: "Përditësuar më 25 dhjetor 2026",
     sections: [
       {
         title: "Formulari i kontaktit",
@@ -41,6 +41,12 @@ export const privacyPageContent: Record<Locale, PrivacyPageContent> = {
         title: "Harta e protestave",
         paragraphs: [
           "Harta e protestave vjen nga projekti vullnetar Flamingo Map. Nuk ngarkohet derisa të shtypësh “Shfaq hartën”; atëherë shfletuesi yt lidhet me GitHub Pages dhe me serverët e OpenStreetMap, që e marrin adresën tënde IP si çdo faqe tjetër interneti.",
+        ],
+      },
+      {
+        title: "Demoja e Jehonës",
+        paragraphs: [
+          "Demoja e njohjes së të folurit punon te Hugging Face. Nuk ngarkohet derisa të shtypësh “Provo Jehonën”; atëherë browseri yt lidhet me Hugging Face, që merr adresën tënde IP. Audioja që regjistron ose ngarkon dërgohet atje dhe demoja e fshin brenda rreth dy orësh. Ne nuk e marrim dhe nuk e ruajmë.",
         ],
       },
       {
@@ -65,7 +71,7 @@ export const privacyPageContent: Record<Locale, PrivacyPageContent> = {
     title: "How we handle your data",
     lead:
       "Flamingo Revolution Diaspora is a volunteer, non-commercial site. We only collect the data you give us, use it only for the purpose you gave it for, and never sell it.",
-    updated: "Updated 12 November 2026",
+    updated: "Updated 25 December 2026",
     sections: [
       {
         title: "Contact form",
@@ -83,6 +89,12 @@ export const privacyPageContent: Record<Locale, PrivacyPageContent> = {
         title: "The protest map",
         paragraphs: [
           "The protest map comes from the volunteer Flamingo Map project. It doesn't load until you press “Show the map”; your browser then connects to GitHub Pages and the OpenStreetMap servers, which receive your IP address like any other website.",
+        ],
+      },
+      {
+        title: "The Jehona demo",
+        paragraphs: [
+          "The speech recognition demo runs on Hugging Face. It doesn't load until you press “Try Jehona”; your browser then connects to Hugging Face, which receives your IP address. Audio you record or upload is sent there, and the demo deletes it within about two hours. We don't receive or keep it.",
         ],
       },
       {

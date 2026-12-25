@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import type { Locale } from "@/lib/content";
-import { speechPageContent } from "@/lib/speech-content";
+import { SPEECH_DEMO_SRC, speechPageContent } from "@/lib/speech-content";
+import { SpeechDemoEmbed } from "@/components/speech-demo-embed";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
-/** Same layout as the privacy page. */
+/** Same layout as the privacy page, with the demo on top. */
 export function SpeechPage({ locale }: { locale: Locale }) {
   const t = speechPageContent[locale];
 
@@ -20,6 +21,15 @@ export function SpeechPage({ locale }: { locale: Locale }) {
             <h1>{t.title}</h1>
             <p>{t.lead}</p>
           </div>
+
+          <SpeechDemoEmbed src={SPEECH_DEMO_SRC} {...t.demo} locale={locale} />
+          <p className="speech-demo-links">
+            {t.links.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </p>
 
           {t.sections.map((section) => (
             <section className="privacy-section" key={section.title}>
