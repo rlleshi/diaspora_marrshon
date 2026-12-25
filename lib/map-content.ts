@@ -16,7 +16,7 @@ export const FLAMINGO_MAP_REPO_URL = "https://github.com/pomodoren/flamingo-map"
  * latest protest date in it. Refresh with `node scripts/refresh-map-snapshot.mjs`.
  */
 export const mapSnapshot = {
-  asOf: "2026-12-20",
+  asOf: "2026-12-25",
   lastRecord: "2026-12-18",
   protestsAbroad: 304,
   citiesAbroad: 67,
