@@ -190,6 +190,43 @@ clinical register than the site's notes — don't paste it verbatim, use it to
 confirm you've picked the right thread. Then translate to English in the
 existing en notes' phrasing register, keeping the same objective wording.
 
+**Then have GPT-6.3 Astra write it better, every time, before showing the user
+anything** (the user's rule, 24 Dec 2026). Your draft is only the starting point;
+Astra may rewrite it from scratch.
+
+0. If the research says little about the protest itself, get the words of the
+   day's footage first, with our own speech recognition for Albanian,
+   [Jehona](https://huggingface.co/rleshi/jehona). The video the crowd run keeps
+   has no sound, so download the sound on its own (pyenv environments
+   `youtube_videos` and `jehona`):
+   ```bash
+   yt-dlp -f bestaudio -o "<scratchpad>/%(id)s.%(ext)s" "https://www.youtube.com/watch?v=VIDEO_ID"
+   jehona <scratchpad>/VIDEO_ID.webm --device cpu --output-dir <scratchpad>
+   ```
+   An hour of footage takes about 40 minutes on the processor, so run it in the
+   background. Leave out `--device cpu` only when `nvidia-smi` shows the graphics
+   card is free. Jehona can misspell names and invent a word where nobody
+   speaks: check every name and place before it goes into a note. On 21 Dec 2026
+   the reporter said live where the march was going, and the research had found
+   no march.
+1. Fill in `note-prompt.md` (next to this file): the day or days, the path of
+   each research file, your draft in both languages, and under "Extra facts"
+   whatever you checked or corrected after the research. Several days go in one
+   run. Write the filled copy to the scratchpad, never into this public repo.
+2. Run it read-only, in the background (a few minutes):
+   ```bash
+   codex exec -m gpt-6.3-astra -c model_reasoning_effort='"xhigh"' -s read-only \
+     --skip-git-repo-check -C <this repo> -o <scratchpad>/astra_notes.md \
+     "$(cat <scratchpad>/astra_prompt.md)" < /dev/null
+   ```
+3. Check Astra's text against the research: every fact, name, number and who
+   said it. Then check it against the rules above. Fix only what is wrong, and
+   leave its style alone.
+4. Show the user Astra's version, both languages, and say in a line what you had
+   to correct. When the user rewords something, tell Astra about it in the next
+   run (the prompt's "Extra facts"), and if it is a general point, add it to
+   `note-prompt.md`.
+
 If the user gives you an explicit trim/edit instruction for the note (e.g.
 "just keep this part..."), apply it to both locales in parallel even if
 they only wrote the instruction in one language — the sq/en notes are a
