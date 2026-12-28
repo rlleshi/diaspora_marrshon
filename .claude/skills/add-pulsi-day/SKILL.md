@@ -545,6 +545,28 @@ Expect "HTTP 200" or "HTTP 202". If it says the key file isn't live yet, wait a
 minute for the deploy and run it again. `--all` sends every page in the sitemap.
 Google doesn't take part in IndexNow.
 
+## 12. When the day is live: delete its footage
+
+The crowd run leaves gigabytes of video and frame images for each day. Once the
+day is live on the site, delete them every time, without asking (the user's rule,
+28 Dec 2026). Do it only when no run is using the folders and the figure, or the
+decision to publish none, is settled: checking a frame later means downloading and
+counting again.
+
+From `/home/rejnald/projects/miscellaneous/albanian/demos/outputs`, for each day N
+that was added:
+
+```bash
+M=(-name '*.mp4' -o -name '*.webm' -o -name '*.mkv' -o -name '*.part' -o -name '*.npy' -o -name '*.png' -o -name '*.jpg')
+for d in protesta_N protesta_N.*; do [ -d "$d" ] && find "$d" -type f \( "${M[@]}" \) -printf '%s\t%TY-%Tm-%Td\t%p\n'; done \
+  | gzip > protest_media_deletion_N.tsv.gz
+for d in protesta_N protesta_N.*; do [ -d "$d" ] && find "$d" -type f \( "${M[@]}" \) -delete; done
+```
+
+The list of what was deleted stays, and so do the JSON files (timeline, results,
+source data), the reports, the logs and `protesta_summary/`. Sound downloaded for
+the transcription goes too. Say in one line how much space it freed.
+
 ## Background: how the chart absorbs new days
 
 Most of the chart follows `participation` on its own — the week strip
