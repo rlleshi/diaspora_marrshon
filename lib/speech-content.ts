@@ -73,8 +73,8 @@ export const speechPageContent: Record<
       {
         title: "Çfarë kemi publikuar",
         paragraphs: [
-          "Modeli dhe kodi janë open-source, me licencë MIT, që t'i përdorë kushdo falas.",
-          "Në klipet tona të provës Jehona bën rreth 18 gabime për çdo 100 fjalë, ndërsa modeli tjetër më i mirë open-source që provuam bën 32.",
+          "Kodi është open-source, me licencë MIT. Edhe modelin mund ta përdorë kushdo falas; kush e përfshin në një produkt ose shërbim duhet ta përmendë Jehonën, me link te faqja e saj në GitHub.",
+          "Në klipet tona të provës Jehona bën rreth 17 gabime për çdo 100 fjalë, ndërsa modeli tjetër më i mirë open-source që provuam bën 32.",
           "Puna vazhdon: vullnetarët po transkriptojnë klipe të reja, që versionet e ardhshme të jenë më të mira, sidomos për gegërishten.",
         ],
       },
@@ -138,8 +138,8 @@ export const speechPageContent: Record<
       {
         title: "What we have released",
         paragraphs: [
-          "The model and the code are open source under the MIT licence, for anyone to use free of charge.",
-          "On our test clips Jehona makes about 18 errors per 100 words, against 32 for the next best open-source model we tested.",
+          "The code is open source under the MIT licence. Anyone can use the model free of charge too; a product or service that includes it has to name Jehona, with a link to its GitHub page.",
+          "On our test clips Jehona makes about 17 errors per 100 words, against 32 for the next best open-source model we tested.",
           "The work goes on: volunteers are transcribing new clips to make the next versions better, above all for the Gheg dialect.",
         ],
       },
