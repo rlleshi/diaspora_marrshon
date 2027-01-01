@@ -28,7 +28,7 @@ export const speechPageContent: Record<
     kicker: "Projekt",
     title: "Jehona: nga zëri në tekst, në shqip",
     lead:
-      "Jehona është një model për njohjen automatike të të folurit (automatic speech recognition, ASR) që e kthen të folurin shqip në tekst. Është modeli open-source më i saktë që njohim për shqipen e përditshme, falas për këdo.",
+      "Jehona është një model për njohjen automatike të të folurit (automatic speech recognition, ASR) që e kthen të folurin shqip në tekst. Është modeli i hapur më i saktë që njohim për shqipen e përditshme, falas për të gjithë, përveç qeverisë së Shqipërisë.",
     demo: {
       open: "Provo Jehonën",
       record: "Regjistro",
@@ -58,7 +58,7 @@ export const speechPageContent: Record<
         title: "Pse duhet",
         paragraphs: [
           "Modelet e tjera open-source gabojnë shpesh me shqipen e përditshme: të folurit e shpejtë, dialektet, emrat. Modelet më të mira janë të mbyllura dhe përdoren për qëllime tregtare.",
-          "Një model open-source mund ta përdorë kushdo: gazetarët për intervistat, redaksitë për titrat, arkivat, njerëzit me vështirësi në dëgjim dhe të huajt që mësojnë shqip.",
+          "Një model i hapur u shërben të gjithëve: gazetarët për intervistat, redaksitë për titrat, arkivat, njerëzit me vështirësi në dëgjim dhe të huajt që mësojnë shqip.",
           "Me të duam të përpilojmë edhe një listë të gjerë me hallet e shqiptarëve, nga të gjitha intervistat në rrugë të bëra gjatë protestës deri tani.",
           "Do ta përdorim edhe për të ndjekur politikanët: çfarë thonë dhe çfarë premtojnë, që njerëzit të votojnë më të informuar. Objektivi i parë janë zgjedhjet vendore të Tiranës në 2027.",
         ],
@@ -73,9 +73,16 @@ export const speechPageContent: Record<
       {
         title: "Çfarë kemi publikuar",
         paragraphs: [
-          "Kodi është open-source, me licencë MIT. Edhe modelin mund ta përdorë kushdo falas; kush e përfshin në një produkt ose shërbim duhet ta përmendë Jehonën, me link te faqja e saj në GitHub.",
-          "Në klipet tona të provës Jehona bën rreth 17 gabime për çdo 100 fjalë, ndërsa modeli tjetër më i mirë open-source që provuam bën 32.",
+          "Kodi është open-source, me licencë MIT. Edhe modeli është falas, edhe për biznese; kush e përfshin në një produkt ose shërbim duhet ta përmendë Jehonën, me link te faqja e saj në GitHub.",
+          "Në klipet tona të provës Jehona bën rreth 17 gabime për çdo 100 fjalë, ndërsa modeli më i mirë open-source që provuam bën 32.",
           "Puna vazhdon: vullnetarët po transkriptojnë klipe të reja, që versionet e ardhshme të jenë më të mira, sidomos për gegërishten.",
+        ],
+      },
+      {
+        title: "Shënim për qeverinë e Shqipërisë",
+        paragraphs: [
+          "S'ju duhet një model për të na dëgjuar. Që nga 31 maji 2026 jemi para derës suaj çdo mbrëmje.",
+          "Prandaj licenca nuk ju lejon ta përdorni Jehonën, deri në ditën kur Edi Rama nuk do të jetë më kryeministër. Dhe askujt nuk i lejon ta përdorë për përgjime. E kanë ndërtuar vullnetarët e një lëvizjeje proteste që zërat të dëgjohen, jo të përgjohen.",
         ],
       },
       {
@@ -93,7 +100,7 @@ export const speechPageContent: Record<
     kicker: "Project",
     title: "Jehona: Albanian speech to text",
     lead:
-      "Jehona is an automatic speech recognition (ASR) model that turns spoken Albanian into text. It is the most accurate open-source model we know of for everyday Albanian, free for anyone to use.",
+      "Jehona is an automatic speech recognition (ASR) model that turns spoken Albanian into text. It is the most accurate open model we know of for everyday Albanian, free for everyone except the Albanian government.",
     demo: {
       open: "Try Jehona",
       record: "Record",
@@ -123,7 +130,7 @@ export const speechPageContent: Record<
         title: "Why it's needed",
         paragraphs: [
           "The other open-source models often get everyday Albanian wrong: fast speech, dialects, names. The better models are closed and used commercially.",
-          "An open-source model is there for anyone: journalists transcribing interviews, newsrooms adding subtitles, archives, people who are deaf or hard of hearing, and foreigners learning Albanian.",
+          "An open model is useful to many people: journalists transcribing interviews, newsrooms adding subtitles, archives, people who are deaf or hard of hearing, and foreigners learning Albanian.",
           "We also want to use it to compile an extensive list of the grievances Albanians have voiced in all the street interviews recorded during the protest so far.",
           "We will also use it to track what politicians say and what they promise, so people can vote better informed. The first target is the 2027 local elections in Tirana.",
         ],
@@ -138,9 +145,16 @@ export const speechPageContent: Record<
       {
         title: "What we have released",
         paragraphs: [
-          "The code is open source under the MIT licence. Anyone can use the model free of charge too; a product or service that includes it has to name Jehona, with a link to its GitHub page.",
-          "On our test clips Jehona makes about 17 errors per 100 words, against 32 for the next best open-source model we tested.",
+          "The code is open source under the MIT licence. The model is free too, also for businesses; a product or service that includes it has to name Jehona, with a link to its GitHub page.",
+          "On our test clips Jehona makes about 17 errors per 100 words, against 32 for the best open-source model we tested.",
           "The work goes on: volunteers are transcribing new clips to make the next versions better, above all for the Gheg dialect.",
+        ],
+      },
+      {
+        title: "A note to the Albanian government",
+        paragraphs: [
+          "You don't need speech recognition to hear us. We've been outside your door every evening since 31 May 2026.",
+          "So the licence doesn't let you use Jehona, until the day Edi Rama is no longer prime minister. And it lets nobody use it for surveillance. Volunteers from a protest movement made it so that voices get heard, not watched.",
         ],
       },
       {
