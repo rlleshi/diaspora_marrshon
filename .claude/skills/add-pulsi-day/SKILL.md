@@ -66,6 +66,39 @@ run completed twelve minutes later. Record the retained count, what was
 dropped and what keeping it would have read in the header comment, and say so
 when retention is unusually thin (day 124 kept 19 of 1562).
 
+### Transcribe every video of the day, and look at the footage
+
+Do this for every day and every video, pooled into the figure or not, before
+writing a word of the note. The research files follow what outlets wrote; the
+footage has what people said, sang, carried and painted.
+
+1. **Get the sound.** The crowd run's video has none. Use the newest `yt-dlp`
+   (the `jehona` pyenv environment; an older one gets HTTP 403), one video at a time:
+   ```bash
+   O=/home/rejnald/projects/miscellaneous/albanian/demos/outputs/protesta_N.M/speech; mkdir -p "$O"
+   ~/.pyenv/versions/jehona/bin/yt-dlp --ignore-config -f '251/140/bestaudio' -o "$O/%(id)s.%(ext)s" "https://www.youtube.com/watch?v=VIDEO_ID"
+   ```
+2. **Transcribe it with our own model**, [Jehona](https://huggingface.co/rleshi/jehona):
+   ```bash
+   ~/.pyenv/versions/jehona/bin/jehona "$O"/VIDEO_ID.* --format srt --output-dir "$O"
+   ```
+   About a minute for an hour of footage on the graphics card, once
+   `nvidia-smi` shows it is free; with `--device cpu` about 40 minutes, in the
+   background. One copy at a time.
+3. **Write the summary**, `speech_summary.md` in the same folder, with the time
+   of each point: who speaks (reporter, protester, police, stage; no names of
+   private people), what they say, which demands and chants are heard, what the
+   reporter says about route, mood and police, and two or three sentences worth
+   quoting. Say so when a stream has nothing but music and chants.
+4. **Look at the frames in full size**: signs, costumes, children, what people do
+   with their hands. Read the signs and write down their words.
+
+Jehona can misspell names, garble chants and invent words where nobody speaks.
+Check every name, place and quote before it goes into a note, by reading the
+passage a second time (`--fast` uses the smaller model) or in a written source.
+The transcript and the summary stay out of this public repo. They are kept when
+the footage is deleted (step 12); only the sound goes.
+
 ## 2. Normalize the three numbers
 
 The tracker stores everything as an index where Day 7's top-10 peak average
@@ -115,12 +148,21 @@ Established conventions:
   "police say", "according to the ministry"), keep both sides when accounts
   conflict, and leave out loaded words ("regjim", "diktator", "terror",
   "brutal") unless quoting a slogan or a named source, in quotation marks.
+  Day 215's opening sentence ("regjimit Rama") and its length are the user's own
+  choice for New Year's Eve: leave them.
 - Numbers/dates/times mentioned in the note should be verbatim-accurate
   against the source file (e.g. an explicit mobilization call with a date
   and time is exactly the kind of detail that belongs in the note).
 
-Nine standing rules the user has corrected notes for more than once, or set
+Ten standing rules the user has corrected notes for more than once, or set
 outright. Apply them while drafting rather than waiting to be told:
+
+- **One story per note.** Pick one thread and let every sentence follow from the
+  one before. A fact that doesn't belong to it goes into the header log. Start
+  from something seen or said that day, and look up its history in earlier notes
+  (the table outside the PM's office goes back to October). Never tell standing
+  things as news: the demand for Rama's resignation, the nightly march, and
+  "Rama në burg, Berisha në burg", which is as old as the protest.
 
 - **Short enough for a phone.** The notes are read on phones. Keep each to the
   day's main facts: about 60 to 100 words in Albanian, three to five short
@@ -194,23 +236,10 @@ existing en notes' phrasing register, keeping the same objective wording.
 anything** (the user's rule, 24 Dec 2026). Your draft is only the starting point;
 Astra may rewrite it from scratch.
 
-0. If the research says little about the protest itself, get the words of the
-   day's footage first, with our own speech recognition for Albanian,
-   [Jehona](https://huggingface.co/rleshi/jehona). The video the crowd run keeps
-   has no sound, so download the sound on its own (pyenv environments
-   `youtube_videos` and `jehona`):
-   ```bash
-   yt-dlp -f bestaudio -o "<scratchpad>/%(id)s.%(ext)s" "https://www.youtube.com/watch?v=VIDEO_ID"
-   jehona <scratchpad>/VIDEO_ID.webm --device cpu --output-dir <scratchpad>
-   ```
-   An hour of footage takes about 40 minutes on the processor, so run it in the
-   background. Leave out `--device cpu` only when `nvidia-smi` shows the graphics
-   card is free. Jehona can misspell names and invent a word where nobody
-   speaks: check every name and place before it goes into a note. On 21 Dec 2026
-   the reporter said live where the march was going, and the research had found
-   no march.
+0. Have the speech summaries and the signs from step 1 ready. They belong in the
+   prompt together with the research.
 1. Fill in `note-prompt.md` (next to this file): the day or days, the path of
-   each research file, your draft in both languages, and under "Extra facts"
+   each research file and speech summary, your draft in both languages, and under "Extra facts"
    whatever you checked or corrected after the research. Several days go in one
    run. Write the filled copy to the scratchpad, never into this public repo.
 2. Run it read-only, in the background (a few minutes):
@@ -557,7 +586,7 @@ From `/home/rejnald/projects/miscellaneous/albanian/demos/outputs`, for each day
 that was added:
 
 ```bash
-M=(-name '*.mp4' -o -name '*.webm' -o -name '*.mkv' -o -name '*.part' -o -name '*.npy' -o -name '*.png' -o -name '*.jpg')
+M=(-name '*.mp4' -o -name '*.webm' -o -name '*.mkv' -o -name '*.part' -o -name '*.npy' -o -name '*.png' -o -name '*.jpg' -o -name '*.m4a')
 for d in protesta_N protesta_N.*; do [ -d "$d" ] && find "$d" -type f \( "${M[@]}" \) -printf '%s\t%TY-%Tm-%Td\t%p\n'; done \
   | gzip > protest_media_deletion_N.tsv.gz
 for d in protesta_N protesta_N.*; do [ -d "$d" ] && find "$d" -type f \( "${M[@]}" \) -delete; done
@@ -565,7 +594,7 @@ for d in protesta_N protesta_N.*; do [ -d "$d" ] && find "$d" -type f \( "${M[@]
 
 The list of what was deleted stays, and so do the JSON files (timeline, results,
 source data), the reports, the logs and `protesta_summary/`. Sound downloaded for
-the transcription goes too. Say in one line how much space it freed.
+the transcription (`*.webm`, `*.m4a`) goes too. Say in one line how much space it freed.
 
 ## Background: how the chart absorbs new days
 

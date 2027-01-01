@@ -5,11 +5,16 @@ Write the note for: {{DAYS}}
 Read these files first:
 - The rules for notes: section 3 of .claude/skills/add-pulsi-day/SKILL.md. All of them hold (neutral tone, attribution, no private names, no abbreviations, no long dashes, no comma before or after "dhe", length, and so on).
 - The research for each day, which is your only source of facts: {{RESEARCH}}
+- What was said in the day's videos and what the signs read, with times: {{SPEECH}}. It comes from speech recognition, so names and single words can be wrong.
 - The last ten notes in data/participation.ts, for the standing phrases. Don't copy their style where it is stiff.
 
 Usual faults in these notes: too many facts packed into one note, clauses strung together with semicolons, a sentence that leaves the reader asking "who?" or "so what?", and Albanian that sounds translated. A draft is below. Take what is good, and rewrite as freely as you like, from scratch if that is better.
 
 How to write it:
+- One thread per day. Every sentence follows from the one before; if you could swap two sentences without anyone noticing, it is a list, not a story.
+- Start from something seen or heard that day. Use the protest's memory: what happened to the same place, object or person in earlier weeks.
+- Don't tell standing things as news: the demand for Rama's resignation, the nightly march, "Rama në burg, Berisha në burg" (chanted since the start).
+- No aside that weakens the protest, and no insult by Rama repeated for its own sake.
 - Decide what the day was about and lead with it. Leave out what a reader wouldn't miss. Two or three things told well beat six in a list.
 - The note is about the protest. Say what was particular about it that day: where people went and why, the weather, what they said or did. Politics in Parliament or a speech by Rama comes after it, and only if it matters to the protest.
 - Give every number a purpose: who supplied it, what it counts, and what it says next to the claim before it.
